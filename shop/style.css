@@ -54,7 +54,7 @@ nav a:hover,.text-link:hover,.footer a:hover{text-decoration:underline;text-unde
 .section-intro p:first-child{font-size:1.05rem}
 .test-note{margin-top:12px;display:flex;align-items:center;gap:8px;font-weight:650;font-size:.86rem;color:var(--forest-dark)}
 .test-note .dot{background:#73936c}
-.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .product{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--white);overflow:hidden;min-width:0;box-shadow:0 8px 20px #55472708;--accent:#315e47}
 .product-blue{--accent:#34576b}
 .product-ochre{--accent:#86612d}
