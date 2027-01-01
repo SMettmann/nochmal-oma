@@ -310,3 +310,10 @@ dialog::backdrop { background:#27382c90; }
   .chapter-jump button{min-height:44px;}
 }
 @media (max-width:360px){.body-picto,.scene-picto{width:45px;}.seq-slot .mini{width:25px;}}
+
+/* V0.6.1: Icon-only controls for the child's repeated actions. */
+.heard-button{width:112px;height:112px;min-height:112px;border-radius:32px;justify-self:center;padding:0;box-shadow:0 5px 0 #254e36;}
+.heard-button span{font-size:72px;line-height:1;}
+.child-next{justify-self:center;width:112px;height:76px;border-radius:22px;}
+.child-next span[aria-hidden]{font-size:48px;line-height:1;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}

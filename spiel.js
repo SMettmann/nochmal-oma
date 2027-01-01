@@ -137,7 +137,7 @@ function homeView(){
  return `<section class="home">
    <div class="home-art"><img alt="Mumpf, ein freundlicher kleiner grüner Drache, in einer sonnigen Märchenhöhle" src="assets/mumpf-cover.webp"><div class="art-caption">Gemeinsam auf Mumpfs Spur.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Abenteuer 01 · Testversion 0.6</div>
+    <div class="eyebrow">Abenteuer 01 · Testversion 0.6.1</div>
     <h1>Der verschwundene Drache</h1>
     <p class="lead">Ein kleiner Drache ist verschwunden. Folgt seiner Spur durch den Zauberwald und findet heraus, was ihm passiert ist!</p>
     <div class="chips"><span>2 Spieler</span><span>4–7 Jahre + Erwachsene</span><span>ca. 15–25 Min.</span></div>
@@ -203,7 +203,7 @@ function gameView(){
  const seq=!adult&&s.childCorrect.length>1?`<div class="sequence" aria-label="${picked.length} von ${s.childCorrect.length} gewählt">Reihenfolge ${s.childCorrect.map((_,i)=>`<span class="seq-slot ${picked[i]!==undefined?'filled':''}">${picked[i]!==undefined?optionVisual(options[picked[i]],true):i+1}</span>`).join('')}</div>`:'';
  let body='';
  if(done){
-   body=`${pastStory(s,true)}${taleCard(s.success,'3 · Weiter geht’s',adult)}<div class="reader-controls"><span class="reader-label">${adult?'Nur für dich · Nicht vorlesen':'Gemeinsam weiter'}</span><p>${adult?'Lies den letzten Absatz vor. Geht erst weiter, wenn ihr beide bereit seid.':'Sag Oma oder Opa, dass du es geschafft hast! Hör erst den Schluss an. Wechselt dann zusammen.'}</p><button class="primary" id="next">${step===6?'Gemeinsam zum Finale':adult?'Beide bereit? Weiter →':'Oma ist fertig – weiter →'}</button></div>`;
+   body=`${pastStory(s,true)}${taleCard(s.success,'3 · Weiter geht’s',adult)}<div class="reader-controls"><span class="reader-label">${adult?'Nur für dich · Nicht vorlesen':'Gemeinsam weiter'}</span><p>${adult?'Lies den letzten Absatz vor. Wenn ihr beide fertig seid, sag: „Tipp auf den Pfeil.“ Dann geht ihr gemeinsam weiter.':'Sag Oma oder Opa, dass du es geschafft hast! Hör erst den Schluss an. Wechselt dann zusammen.'}</p><button class="primary${adult?'':' child-next'}" id="next">${adult?(step===6?'Gemeinsam zum Finale →':'Beide bereit? Weiter →'):'<span aria-hidden="true">➡</span><span class="sr-only">Weiter, wenn beide bereit sind</span>'}</button></div>`;
  }else if(adult&&solved){
    const answer=s.childCorrect.map(i=>s.childOptions[i]);
    body=`${pastStory(s,false)}${taleCard(s.storyHint,'2 · Die Spur',true)}
@@ -212,7 +212,7 @@ function gameView(){
  }else if(adult){
    body=`${taleCard(s.intro,'1 · Entdecken',true)}<div class="reader-controls"><span class="reader-label">Nur für dich · Nicht vorlesen</span><p>Warte nach dem Vorlesen auf die Antwort deines Kindes. Wähle das passende Bild. Wenn es nur zeigt oder nicht weiterweiß: ${e(ADULT_HELP[step-1])}</p><div class="challenge-label">${e(s.adultPrompt)}</div>${choices}</div>`;
  }else if(!heard){
-   body=`${taleCard(s.intro,'1 · Entdecken',false)}<div class="reader-controls"><b>👀 Schau und erzähl</b><p>Schau aufs Bild: ${e(s.childPrompt)} Sag es Oma oder Opa und hör dann gut zu!</p>${hint?`<div class="clue-card"><span class="clue-symbol" aria-hidden="true">${e(s.hintIcons)}</span><div><small>Bildhilfe</small><strong>${e(s.hint)}</strong></div></div>`:''}<button class="primary heard-button" id="heard"><span aria-hidden="true">👂</span> Tipp gehört!</button><small>Erst tippen, wenn Oma oder Opa fertig vorgelesen hat.</small></div>`;
+   body=`${taleCard(s.intro,'1 · Entdecken',false)}<div class="reader-controls"><b>👀 Schau und erzähl</b><p>Schau aufs Bild: ${e(s.childPrompt)} Sag es Oma oder Opa und hör dann gut zu!</p>${hint?`<div class="clue-card"><span class="clue-symbol" aria-hidden="true">${e(s.hintIcons)}</span><div><small>Bildhilfe</small><strong>${e(s.hint)}</strong></div></div>`:''}<button class="primary heard-button" id="heard" aria-label="Ohr – Tipp gehört"><span aria-hidden="true">👂</span></button></div>`;
  }else{
    body=`${pastStory(s,false)}<div class="reader-controls child-challenge"><b>👂 Was hast du gehört?</b><p>${s.childCorrect.length>1?'Tippe auf die Bilder in der richtigen Reihenfolge.':'Tippe auf das passende Bild.'}</p>${step===4||step===6?`<p class="action-note">${step===4?'Macht die Bewegungen des Riesen gemeinsam und tippe dann die passenden Bilder.':'Spielt das Drachenlachen aus der Geschichte gemeinsam nach. Tippe nach jedem Teil auf das passende Bild.'}</p>`:''}${seq}${choices}<button class="plain-button listen-again" id="listen-again">👂 Ich möchte noch zuhören</button></div>`;
  }
