@@ -1,4 +1,4 @@
-# Der Schatz im Zauberwald – Testfassung 0.2
+# Der Schatz im Zauberwald – Testfassung 0.2.1
 
 Lektorats- und Spieltestfassung · 01.01.2027 · Sven Mettmann / gemeinsam mit Claude und ChatGPT entwickelt.
 
@@ -8,9 +8,9 @@ Heute ist Wipfelfest! Einmal im Jahr machen es sich die Waldtiere auf den dicken
 
 „Als ich klein war, gab es sie noch gar nicht“, sagt Opa Borke. Er reibt sich das Knie. „Geh du ruhig zum Fest, Pinsel. So hoch klettern kann ich nicht mehr.“
 
-Pinsel ist ein kleines Eichhörnchen, und ein Wipfelfest ohne Opa gefällt ihm überhaupt nicht. Er möchte es Opa wenigstens auf der Gartenbank gemütlich machen und holt den alten Rucksack mit Opas Decke. Dabei fällt ein zerknittertes Blatt Papier heraus, auf dem Bäume, Steine und Wege gemalt sind.
+Pinsel ist ein kleines Eichhörnchen, und ein Wipfelfest ohne Opa gefällt ihm überhaupt nicht. Er möchte es Opa wenigstens auf der Gartenbank gemütlich machen. Als er die Decke aus dem alten Rucksack holt, fällt ein zerknittertes Blatt Papier heraus, auf dem Bäume, Steine und Wege gemalt sind. Pinsel legt die Decke auf die Bank und hält Opa das Blatt hin.
 
-„Meine Schatzkarte!“, ruft Opa. „Als Kind bekam ich von meiner Oma eine goldene Schwebenuss. Wenn du sie in der Pfote hältst und dich an einen Ort wünschst, schwebst du dorthin und landest dort. Wenn du unterwegs gähnst, sinkst du schon vorher ganz sanft zu Boden. Meine Nuss wollte immer nach oben. Darum habe ich sie vergraben, damit sie mir nicht davonfliegt.“
+„Meine Schatzkarte!“, ruft Opa. „Als Kind bekam ich von meiner Oma eine goldene Schwebenuss, die sie von einer Reise aus einem fernen Wald mitgebracht hatte. Wenn du sie in der Pfote hältst und dich an einen Ort wünschst, schwebst du dorthin und landest dort. Wenn du unterwegs gähnst, sinkst du schon vorher ganz sanft zu Boden. Meine Nuss wollte immer nach oben. Darum habe ich sie vergraben, damit sie mir nicht davonfliegt.“
 
 „Warum hast du sie nie wieder ausgegraben?“, fragt Pinsel. „Meine Karte war verschwunden“, sagt Opa und schmunzelt. „Bis heute!“
 
@@ -140,7 +140,7 @@ Opa gibt Pinsel den Rucksack. Pinsel setzt ihn auf und klettert flink in die Kro
 
 Pinsel pflückt die goldene Nuss, die nach oben zieht. Sie zieht kräftig an seiner Pfote. Pinsel steckt sie in die kleine Tasche im Rucksack und zieht schnell den Reißverschluss zu.
 
-Dann macht es ringsum plopp, plopp, plopp. Die reifen Nüsse lösen sich von ihren Zweigen und steigen wie kleine goldene Lampen in den Abendhimmel. Aus der Ferne schallt ein vertrautes „Aaah!“ herüber.
+Kurz darauf reifen immer mehr Nüsse. Ringsum macht es plopp, plopp, plopp. Die reifen Nüsse lösen sich von ihren Zweigen und steigen wie kleine goldene Lampen in den Abendhimmel. Aus der Ferne schallt ein vertrautes „Aaah!“ herüber.
 
 „Die goldenen Lichter vom Fest!“, ruft Pinsel. „Die kamen die ganze Zeit von deinem Baum!“ Opa staunt. Pinsel hält seinen Rucksack mit der Öffnung nach unten wie eine Glocke über die aufsteigenden Nüsse. Plopp, plopp, plopp, plopp! Er fängt noch vier reife Nüsse darin auf, schließt den Rucksack und klettert zu Opa hinunter. „Jetzt können wir alle zusammen zum Wipfelfest!“
 

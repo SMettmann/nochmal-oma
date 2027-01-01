@@ -86,3 +86,7 @@ assert.match(run('END_STORY'),/Ohne dich wäre es doch kein richtiges Wipfelfest
 assert.doesNotMatch(run('STATIONS[1].storyHint'),/sicheren Seite/);
 assert.doesNotMatch(run('STATIONS[2].intro'),/Drei Wege/);
 console.log('PASS: V0.2 – keine verräterischen Überschriften/Symbole, Magieregel, Nussaufbewahrung, Landung und emotionales Finale.');
+
+assert.match(run('PROLOG'),/Decke aus dem alten Rucksack holt.*Decke auf die Bank.*fernen Wald mitgebracht/s);
+assert.match(run('STATIONS[5].success'),/Kurz darauf reifen immer mehr Nüsse/);
+console.log('PASS: V0.2.1 – Vorgeschichte, Decke und Reife-Übergang.');
