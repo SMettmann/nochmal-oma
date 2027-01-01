@@ -189,3 +189,46 @@ dialog::backdrop { background:#27382c90; }
   .station-emblem{width:40px;height:40px;}
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important;transition:none !important;scroll-behavior:auto !important; } }
+
+/* V0.2: A visible narrative, understandable role turns and a family greeting. */
+.prolog, .role-guide { display:grid; gap:9px; padding:16px; border-radius:17px; background:#f6eed9; }
+.prolog>span { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.09em; color:#90703f; }
+.prolog p,.role-guide p {font-size:15px;line-height:1.55;}
+.prolog .secondary {justify-self:start;}
+.role-guide {background:#e8efe2;}
+.role-guide ol {margin:0;padding-left:23px;display:grid;gap:8px;font-size:15px;}
+.role-guide li b {color:#315c41;}
+.story-text {font-size:16px; line-height:1.55; background:#fcf5e6;border-color:#e9dfc6;color:var(--ink);}
+.story-text strong{color:#8f6935;}
+.turn-card {border:1px solid #c9dbc6;background:#edf3e6;border-radius:15px;padding:13px 15px;display:grid;gap:5px;}
+.turn-card b{font-size:17px;color:var(--forest-dark);}
+.turn-card p{font-size:14px;line-height:1.45;color:#39543d;}
+.turn-card .clue-card{margin-top:5px;background:#fff8df;}
+.greeting-trail {display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted);}
+.trail-token{border:1px dashed #d2d1c5;background:#f2efe5;color:#777b72;padding:5px 8px;border-radius:100px;font-size:15px;opacity:.7;white-space:nowrap;}
+.trail-token small{font-size:11px;}
+.trail-token.collected{border:1px solid #b3cfa9;background:#dcebd8;color:#315e3d;opacity:1;}
+.heard-button {width:100%; min-height:57px;}
+.small-note,.action-note {font-size:13px;color:var(--muted);line-height:1.5;}
+.action-note {background:#f6eed9;border-radius:12px;padding:10px;font-weight:700;color:var(--ink);}
+.wait-note {color:var(--forest-dark);font-weight:750;}
+.story-result{border-top:1px solid #bfd2b8;padding-top:10px;margin-top:3px;display:grid;gap:6px;}
+.story-result strong{font-size:13px;color:var(--forest);}
+.scene-secret {position:relative;overflow:hidden;}
+.mumpf-reveal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease;}
+.swirl{position:relative;z-index:1;transition:opacity .5s ease;}
+.end-story{display:grid;gap:16px;max-width:620px;text-align:left;background:#f6eed9;border-radius:19px;padding:18px 22px;line-height:1.65;font-size:17px;}
+.end-story .secondary{justify-self:center;}
+.end-quote{font-family:Georgia,serif;font-size:24px;color:var(--forest-dark);font-weight:700;}
+@media (max-width:740px) {
+  .child-stage .story-panel {grid-template-columns:1fr; overflow:hidden;}
+  .child-stage .scene-art {width:100%;max-width:360px;justify-self:center;}
+  .child-stage .story-caption{width:100%;background:#fffaf0;}
+  .child-stage .scene-secret{font-size:90px;}
+  .story-text {font-size:15px;line-height:1.5;}
+  .greeting-trail {gap:4px;}
+  .trail-token{padding:4px 6px;}
+  .trail-token small{font-size:10px;}
+  .intro-body{padding:17px;gap:14px;}
+  .end-story{padding:15px;font-size:16px;}
+}

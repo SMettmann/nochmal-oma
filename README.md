@@ -2,7 +2,7 @@
 
 > Gemeinsame Abenteuer mit Oma, Opa und Enkelkind – egal, wie weit sie voneinander entfernt sind.
 
-**Status:** öffentliches Entwicklungsprojekt · spielbare Testfassung V0.1 · 01.01.2027 · Arbeitsname, Namensrechte und Domain noch ungeprüft.
+**Status:** öffentliches Entwicklungsprojekt · spielbare Testfassung V0.2 · 01.01.2027 · Arbeitsname, Namensrechte und Domain noch ungeprüft.
 
 ## Ziel
 
@@ -45,8 +45,8 @@ Keine bezahlten Dienste, keine Werbung und keine endgültige Veröffentlichung o
 
 Weitere eigenständige Abenteuer (Weltraum, Schatzinsel, Dinosaurierpark usw.), verschiedene Schwierigkeitsstufen, Geschenkpakete. Erst bei validierter Nachfrage skalieren.
 
-## Stand der Spielversion V0.1
+## Stand der Spielversion V0.2
 
-Sechs vollständige Stationen mit getrennten Rollenansichten. Die Auswahl- und Reihenfolgelogik wurde automatisiert in Node geprüft. Der echte Zwei-Geräte-Test, die Prüfung auf unterschiedlichen Browsern (inklusive Ton/Vorlesen) sowie das Familienfeedback stehen noch aus. Spielstände werden nicht gespeichert; nach Neuladen beginnt die aktuelle Station erneut. Keine Konten, keine Echtzeit-Synchronisierung, kein Tracking. Alle Illustrationen sind neu für dieses Projekt entstanden.
+Sechs vollständige Stationen mit getrennten Rollenansichten. Nach Svens erstem Test wurden die Geschichte und die Anleitung grundlegend überarbeitet: Prolog, kausal verknüpfte Stationen, sichtbarer Familiengruß, erst nach bestätigtem Hinweis Kinderoptionen, schrittweise Auflösung und emotionales Ende. Die Auswahl- und Reihenfolgelogik wurde automatisiert in Node geprüft. Der echte Zwei-Geräte-Test, die Prüfung auf unterschiedlichen Browsern (inklusive Ton/Vorlesen) sowie das Familienfeedback stehen noch aus. Spielstände werden nicht gespeichert; nach Neuladen beginnt die aktuelle Station erneut. Keine Konten, keine Echtzeit-Synchronisierung, kein Tracking. Alle Illustrationen sind neu für dieses Projekt entstanden.
 
-Lokal: `python -m http.server 8000` im Repository starten, dann `http://localhost:8000` öffnen. Logiktest: `node tests/logic.cjs`. Die Datei `docs/abenteuer-01-entwurf.md` dokumentiert den historischen Konzeptstand; die aktuelle Fassung ist in `spiel.js` umgesetzt.
+Lokal: `python -m http.server 8000` im Repository starten, dann `http://localhost:8000` öffnen. Logiktest: `node tests/logic.cjs`. Die Datei `docs/abenteuer-01-entwurf.md` dokumentiert den historischen Konzeptstand; `docs/abenteuer-01-geschichte-v02.md` dokumentiert die nach Svens Test überarbeitete Handlung. Die spielbare aktuelle Fassung ist in `spiel.js` umgesetzt.

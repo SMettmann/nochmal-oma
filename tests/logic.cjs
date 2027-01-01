@@ -12,6 +12,12 @@ const adult=[1,0,2,1,2,1],child=[[2],[1],[3,1],[2,1],[0],[2,0,1]];
 for(let i=0;i<6;i++){
  for(const [role,answer] of [['kind',child[i]],['oma',[adult[i]]]]){
   run(`navigate('${role}',${i+1})`);assert.equal(run('solved'),false);assert.doesNotMatch(pick('#app').innerHTML,/id="next"/);
+  if(role==='kind'){
+    assert.match(pick('#app').innerHTML,/Tipp gehört! Jetzt lösen/);
+    assert.doesNotMatch(pick('#app').innerHTML,/data-choice=/);
+    run(`choose(${answer[0]}, {})`);assert.equal(run('picked.length'),0);
+    run('heard=true;render()');assert.match(pick('#app').innerHTML,/data-choice=/);
+  }
   const wrong=(answer[0]+1)%3;for(let j=0;j<2;j++)run(`choose(${wrong},{classList:{add(){}},setAttribute(){}})`);
   assert.equal(run('solved'),false);assert.match(pick('#app').innerHTML,/option hint/);
   for(const a of answer)run(`choose(${a},{})`);
@@ -20,6 +26,6 @@ for(let i=0;i<6;i++){
  }
  console.log('Station '+(i+1)+': both roles, wrong inputs, guided solutions, next gating OK');
 }
-run("navigate('kind',7)");assert.match(pick('#app').innerHTML,/tolles Team/);run("navigate('oma',7)");assert.match(pick('#app').innerHTML,/tolles Team/);
-run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);run("navigate('kind',0)");assert.match(pick('#app').innerHTML,/id="begin"/);run('navigate(null)');assert.match(pick('#app').innerHTML,/Ich bin das Kind/);
+run("navigate('kind',7)");assert.match(pick('#app').innerHTML,/Mumpf ist wieder da!/);run("navigate('oma',7)");assert.match(pick('#app').innerHTML,/Mumpf ist wieder da!/);
+run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);run("navigate('kind',0)");assert.match(pick('#app').innerHTML,/id="begin"/);assert.match(pick('#app').innerHTML,/Die Geschichte beginnt/);run('navigate(null)');assert.match(pick('#app').innerHTML,/Ich bin das Kind/);
 console.log('PASS: all six stations, both roles, sequence, feedback, retry, finale and URL navigation. Browser layout and input still require live checks.');
