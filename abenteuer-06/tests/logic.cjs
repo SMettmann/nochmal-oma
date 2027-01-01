@@ -44,10 +44,10 @@ for(let i=0;i<6;i++){
  }
  console.log('Kapitel '+(i+1)+': gemeinsamer Einstieg, Hinweis bleibt geheim, Lösung, Lesestufen, Fehlerhilfe & Weiter-Sperre OK');
 }
-for(const role of ["kind","oma"]){run(`navigate('${role}',7)`);has('Knolle hat ihre Mama wieder!');has('Euer Dino-Gruß');has('Wenn ihr Lust habt');}
+for(const role of ["kind","oma"]){run(`navigate('${role}',7)`);has('Lumi hat ihre Mama wieder!');has('Euer Dino-Gruß');has('Wenn ihr Lust habt');}
 run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(const role of ["kind","oma"]){run(`navigate('${role}',0)`);has('id="begin"');has('Die Geschichte beginnt');}run('navigate(null)');has('Ich bin das Kind');
 
-const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v01.md"),"utf8");
+const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v02.md"),"utf8");
 const sections=md.split(/^#{2,3} .*\n\n/gm).slice(1).map(s=>s.trim()).filter(Boolean);
 assert.deepEqual(sections,Array.from(run("[PROLOG,...STATIONS.flatMap(s=>[s.intro,s.storyHint,s.success]),END_STORY]")));
 assert.equal(sections.length,20);
@@ -61,13 +61,28 @@ assert.deepEqual(Array.from(child,c=>Array.from(c)),[[2],[1],[0],[2],[1],[0]]);
 assert.match(run("PROLOG"),/Minzbusch.*Frau Moos/s);
 assert.match(run("STATIONS[2].storyHint"),/lange Linie/);
 assert.match(run("STATIONS[3].storyHint"),/quer im Maul.*weite Wiese/s);
-assert.match(run("STATIONS[4].storyHint"),/kleinen Fußspuren.*große Spuren direkt daneben/s);
+assert.match(run("STATIONS[4].storyHint"),/ein großer Fuß darübergetreten ist.*den großen Abdruck, der einen kleinen zum Teil zudeckt/s);
 assert.match(run("STATIONS[4].success"),/bleiben wir hier/);
 assert.match(run("STATIONS[5].success"),/Minze.*Da bist du ja/s);
-assert.match(run("END_STORY"),/warten wir hier aufeinander/);
+assert.match(run("END_STORY"),/Beim nächsten Mal wartet ihr beide hier am Schlafplatz/);
 assert.doesNotMatch(html,/mond-cover|Rettungshandbuch|Mond-Entdecker/);
 const path=require("node:path");
-for(const asset of ["dino-cover.webp","dino-szenen.webp","dino-symbole.webp","dino-finale.webp"]) assert.ok(fs.existsSync(path.join(__dirname,"../assets",asset)),asset);
+for(const asset of ["dino-cover.webp","dino-szenen.webp","dino-symbole.webp","dino-finale.webp","dino-farnen-v02.webp","dino-spuren-v02.webp"]) assert.ok(fs.existsSync(path.join(__dirname,"../assets",asset)),asset);
 const css=fs.readFileSync(path.join(__dirname,"../style.css"),"utf8");
 for(const o of Array.from(run("STATIONS.flatMap(s=>[...s.adultOptions,...s.childOptions])"))) if(o.visual) assert.ok(css.includes(".dino-picto."+o.visual+"{"),o.visual);
 console.log("PASS: zwölf eindeutige Lösungen, Storyanschlüsse und Bildklassen.");
+
+assert.doesNotMatch(html,/Knolle|Knolles|nasse Schlafmulde ·/);
+assert.match(run("PROLOG"),/Lumi ist ein kleines Dinomädchen/);
+assert.equal(run("STATIONS[0].name"),"Die Schlafmulde");
+assert.equal(run("STATIONS[4].name"),"Hinter den Farnen");
+assert.doesNotMatch(run("STATIONS[0].intro"),/über sein Ufer geschwappt/);
+assert.match(run("STATIONS[0].storyHint"),/Gerade eben ist der Bach über sein Ufer geschwappt/);
+assert.match(run("STATIONS[0].storyHint"),/Nachtregen hat die alten Spuren verwischt/);
+assert.match(run("STATIONS[5].intro"),/Am Morgen war er noch ganz nass/);
+assert.match(run("END_STORY"),/auf den Steinen konnte ich sie nicht mehr sehen.*hohen Bäumen.*Abdrücke wiederentdeckt/s);
+assert.equal(run("STATIONS[4].childOptions[1].visual"),"overlap-tracks");
+assert.match(css,/\.scene-art\.scene-4\{background-image:url\('assets\/dino-farnen-v02.webp'\)/);
+console.log("PASS: Lumi, Regen-Zeitfolge, Spurüberlagerung, neutraler Kapiteltitel, Rückweg und Treffpunkt V0.2.");
+
+assert.doesNotMatch(run("STATIONS[4].success"),/vielleicht nie/);

@@ -1,17 +1,17 @@
 'use strict';
 // Original cooperative adventure – no accounts, tracking or live sync.
-const PROLOG = "Knolle ist ein kleines Dinomädchen mit einem langen Hals, vier runden Füßen und immer großem Hunger. Nachts schläft sie in einer weichen Mulde, ganz dicht neben ihrer Mama. Neben ihrem Schlafplatz wächst ein Minzbusch, an dem sich Mama so gern reibt. Deshalb ist Minze für Knolle der schönste Geruch der Welt.\n\nJeden Morgen geht Mama zu den hohen Bäumen, um Blätter zu fressen. Solange sie unterwegs ist, passt Frau Moos auf Knolle auf. Frau Moos ist eine alte Schildkröte, auf deren Panzer sogar ein bisschen Moos wächst. Sie kennt das ganze Tal. Nur besonders schnell ist sie nicht.\n\nHeute steht die Sonne schon über den Farnen, aber Mama ist noch immer nicht zurück. „Bestimmt hat sie heute etwas mehr zu tun“, sagt Frau Moos und rückt ein Stück näher an Knolle heran.";
-const END_STORY = "Mama kuschelt sich mit ihrem langen Hals an Knolle, und Frau Moos bekommt gleich eine Umarmung mit ab.\n\n„Als du nicht da warst, bin ich deinen kleinen Fußspuren gefolgt“, sagt Mama. „Und ich deine großen!“, ruft Knolle. Sie erzählt vom Felsspalt, den hohen Bäumen und dem langen Weg über die Wiese.\n\n„Ich habe Frau Moos getragen“, sagt Knolle stolz. „Und ich habe sie begleitet“, sagt Frau Moos. Mama lächelt. „Wie gut, dass ihr zusammengeblieben seid.“\n\nEndlich gibt es Frühstück, obwohl es längst später geworden ist. Knolle findet, die Blätter haben noch nie so gut geschmeckt. Mama zeigt auf den flachen Felsen. „Wenn unsere Mulde wieder nass ist, warten wir hier aufeinander. Abgemacht?“ Knolle nickt.\n\nAm Abend schlafen die beiden auf dem trockenen Felsen. Vorher reiben sie sich gemeinsam am Minzbusch. Frau Moos hat es sich neben ihnen gemütlich gemacht.\n\nEs riecht ganz herrlich nach Zuhause.";
+const PROLOG = "Lumi ist ein kleines Dinomädchen mit einem langen Hals, vier runden Füßen und immer großem Hunger. Nachts schläft sie in einer weichen Mulde, ganz dicht neben ihrer Mama. Neben ihrem Schlafplatz wächst ein Minzbusch, an dem sich Mama so gern reibt. Deshalb ist Minze für Lumi der schönste Geruch der Welt.\n\nJeden Morgen geht Mama zu den hohen Bäumen, um Blätter zu fressen. Solange sie unterwegs ist, passt Frau Moos auf Lumi auf. Frau Moos ist eine alte Schildkröte, auf deren Panzer sogar ein bisschen Moos wächst. Sie kennt das ganze Tal. Nur besonders schnell ist sie nicht.\n\nHeute Morgen hat Lumi ihrer Mama noch zugewinkt, als sie sich am Minzbusch rieb und dann zu den Bäumen aufbrach. Inzwischen steht die Sonne schon über den Farnen, aber Mama ist noch immer nicht zurück.\n\n„Wo bleibt sie bloß?“, fragt Lumi. Frau Moos rückt ein Stück näher an sie heran. „Vielleicht ist sie heute etwas länger unterwegs. Ich bin ja bei dir.“";
+const END_STORY = "Mama kuschelt sich mit ihrem langen Hals an Lumi, und Frau Moos bekommt gleich eine Umarmung mit ab.\n\n„Als ich nach Hause kam, wart ihr nicht da“, erzählt Mama. „Ich bin deinen kleinen Fußspuren bis zu den Felsen gefolgt. Aber auf den Steinen konnte ich sie nicht mehr sehen.“\n\n„Wo bist du dann hingegangen?“, fragt Lumi.\n\n„Auf meinem gewohnten Weg zu den hohen Bäumen. Dort habe ich deine kleinen Abdrücke wiederentdeckt, neben der Linie von meinem Ast. Über die Wiese bin ich ihnen bis nach Hause gefolgt.“\n\n„Genau da waren wir auch!“, ruft Lumi.\n\n„Ich habe Frau Moos getragen“, sagt Lumi stolz. „Und ich habe sie begleitet“, sagt Frau Moos. Mama lächelt. „Wie gut, dass ihr zusammengeblieben seid.“\n\nMittlerweile ist es schon Nachmittag, aber jetzt gibt es endlich Lumis Lieblingsblätter. Mama zeigt auf den flachen Felsen. „Beim nächsten Mal wartet ihr beide hier am Schlafplatz. Ist die Mulde nass, treffen wir uns am Felsen. Abgemacht?“ Lumi nickt und knabbert zufrieden weiter.\n\nAm Abend kuscheln sich die beiden auf dem trockenen Felsen zusammen. Vorher reiben sie sich gemeinsam am Minzbusch. Frau Moos hat es sich neben ihnen gemütlich gemacht.\n\nEs riecht ganz herrlich nach Zuhause.";
 const STATIONS = [
   {
-    "name": "Die nasse Schlafmulde",
-    "emblem": "💧",
-    "place": "Knolles Schlafplatz",
+    "name": "Die Schlafmulde",
+    "emblem": "🦕",
+    "place": "Lumis Schlafplatz",
     "hintIcons": "💧",
     "hint": "In der Mulde hat sich Regenwasser gesammelt.",
-    "intro": "In der Nacht hat es so heftig geregnet, dass der Bach über sein Ufer getreten ist. Knolle möchte sich noch ein bisschen hinlegen, bis Mama kommt. Doch kaum hat sie einen Fuß in die Schlafmulde gesetzt, hüpft sie auch schon wieder heraus.\n\n„Igitt, was ist denn über Nacht in meiner Mulde gelandet?“",
-    "childPrompt": "Was ist in Knolles Schlafmulde?",
-    "adultPrompt": "Was ist in Knolles Schlafmulde?",
+    "intro": "In der Nacht hat es heftig geregnet. Der Regen hat inzwischen aufgehört, aber der Bach ist immer voller geworden.\n\nLumi möchte sich noch ein bisschen hinlegen, bis Mama kommt. Doch kaum hat sie einen Fuß in die Schlafmulde gesetzt, hüpft sie auch schon wieder heraus. „Igitt, was ist denn da hineingelaufen?“",
+    "childPrompt": "Was ist in Lumis Schlafmulde?",
+    "adultPrompt": "Was ist in Lumis Schlafmulde?",
     "adultOptions": [
       {
         "symbol": "❄️",
@@ -27,7 +27,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 1,
-    "storyHint": "„Lauter Wasser!“, ruft Knolle. „Jetzt habe ich eine Badewanne statt eines Bettes.“\n\nFrau Moos schüttelt den Kopf und lächelt. „Wir können deiner Mama auf ihrem gewohnten Weg zu den Bäumen entgegengehen. Ich kenne ihn gut und bleibe bei dir.“\n\nAuf der feuchten Erde sind allerlei Fußabdrücke zu sehen. Ein kleiner Vogel ist vorbeigetrippelt, und ein anderer Dino kam zum Bach. „Die Füße meiner Mama sind riesengroß und rund“, erklärt Knolle. „Meine eigenen Füße sind noch ganz klein dagegen. Ich weiß genau, welche Spur ihr gehört!“",
+    "storyHint": "„Lauter Wasser!“, ruft Lumi. „Jetzt habe ich eine Badewanne statt eines Bettes.“\n\n„Gerade eben ist der Bach über sein Ufer geschwappt“, sagt Frau Moos.\n\nLumi schaut sich um. Sogar der große Felsen neben der Mulde ist noch nass.\n\n„Mama kommt sonst immer aus derselben Richtung von den hohen Bäumen zurück“, sagt Frau Moos. „Ich kenne mich im Tal gut aus. Wir können ihr ein Stück entgegengehen. Dabei bleiben wir zusammen.“\n\nAuf dem Weg, ein bisschen höher als der Bach, sind allerlei Fußabdrücke zu sehen. Der Nachtregen hat die alten Spuren verwischt. Diese hier sind also erst heute entstanden. Ein kleiner Vogel ist vorbeigetrippelt, und ein anderer Dino kam zum Trinken. „Die Füße meiner Mama sind riesengroß und rund“, erklärt Lumi. „Meine eigenen Füße sind noch ganz klein dagegen. Ich weiß genau, welche Spur ihr gehört!“",
     "childOptions": [
       {
         "symbol": "",
@@ -49,7 +49,7 @@ const STATIONS = [
       2
     ],
     "wrong": "Welche Spur passt zu Mamas großen, runden Füßen?",
-    "success": "Knolle stellt ihren kleinen Fuß in den großen runden Abdruck. Ihr Fuß ist winzig darin! Das muss Mamas Spur sein.\n\nFrau Moos macht einen Schritt. Dann noch einen. Knolle wartet geduldig, bis sie endlich fragt: „Möchtest du nicht lieber auf meinem Rücken mitreiten?“\n\n„Ich dachte schon, du fragst nie“, sagt Frau Moos. Von oben hat sie eine herrliche Aussicht. So gehen die beiden gemeinsam los, auf vier Dinofüßen."
+    "success": "Lumi stellt ihren kleinen Fuß in den großen runden Abdruck. Ihr Fuß ist winzig darin! Das muss Mamas Spur sein.\n\nFrau Moos macht einen Schritt. Dann noch einen. Lumi wartet geduldig, bis sie endlich fragt: „Möchtest du nicht lieber auf meinem Rücken mitreiten?“\n\n„Ich dachte schon, du fragst nie“, sagt Frau Moos. Von oben hat sie eine herrliche Aussicht. Immer wenn sie eine Spur aus der Nähe ansehen möchte, darf sie wieder herunterklettern. So gehen die beiden gemeinsam los, auf vier Dinofüßen."
   },
   {
     "name": "Zwischen den Felsen",
@@ -57,7 +57,7 @@ const STATIONS = [
     "place": "Zwei große Felsen",
     "hintIcons": "🪨",
     "hint": "Zwischen den beiden Felsen ist ein schmaler Durchgang.",
-    "intro": "Mamas Fußspuren führen bis zu zwei großen Felsen. Einer hat oben eine kleine Kerbe, der andere ist ganz rund. Frau Moos kennt diese Stelle, aber Knolle war noch nie hier.\n\n„Sonst warte ich immer zu Hause auf Mama“, flüstert Knolle und schaut zwischen die Felsen. „Wie kommt sie bloß auf die andere Seite?“",
+    "intro": "Mamas Fußspuren führen bis zu zwei großen Felsen. Einer hat oben eine kleine Kerbe, der andere ist ganz rund. Frau Moos kennt diese Stelle, aber Lumi war noch nie hier.\n\n„Sonst warte ich immer zu Hause auf Mama“, flüstert Lumi und schaut zwischen die Felsen. „Wie kommt sie bloß auf die andere Seite?“",
     "childPrompt": "Was siehst du zwischen den Felsen?",
     "adultPrompt": "Was siehst du zwischen den Felsen?",
     "adultOptions": [
@@ -76,7 +76,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 0,
-    "storyHint": "„Durch den schmalen Spalt“, erklärt Frau Moos. „Deine Mama kann da gerade so hindurchlaufen.“\n\nAuf der anderen Seite liegen nur Steine. Hier können sie keine Fußabdrücke mehr sehen. Dafür entdecken sie drei Wege: Auf einem liegen gelbe Blüten, auf dem zweiten kleine grüne Blätter, auf dem dritten rote Beeren.\n\nKnolle schnuppert in alle Richtungen. Plötzlich leuchten ihre Augen. „Die kleinen grünen Blätter riechen nach Minze! Mama hatte heute Morgen ein paar am Hals kleben. Die muss sie verloren haben!“",
+    "storyHint": "„Durch den schmalen Spalt“, erklärt Frau Moos. „Deine Mama kann da gerade so hindurchlaufen.“\n\nAuf der anderen Seite liegen nur harte Steine, auf denen die Fußabdrücke nicht zu erkennen sind. Drei Wege führen in Richtung der hohen Bäume, und Frau Moos weiß nicht, welchen Mama heute genommen hat. Auf einem liegen gelbe Blüten, auf einem kleine grüne Blätter und auf dem dritten rote Beeren.\n\nLumi schnuppert in alle Richtungen. Plötzlich leuchten ihre Augen. „Die kleinen grünen Blätter riechen nach Minze! Bestimmt sind sie von Mamas Hals gefallen, als sie vorhin hier entlanglief.“",
     "childOptions": [
       {
         "symbol": "🌼",
@@ -95,7 +95,7 @@ const STATIONS = [
       1
     ],
     "wrong": "Hör noch einmal hin: Was riecht nach Minze?",
-    "success": "Die beiden folgen den kleinen grünen Blättern über die Steine. Frau Moos streichelt Knolles Rücken.\n\n„Ohne deine gute Nase wäre ich glatt an Mamas Spur vorbeigelaufen.“\n\n„Und ohne dich“, sagt Knolle, „säße ich noch in meiner Badewanne.“\n\nHinter den Steinen wachsen die Bäume höher und höher. Hier hat Mama bestimmt gefrühstückt."
+    "success": "Die beiden folgen den kleinen grünen Blättern über die Steine. Frau Moos streichelt Lumis Rücken.\n\n„Ohne deine gute Nase wäre ich glatt an Mamas Spur vorbeigelaufen.“\n\n„Und ohne dich“, sagt Lumi, „hätte ich mich nie bis hierher getraut.“\n\nHinter den Steinen wachsen die Bäume höher und höher. Hier hat Mama bestimmt gefrühstückt."
   },
   {
     "name": "Die hohen Bäume",
@@ -103,7 +103,7 @@ const STATIONS = [
     "place": "Mamas Frühstücksplatz",
     "hintIcons": "🌳",
     "hint": "Ein hoher Baum ist ganz oben kahl.",
-    "intro": "Knolle reckt den Hals, bis sie fast den Himmel sieht. Die Bäume tragen ein dichtes grünes Blätterdach. Doch an einem Baum sieht es ganz anders aus als an den anderen.\n\n„Schau mal, Frau Moos! Was ist mit diesem Baum passiert?“",
+    "intro": "Lumi reckt den Hals, bis sie fast den Himmel sieht. Die Bäume tragen ein dichtes grünes Blätterdach. Doch an einem Baum sieht es ganz anders aus als an den anderen.\n\n„Schau mal, Frau Moos! Was ist mit diesem Baum passiert?“",
     "childPrompt": "Wie sieht einer der hohen Bäume aus?",
     "adultPrompt": "Wie sieht einer der hohen Bäume aus?",
     "adultOptions": [
@@ -122,7 +122,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 2,
-    "storyHint": "„Die Blätter dort oben sind abgefressen“, sagt Frau Moos. „Hier hat jemand mit einem besonders langen Hals gefrühstückt.“\n\nKnolle entdeckt eine Stelle, an der ein langer, belaubter Zweig abgebrochen ist. „Das sind meine Lieblingsblätter! Die wachsen so hoch, dass ich nicht einmal drankomme.“\n\n„Vielleicht bringt deine Mama dir den langen Ast zum Frühstück mit“, überlegt Frau Moos. „Wenn sie ihn im Maul trägt, schleift seine Spitze über die Erde. Dann finden wir neben ihren großen Fußabdrücken eine lange Linie.“",
+    "storyHint": "„Die Blätter dort oben sind abgefressen“, sagt Frau Moos. „Hier hat jemand mit einem besonders langen Hals gefrühstückt.“\n\nLumi entdeckt eine Stelle, an der ein langer, belaubter Zweig abgebrochen ist. „Das sind meine Lieblingsblätter! Die wachsen so hoch, dass ich nicht einmal drankomme.“\n\n„Vielleicht bringt deine Mama dir den langen Ast zum Frühstück mit“, überlegt Frau Moos. „Wenn sie ihn im Maul trägt, schleift seine Spitze über die Erde. Dann finden wir neben ihren großen Fußabdrücken eine lange Linie.“",
     "childOptions": [
       {
         "symbol": "",
@@ -144,15 +144,15 @@ const STATIONS = [
       0
     ],
     "wrong": "Welche Spur hat zusätzlich eine lange Linie?",
-    "success": "Und tatsächlich! Auf dem weichen Boden verläuft eine lange Linie neben den großen runden Füßen.\n\n„Mama hat an mich gedacht!“, ruft Knolle und hüpft so fröhlich, dass sich Frau Moos auf ihrem Rücken gut festhalten muss.\n\nDie Spur führt wieder in die Richtung, aus der sie gekommen sind. Knolle kann es kaum erwarten, Mama zu treffen."
+    "success": "Und tatsächlich! Auf dem weichen Boden verläuft eine lange Linie neben den großen runden Fußabdrücken.\n\n„Vielleicht bringt Mama mir wirklich Frühstück mit!“, ruft Lumi und hüpft so fröhlich, dass sich Frau Moos auf ihrem Rücken gut festhalten muss.\n\nDie Spur führt wieder in die Richtung, aus der sie gekommen sind. Lumi kann es kaum erwarten, Mama zu treffen."
   },
   {
     "name": "Die Felsen von hinten",
-    "emblem": "🍃",
+    "emblem": "🪨",
     "place": "Wieder am Felsspalt",
     "hintIcons": "🍃",
     "hint": "An beiden Seiten des Spalts hängen grüne Blätter.",
-    "intro": "Die Spur führt zu den beiden Felsen zurück, diesmal von der anderen Seite. Knolle erkennt den runden Felsen und die Kerbe oben am anderen sofort wieder.\n\n„Da sind wir doch vorhin durchgelaufen!“\n\nDer Boden vor dem Spalt ist ganz zertrampelt. An den beiden Steinwänden ist etwas hängen geblieben. Was ist es?",
+    "intro": "Die Spur führt zu den beiden Felsen zurück, diesmal von der anderen Seite. Lumi erkennt den runden Felsen und die Kerbe oben am anderen sofort wieder.\n\n„Da sind wir doch vorhin durchgelaufen!“\n\nDer Boden vor dem Spalt ist ganz zertrampelt. An den beiden Steinwänden ist etwas hängen geblieben. Was ist es?",
     "childPrompt": "Was hängt am Felsspalt?",
     "adultPrompt": "Was hängt am Felsspalt?",
     "adultOptions": [
@@ -170,7 +170,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 1,
-    "storyHint": "„Blätter von meinem Ast!“, ruft Knolle.\n\nFrau Moos nickt. „Jetzt verstehe ich, warum sie so lange braucht. Deine Mama passt allein durch den Spalt, aber mit dem langen Ast quer im Maul ist sie viel zu breit. Sie musste außen herum.“\n\nNeben ihnen liegt ein steiler Berg. Auf der anderen Seite wächst ein dichter Wald. Doch der Ast würde dort zwischen den Bäumen hängen bleiben. „Über die weite Wiese hat Mama genug Platz“, sagt Frau Moos. „Dort gehen wir entlang.“",
+    "storyHint": "„Das sind dieselben Blätter wie oben an den Bäumen!“, ruft Lumi.\n\nFrau Moos nickt. „Jetzt verstehe ich, warum sie so lange braucht. Deine Mama passt allein durch den Spalt, aber mit dem langen Ast quer im Maul ist sie viel zu breit. Sie musste außen herum.“\n\nLumi schaut sich um. Auf den steilen Berg möchte sie mit einem so langen Ast lieber nicht klettern, und im dichten Wald würde er zwischen den Bäumen hängen bleiben. „Aber über die weite Wiese hat Mama genug Platz!“, ruft sie.",
     "childOptions": [
       {
         "symbol": "",
@@ -192,15 +192,15 @@ const STATIONS = [
       2
     ],
     "wrong": "Wo ist genug Platz für den langen Ast?",
-    "success": "Am Rand der Wiese finden sie tatsächlich einen breiten Streifen im plattgedrückten Grün, daneben die lange Linie. Die beiden folgen der Spur über die Wiese.\n\n„Das ist aber ein großer Umweg“, sagt Knolle nach einer Weile.\n\n„Mama wollte dir eben deine Lieblingsblätter mitbringen“, antwortet Frau Moos. „Dafür ist sie heute einen ganz anderen Weg gegangen.“"
+    "success": "Am Rand der Wiese finden sie Mamas Spur wieder. Die großen Abdrücke und die Linie von der Astspitze führen durch das plattgedrückte Grün. Die beiden folgen ihnen über die Wiese.\n\n„Das ist aber ein großer Umweg“, sagt Lumi nach einer Weile.\n\n„Mama wollte dir eben deine Lieblingsblätter mitbringen“, antwortet Frau Moos. „Dafür ist sie heute einen ganz anderen Weg gegangen.“"
   },
   {
-    "name": "Wieder zu Hause",
-    "emblem": "🌿",
-    "place": "Die Schlafmulde am Bach",
+    "name": "Hinter den Farnen",
+    "emblem": "🔎",
+    "place": "Hinter den Farnen",
     "hintIcons": "🌿",
     "hint": "Ein langer grüner Ast liegt neben der Mulde.",
-    "intro": "Am Ende der Wiese wachsen hohe Farne. Knolle schiebt sie mit dem Kopf beiseite und bleibt verblüfft stehen. Da ist ihr Bach! Da ist ihre nasse Schlafmulde! Sie sind wieder zu Hause.\n\nAber neben der Mulde liegt etwas, das am Morgen noch nicht da war. Was hat sich verändert?",
+    "intro": "Am Ende der Wiese wachsen hohe Farne. Lumi schiebt sie mit dem Kopf beiseite und bleibt verblüfft stehen. Da ist ihr Bach! Da ist ihre nasse Schlafmulde! Sie sind wieder zu Hause.\n\nAber neben der Mulde liegt etwas, das am Morgen noch nicht da war. Was hat sich verändert?",
     "childPrompt": "Was liegt jetzt neben der Schlafmulde?",
     "adultPrompt": "Was liegt jetzt neben der Schlafmulde?",
     "adultOptions": [
@@ -219,7 +219,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 0,
-    "storyHint": "„Mein Frühstück!“, jubelt Knolle. Der lange Ast liegt direkt vor ihr. „Dann war Mama schon hier!“\n\nFrau Moos schaut genauer hin. „Erinnerst du dich an deine kleinen Fußspuren von heute früh? Hier, wo wir losgegangen sind, sind jetzt neue große Spuren direkt daneben.“\n\nKnolle blickt auf die Erde. „Die kleinen Spuren sind von mir, und die großen sind von Mama! Beide führen zum Felsspalt.“\n\n„Das bedeutet, dass Mama jetzt nach euch sucht“, sagt Frau Moos. „Sie ist deinen kleinen Fußspuren nachgegangen.“",
+    "storyHint": "„Mein Frühstück!“, jubelt Lumi. Der lange Ast liegt direkt vor ihr. „Dann war Mama schon hier!“\n\nFrau Moos klettert von Lumis Rücken und zeigt auf den feuchten Weg. „Schau, hier ist einer deiner kleinen Fußabdrücke. Aber ein Stück davon ist weg, weil ein großer Fuß darübergetreten ist.“\n\nLumi beugt sich hinunter und erkennt den großen Abdruck, der einen kleinen zum Teil zudeckt. „Da ist Mama ja auf meine Spur getreten!“\n\n„Genau“, sagt Frau Moos. „Erst sind wir hier vorbeigelaufen, dann Mama. Sie ist deinen kleinen Spuren bis zum Felsspalt nachgegangen. Mama sucht jetzt nach uns!“",
     "childOptions": [
       {
         "symbol": "",
@@ -228,20 +228,20 @@ const STATIONS = [
       },
       {
         "symbol": "",
-        "label": "Kleine und große Spuren nebeneinander",
-        "visual": "paired-tracks"
+        "label": "Großer Abdruck über einem kleinen",
+        "visual": "overlap-tracks"
       },
       {
         "symbol": "",
-        "label": "Nur kleine Fußspuren",
-        "visual": "little-tracks"
+        "label": "Große und kleine Abdrücke nebeneinander",
+        "visual": "paired-tracks"
       }
     ],
     "childCorrect": [
       1
     ],
-    "wrong": "Welche Spuren liegen direkt nebeneinander?",
-    "success": "„Dann schnell hinterher!“, ruft Knolle.\n\n„Warte mal“, sagt Frau Moos sanft. „Du bist Mamas Spur nachgelaufen. Nun läuft Mama deiner Spur nach. Wenn wir wieder loslaufen, suchen wir einander vielleicht den ganzen Tag.“\n\nKnolle überlegt. „Dann bleiben wir hier, bis Mama auch zurückkommt.“\n\n„Genau“, sagt Frau Moos. „Und wir suchen uns einen guten Platz, an dem sie uns gleich sehen kann.“"
+    "wrong": "Auf welchem Bild ist ein großer Abdruck über einem kleinen?",
+    "success": "„Dann schnell hinterher!“, ruft Lumi.\n\n„Warte mal“, sagt Frau Moos sanft. „Wir sind gerade den ganzen Weg im Kreis gelaufen. Und Mama läuft jetzt denselben Kreis hinter uns her.“\n\nLumi denkt einen Augenblick nach. „Wenn wir wieder loslaufen, laufen wir ja immer weiter im Kreis! Dann bleiben wir hier, bis sie zurückkommt.“\n\n„Genau“, sagt Frau Moos. „Und wir suchen uns einen guten Platz, an dem sie uns gleich sehen kann.“"
   },
   {
     "name": "Ein Platz zum Warten",
@@ -249,7 +249,7 @@ const STATIONS = [
     "place": "Am sonnigen Felsen",
     "hintIcons": "☀️",
     "hint": "Ein großer flacher Felsen liegt in der Sonne.",
-    "intro": "Knolle kann sich nicht in die nasse Mulde setzen, und hinter den hohen Farnen sieht man sie kaum. Zum Glück fällt ein warmer Sonnenstrahl auf einen trockenen Platz direkt neben der Mulde.\n\n„Schau dort hinüber“, sagt Frau Moos. „Das ist ein prima Platz zum Warten!“ Was hat sie entdeckt?",
+    "intro": "In die Mulde kann sich Lumi noch immer nicht setzen, und hinter den hohen Farnen sieht Mama sie kaum. Doch inzwischen scheint die Sonne auf den breiten Platz neben dem Bach. Am Morgen war er noch ganz nass, jetzt ist er warm und trocken.\n\n„Schau dort hinüber“, sagt Frau Moos. „Das ist ein prima Platz zum Warten!“ Was hat sie entdeckt?",
     "childPrompt": "Welcher Platz liegt trocken und sonnig am Bach?",
     "adultPrompt": "Welcher Platz liegt trocken und sonnig am Bach?",
     "adultOptions": [
@@ -270,7 +270,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 2,
-    "storyHint": "Knolle klettert auf den breiten, flachen Felsen, und Frau Moos rutscht von ihrem Rücken herunter. Sie machen es sich nebeneinander gemütlich.\n\n„Mama schaut bestimmt auf meine Fußspuren“, überlegt Knolle. „Wenn etwas über den Farnen wackelt, schaut sie vielleicht nach oben.“\n\nDer lange Ast mit ihren Lieblingsblättern liegt gleich neben dem Felsen. Knolle nimmt die dünne, belaubte Spitze vorsichtig ins Maul. Das andere Ende bleibt am Boden. „Den kann ich so hoch halten, dass die Blätter über den Farnen zu sehen sind!“",
+    "storyHint": "Lumi klettert auf den breiten, flachen Felsen. Frau Moos krabbelt langsam hinterher, und Lumi wartet auf sie. Oben machen sie es sich nebeneinander gemütlich.\n\n„Mama schaut bestimmt auf meine Fußspuren“, überlegt Lumi. „Wenn etwas über den Farnen wackelt, schaut sie vielleicht nach oben.“\n\nLumi schaut hinunter. Der lange Ast mit ihren Lieblingsblättern liegt gleich neben dem Felsen. „Wenn ich die dünne Spitze hochhebe, können die Blätter über den Farnen rascheln. Das andere Ende kann einfach am Boden bleiben!“",
     "childOptions": [
       {
         "symbol": "",
@@ -291,8 +291,8 @@ const STATIONS = [
     "childCorrect": [
       0
     ],
-    "wrong": "Womit möchte Knolle oben über den Farnen winken?",
-    "success": "Knolle reckt ihren langen Hals und hebt die Spitze des Astes so hoch sie kann. Die Blätter rascheln im Wind.\n\nEine Weile hören sie nur den Bach. Dann schnuppert Knolle. „Minze“, flüstert sie.\n\nAuf der Wiese bewegen sich die Farne. Mama kommt! Sie schaut auf die kleinen Fußspuren am Boden, bis es über ihr raschelt. Da hebt sie den Kopf, entdeckt den grünen Ast und darunter ihr kleines Dinomädchen.\n\n„Da bist du ja!“, rufen beide gleichzeitig."
+    "wrong": "Womit möchte Lumi oben über den Farnen winken?",
+    "success": "Lumi nimmt die dünne Spitze des Astes ins Maul und hält sie mit ihrem langen Hals so hoch sie kann. Die Blätter rascheln im Wind.\n\nEine Weile hören sie nur den Bach. Dann schnuppert Lumi. „Minze“, flüstert sie.\n\nAm Rand der Wiese bewegen sich die Farne. Mama kommt! Sie schaut auf die kleinen Fußspuren am Boden, bis es über ihr raschelt. Da hebt sie den Kopf, entdeckt den grünen Ast und darunter ihr kleines Dinomädchen.\n\n„Da bist du ja!“, rufen beide gleichzeitig."
   }
 ];
 const ADULT_HELP = [
@@ -305,11 +305,11 @@ const ADULT_HELP = [
 ];
 const LISTEN_HELP = [
   "Wie sind Mamas Füße geformt, und wie groß sind sie?",
-  "Welche Blätter erkennt Knolle am Minzgeruch?",
+  "Welche Blätter erkennt Lumi am Minzgeruch?",
   "Was hinterlässt die Spitze des Astes neben Mamas großen Spuren?",
   "Wo ist viel Platz, ohne dass der Ast zwischen Bäumen hängen bleibt?",
-  "Welche zwei Größen von Fußspuren führen zum Felsspalt?",
-  "Was kann Knolle so hoch halten, dass es über die Farne hinausragt?"
+  "Bei welcher Spur hat der große Fuß einen Teil des kleinen Abdrucks zugedeckt?",
+  "Was kann Lumi so hoch halten, dass es über die Farne hinausragt?"
 ];
 const app=document.querySelector('#app');
 const home=document.querySelector('#home-button');
@@ -352,15 +352,15 @@ function copyLink(button,r){
 }
 function homeView(){
  return `<section class="home">
-   <div class="home-art"><img alt="Knolle, ein kleiner orangefarbener Langhalsdino, mit Schildkröte Frau Moos" src="assets/dino-cover.webp"><div class="art-caption">Gemeinsam durch das Tal der Dinos.</div></div>
+   <div class="home-art"><img alt="Lumi, ein kleiner orangefarbener Langhalsdino, mit Schildkröte Frau Moos" src="assets/dino-cover.webp"><div class="art-caption">Gemeinsam durch das Tal der Dinos.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Kollektion 1 · Abenteuer 04 · Testversion 0.1</div>
+    <div class="eyebrow">Kollektion 1 · Abenteuer 04 · Testversion 0.2</div>
     <h1>Der kleine Dino sucht seine Mama</h1>
-    <p class="lead">Knolle wartet auf ihre Mama. Folgt mit Frau Moos den Spuren im grünen Tal und findet gemeinsam heraus, wo Mama geblieben ist.</p>
+    <p class="lead">Lumi wartet auf ihre Mama. Folgt mit Frau Moos den Spuren im grünen Tal und findet gemeinsam heraus, wo Mama geblieben ist.</p>
     <div class="chips"><span>2 Spieler</span><span>4–6 Jahre + Erwachsene</span><span>ca. 15–25 Min.</span></div>
     <p><strong>Wer spielt auf diesem Gerät?</strong></p>
     <div class="role-buttons">
-      <a class="role-option" href="${e(url('kind',0))}" data-role="kind"><span class="role-icon">🧭</span><span><strong>Ich bin das Kind</strong><small>Entdecke die Dino-Spuren und hilf Knolle.</small></span><span class="role-arrow" aria-hidden="true">›</span></a>
+      <a class="role-option" href="${e(url('kind',0))}" data-role="kind"><span class="role-icon">🧭</span><span><strong>Ich bin das Kind</strong><small>Entdecke die Dino-Spuren und hilf Lumi.</small></span><span class="role-arrow" aria-hidden="true">›</span></a>
       <a class="role-option adult" href="${e(url('oma',0))}" data-role="oma"><span class="role-icon">📖</span><span><strong>Ich bin Oma, Opa oder Begleitung</strong><small>Lies die Geschichte aus dem Dino-Buch vor.</small></span><span class="role-arrow" aria-hidden="true">›</span></a>
     </div>
    </div>
@@ -374,12 +374,12 @@ function homeView(){
 function introView(){
  const adult=role==='oma';
  return `<section class="intro">
-   <div><img src="assets/dino-cover.webp" alt="Knolle und Frau Moos im grünen Dinotal"></div>
+   <div><img src="assets/dino-cover.webp" alt="Lumi und Frau Moos im grünen Dinotal"></div>
    <div class="intro-body">
     <span class="role-pill">${adult?'📖 Dino-Buch':'🧭 Dino-Entdecker'}</span>
     <h1>${adult?'Du hast das Dino-Buch!':'Du bist Dino-Entdecker!'}</h1>
     ${adult?`<div class="invite"><strong>Zuerst: Ruft euch an.</strong><p>Schick diesen Link an dein Enkelkind. Damit öffnet sich direkt die Kinderrolle. Ein Telefonanruf mit Lautsprecher reicht.</p><button class="secondary copy-link" data-copy="kind">Link fürs Kind kopieren</button></div>`:''}
-    <div class="role-guide"><strong>${adult?'So spielt ihr zusammen':'So helft ihr Knolle'}</strong>
+    <div class="role-guide"><strong>${adult?'So spielt ihr zusammen':'So helft ihr Lumi'}</strong>
       ${adult?`<ol><li>📖 Lies die cremefarbenen Geschichtentexte laut. Das Kind beschreibt sein Bild; du wählst das passende Bild im Buch.</li><li><img class="listen-mini" src="../assets/mumpf-lauscht.webp" alt=""> Lies den neuen Abschnitt vor. Sag danach: „Jetzt tipp auf den kleinen Drachen.“ Das Kind löst selbst.</li><li>✨ Bestätige, wenn das Kind fertig ist. Lies weiter. Erst wenn beide bereit sind, wechseln beide ins nächste Kapitel.</li></ol><p>Grüne Hinweise sind nur für dich. Die Geräte wechseln nicht automatisch.</p>`:`<div class="kid-rules"><span>👀 <b>Schau aufs Bild.</b></span><span>🗣️ <b>Erzähl, was du siehst.</b></span><span><img class="listen-mini" src="../assets/mumpf-lauscht.webp" alt=""> <b>Hör zu und tippe auf den kleinen Drachen, wenn Oma oder Opa fertig ist.</b></span></div>`}
     </div>
     <div class="prolog reading-card"><span class="reading-heading">${adult?'📖 Laut vorlesen · Die Geschichte beginnt':'📖 Die Geschichte beginnt'}</span><p class="reading-text">${e(PROLOG)}</p></div>
@@ -442,7 +442,7 @@ function gameView(){
  </div></section>`;
 }
 function endView(){
- return `<section class="end"><img src="assets/dino-finale.webp" alt="Knolle kuschelt sich auf dem sonnigen Felsen an ihre Mama. Frau Moos sitzt neben ihnen."><div class="end-body"><div class="eyebrow">Alles ist wieder gut</div><h1>Knolle hat ihre Mama wieder!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Dino-Gruß</b><p>Wenn ihr Lust habt, macht euch ganz groß wie ein Langhalsdino und winkt euch zu. Vielleicht wird das euer eigener Dino-Gruß für den nächsten Anruf.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
+ return `<section class="end"><img src="assets/dino-finale.webp" alt="Lumi kuschelt sich auf dem sonnigen Felsen an ihre Mama. Frau Moos sitzt neben ihnen."><div class="end-body"><div class="eyebrow">Alles ist wieder gut</div><h1>Lumi hat ihre Mama wieder!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Dino-Gruß</b><p>Wenn ihr Lust habt, macht euch ganz groß wie ein Langhalsdino und winkt euch zu. Vielleicht wird das euer eigener Dino-Gruß für den nächsten Anruf.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
 }
 function render(scroll=false){
  home.hidden=page==='home';

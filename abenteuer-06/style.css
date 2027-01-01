@@ -357,3 +357,8 @@ body{background:radial-gradient(ellipse at 85% 4%,#fff3c9 0%,transparent 55%),va
 .dino-picto.mountain{background-position:33.33333% 100.00000%}
 .dino-picto.flower{background-position:66.66667% 100.00000%}
 .dino-picto.turtle{background-position:100.00000% 100.00000%}
+
+/* V0.2: The first picture shows only the branch. The overlapping prints
+   become visible only among the choices after the spoken clue. */
+.scene-art.scene-4{background-image:url('assets/dino-farnen-v02.webp');background-size:100% 100%;background-position:center}
+.dino-picto.overlap-tracks{background-image:url('assets/dino-spuren-v02.webp');background-size:100% 100%;background-position:center}
