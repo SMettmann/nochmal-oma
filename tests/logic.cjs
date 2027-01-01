@@ -22,12 +22,12 @@ for(let i=0;i<6;i++){
  const intro=run('e(STATIONS['+i+'].intro)'), clue=run('e(STATIONS['+i+'].storyHint)'), ending=run('e(STATIONS['+i+'].success)');
  for(const [role,answer] of [['kind',child[i]],['oma',[adult[i]]]]){
   run(`navigate('${role}',${i+1})`);assert.equal(run('solved'),false);assert.equal(run('confirmed'),false);assert.equal(run('chapterDone()'),false);
-  lacks('id="next"');lacks('Euer eigener Gruß');has(intro);lacks(clue);lacks(ending);lacks('class="private-solution"');
+  lacks('id="next"');lacks('Euer eigener Gruß');has('chapter-recovery');has(intro);lacks(clue);lacks(ending);lacks('class="private-solution"');
   has('<p class="reading-text">'+intro+'</p>');
   if(role==='kind'){
-    has('Jetzt lösen');lacks('data-choice=');
+    has('Tipp gehört!');lacks('data-choice=');
     run(`choose(${answer[0]}, {})`);assert.equal(run('picked.length'),0);
-    run('heard=true;render()');has('data-choice=');lacks(clue);lacks(ending);
+    run('heard=true;render()');has('data-choice=');has('id="listen-again"');lacks(clue);lacks(ending);
   } else {has('Laut vorlesen');has('Nicht vorlesen');has('data-choice=');}
   const wrong=(answer[0]+1)%3;for(let j=0;j<2;j++)run(`choose(${wrong},{classList:{add(){}},setAttribute(){}})`);
   assert.equal(run('solved'),false);has('option hint');
@@ -45,4 +45,8 @@ for(let i=0;i<6;i++){
 }
 for(const role of ["kind","oma"]){run(`navigate('${role}',7)`);has('Mumpf ist wieder da!');has('Euer eigener Gruß');has('Wenn ihr Lust habt');}
 run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(const role of ["kind","oma"]){run(`navigate('${role}',0)`);has('id="begin"');has('Die Geschichte beginnt');}run('navigate(null)');has('Ich bin das Kind');
+run("navigate('kind',4);heard=true;render()");has('body-picto elbow');has('body-picto belly');has('body-picto knee');
+run("navigate('kind',5);heard=true;render()");has('scene-picto tail');
+run("navigate('kind',6);heard=true;render()");has('scene-picto frog-sound');has('scene-picto wanda-word');has('scene-picto giant-move');
+run("navigate('kind',3);heard=true;choose(3,{});render()");assert.equal(run('picked.length'),1);run('returnToListening();render()');assert.equal(run('picked.length'),1);has('Tipp gehört!');run('heard=true;render()');assert.equal(run('picked.length'),1);has('option picked');
 console.log('PASS: alle 6 Kapitel, 12 Rollen-Kapitel-Kombinationen und Finale. Browserlayout und reale Gespräche benötigen getrennte Praxistests.');

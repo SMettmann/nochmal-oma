@@ -264,3 +264,49 @@ dialog::backdrop { background:#27382c90; }
 /* V0.5: Natural paragraphs for reading aloud. */
 .reading-text,.past-story p{white-space:pre-line;}
 .end-greeting{width:100%;max-width:620px;text-align:left;}
+
+/* V0.6: Clear turn cues, pictograms for non-readers and manual chapter recovery. */
+.kid-rules{display:grid;gap:7px;}
+.kid-rules span{display:flex;align-items:flex-start;gap:9px;font-size:15px;}
+.invite summary,.chapter-recovery summary{cursor:pointer;font-weight:700;color:var(--forest-dark);}
+.heard-button span{font-size:29px;line-height:1;}
+.listen-again{min-height:44px;font-size:14px;}
+.chapter-recovery{border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--muted);}
+.chapter-recovery p{margin:8px 0;}
+.chapter-jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;}
+.chapter-jump button{padding:7px;min-width:0;}
+.chapter-jump button[aria-current="step"]{background:var(--sage);border-color:#6d946c;}
+.body-picto,.scene-picto{display:inline-block;width:clamp(49px,6.3vw,74px);aspect-ratio:1;position:relative;flex:none;border-radius:12px;vertical-align:middle;}
+.body-picto{background:#f0edde;overflow:hidden;}
+.body-picto>span{position:absolute;display:block;}
+.body-head,.body-torso,.body-arm,.body-leg{background:#597c63;}
+.body-head{width:24%;height:24%;left:38%;top:5%;border-radius:100%;}
+.body-torso{width:32%;height:34%;left:34%;top:29%;border-radius:24% 24% 32% 32%;}
+.body-arm{width:13%;height:43%;top:30%;border-radius:100px;transform-origin:50% 10%;}
+.body-arm.left{left:33%;transform:rotate(32deg);}
+.body-arm.right{right:33%;transform:rotate(-32deg);}
+.body-leg{width:15%;height:39%;top:59%;border-radius:100px;transform-origin:50% 10%;}
+.body-leg.left{left:37%;transform:rotate(12deg);}
+.body-leg.right{right:37%;transform:rotate(-12deg);}
+.body-marker{width:33%;height:33%;border:2px solid #a34914;border-radius:100%;background:#ffcb60a0;box-shadow:0 0 0 1px #fff3d4;transform:translate(-50%,-50%);}
+.elbow .body-marker{left:25%;top:53%;}
+.belly .body-marker{left:50%;top:49%;}
+.knee .body-marker{left:61%;top:79%;}
+.scene-picto{background-image:url('assets/abenteuer-szenen.webp');background-repeat:no-repeat;overflow:hidden;}
+.scene-picto.tail{background-size:720% 480%;background-position:79% 98%;}
+.scene-picto.frog-sound{background-size:600% 400%;background-position:100% 21%;}
+.scene-picto.wanda-word{background-size:480% 320%;background-position:44% 6%;}
+.scene-picto.giant-move{background-size:300% 200%;background-position:0 100%;}
+.scene-picto>span{position:absolute;right:2px;bottom:2px;display:grid;place-items:center;min-width:35%;height:34%;font-size:clamp(16px,2.4vw,25px);font-weight:900;color:#264c39;background:#fff9e6;border-radius:50%;line-height:1;}
+.scene-picto.tail>span{display:none;}
+.seq-slot .mini{width:27px;border-radius:6px;}
+.seq-slot .mini>span:last-child:not(.body-marker){font-size:11px;}
+.seq-slot .symbol{font-size:20px;}
+.role-status,.game-panel,.intro-body,.home-content{overflow-wrap:anywhere;}
+@media (max-width:740px){
+  .body-picto,.scene-picto{width:55px;}
+  .seq-slot .mini{width:27px;}
+  .kid-rules span{font-size:14px;}
+  .chapter-jump button{min-height:44px;}
+}
+@media (max-width:360px){.body-picto,.scene-picto{width:45px;}.seq-slot .mini{width:25px;}}

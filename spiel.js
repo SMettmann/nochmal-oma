@@ -49,7 +49,7 @@ const STATIONS = [
     adultPrompt:'Wo sind die Hände des Riesen?',
     adultOptions:[{symbol:'🙆',label:'Am Kopf'},{symbol:'👃 👂',label:'Nase + Ohr'},{symbol:'🫃',label:'Am Bauch'}], adultCorrect:1,
     key:['🔵','🟨'], storyHint:"„Nase zu, Ohr zu, dann gibt der Schluckauf Ruh“, näselt der Riese. „Das wollte ich Mumpf zeigen. Doch dann kam der lauteste Hicks von allen, und jetzt hänge ich fest!“\n\nEr überlegt. „Meine Großmutter kannte sich mit Knoten aus. Zuerst wackelte sie mit den Knien, bis alles locker war. Danach rieb sie sich den Bauch, bis sie lachen musste. Einem Lachen hält kein Knoten stand. Helft ihr mir?“",
-    childOptions:[{symbol:'🔺',label:'Ellbogen'},{symbol:'🟨',label:'Bauch'},{symbol:'🔵',label:'Knie'}], childCorrect:[2,1],
+    childOptions:[{symbol:'💪',label:'Ellbogen',visual:'elbow'},{symbol:'🧍',label:'Bauch',visual:'belly'},{symbol:'🦵',label:'Knie',visual:'knee'}], childCorrect:[2,1],
     wrong:'Huch, jetzt kichert der Ellbogen! Probiert es noch einmal.',
     success:"„Ho! Hoho! HOHOHO!“ Der Riese lacht, und plopp, sind seine Hände wieder frei. Doch dann wird er ganz still. „Mumpf dachte wohl, er hätte mir wehgetan. Ich habe gerufen: Geh nicht weg! Aber ausgerechnet beim Wort nicht kam ein Hicks. Mumpf hörte nur: Geh … HICKS … weg! Er sagte, dann hole er seinen Koffer.“\n\nWanda schaut den Frosch an. „Jetzt verstehe ich! Er glaubt, wir wollen ihn nicht mehr dabeihaben. Schnell, bevor er wirklich fortgeht!“ Der Riese führt uns zur Laternenhöhle.",
   },
@@ -61,7 +61,7 @@ const STATIONS = [
     adultPrompt:'Welche beiden Dinge beschreibt dein Mitspieler?',
     adultOptions:[{symbol:'🧦 🔴',label:'Socke + Knopf'},{symbol:'🧢 🥄',label:'Mütze + Löffel'},{symbol:'🧦 🥄',label:'Socke + Löffel'}], adultCorrect:2,
     key:['🐉'], storyHint:"„Mein Suppenlöffel!“, ruft Wanda. „Und das ist Mumpfs Schlafsocke“, brummt der Riese. „Ohne sie kann er gar nicht einschlafen. Das muss sein Koffer sein.“\n\nPlötzlich raschelt es hinter den Kissen. Im Laternenlicht blitzt eine grüne Spitze auf. „Das ist Mumpfs Drachenschwanz!“, flüstert der Frosch. „Seht ihr? Genau wie vorhin beim Bach!“",
-    childOptions:[{symbol:'🐉',label:'Drachenschwanz'},{symbol:'🪢',label:'Seil'},{symbol:'🧣',label:'Schal'}], childCorrect:[0],
+    childOptions:[{symbol:'🐉',label:'Drachenschwanz',visual:'tail'},{symbol:'🪢',label:'Seil'},{symbol:'🧣',label:'Schal'}], childCorrect:[0],
     wrong:'„Ich bin kein Drache! Ich bin nur gemütlich.“',
     success:"„Hicks!“ Der Schwanz zuckt zurück. Vom übrigen Mumpf ist fast nichts zu sehen, aber seine Stimme klingt ganz traurig. „Ich wollte euch nicht ärgern. Jetzt habe ich alles kaputt gemacht. Ich gehe schon.“\n\n„Aber Mumpf …“, beginnt Wanda. Da kommt wieder ein Hicks, und die Laterne schaukelt. Vor Schreck huscht Mumpf in die Kristallhöhle nebenan. Wir lassen den Koffer stehen und gehen ihm nach.",
   },
@@ -73,10 +73,26 @@ const STATIONS = [
     adultPrompt:'Welche Form hat die magische Wolke?',
     adultOptions:[{symbol:'💧',label:'Tropfen'},{symbol:'🌀',label:'Spirale'},{symbol:'⚡',label:'Blitz'}], adultCorrect:1,
     key:['✋','👂','💬'], storyHint:"Das Drachenbuch blättert von selbst um. „Ein Drachenlachen rollt von außen nach innen, genau wie diese Spirale. Erst braucht es eine lustige Bewegung, dann ein Geräusch und zuletzt ein Quatschwort, das es noch gar nicht gibt.“\n\n„Wackeln kann ich!“, brummt der Riese und schlackert mit den Knien. „Und ich kann quaken“, meint der Frosch. Wanda muss schon kichern. „Wackeln und quaken … Wackelquak!“ Hinter dem Kristall raschelt es. Mumpf ist neugierig geworden.",
-    childOptions:[{symbol:'👂',label:'Geräusch'},{symbol:'💬',label:'Quatschwort'},{symbol:'✋',label:'Bewegung'}], childCorrect:[2,0,1],
+    childOptions:[{symbol:'🐸',label:'Geräusch – quaken',visual:'frog-sound'},{symbol:'💬',label:'Quatschwort – Wackelquak',visual:'wanda-word'},{symbol:'🦵',label:'Bewegung – wackeln',visual:'giant-move'}], childCorrect:[2,0,1],
     wrong:'Gleich! Erst kommt etwas anderes. Kein Problem.',
     success:"Beim Wackeln tauchen zwei grüne Flügel auf. Als alle wie der Frosch quaken, erscheint ein runder grüner Bauch. Und als wir „Wackelquak!“ sagen, will Mumpf das Wort nachsprechen. „Quackelwack!“ Er lacht so sehr, dass er auf den Po plumpst. Da sitzt er, grün von der Nase bis zur Schwanzspitze. Ein letztes Hicks zerplatzt wie eine Seifenblase.\n\n„Ihr seid wirklich nicht böse?“, fragt Mumpf. „Ist doch nicht schlimm!“, sagt Wanda noch einmal. Alle halten die Luft an. Kein Hicks. „Ach so!“, ruft Mumpf. „Da war ja noch ein Nicht drin!“\n\n„Und ich wollte, dass du weiterlachst“, sagt der Frosch. „Und dass du nicht weggehst“, brummt der Riese. Mumpf schaut die Freunde an. „Dann komme ich mit euch nach Hause!“",
   },
+];
+const ADULT_HELP = [
+  'Was ist mitten in der Tür? Welche Form hat es?',
+  'Kann man darin kochen? Und was trägt Wanda um den Hals?',
+  'Was trägt der Frosch? Ist ein Ausguss zu sehen?',
+  'Wo fasst sich der Riese an? Lass es dir in Worten beschreiben.',
+  'Was hängt am Koffer? Was liegt noch davor?',
+  'Sieht die Wolke wie ein Kringel, eine Schnecke oder ein Strudel aus?'
+];
+const LISTEN_HELP = [
+  'Womit hat Mumpf die Tür gekitzelt?',
+  'Was war auf dem Wegweiser gemalt?',
+  'Welcher Stein kam zuerst? Und welcher danach?',
+  'Womit hat die Großmutter des Riesen zuerst gewackelt? Was kam danach?',
+  'Was hat der Frosch im Laternenlicht erkannt?',
+  'Was kam beim Drachenlachen zuerst, danach und zuletzt?'
 ];
 const app=document.querySelector('#app');
 const home=document.querySelector('#home-button');
@@ -85,7 +101,7 @@ let role=null, step=0;
 let picked=[], errors=0, hint=0, solved=false, busy=false, heard=false, confirmed=false;
 let feedback='';
 let page='home';
-let copyReset=0;
+let copyReset=0, revision=0;
 const e=(v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function params(){
  const q=new URLSearchParams(location.search);
@@ -104,7 +120,8 @@ function url(r, s){
  if(r){u.searchParams.set('rolle',r); if(s)u.searchParams.set('s',s===7?'ende':s);}
  return u.href;
 }
-function resetLogic(){picked=[];errors=0;hint=0;solved=false;busy=false;heard=false;confirmed=false;feedback='';}
+function resetLogic(){revision++;picked=[];errors=0;hint=0;solved=false;busy=false;heard=false;confirmed=false;feedback='';}
+function returnToListening(){revision++;heard=false;busy=false;hint=0;errors=0;feedback='';}
 function navigate(r,s=0,replace=false){
  const dest=url(r,s);
  (replace?history.replaceState:history.pushState).call(history,{},'',dest);
@@ -120,7 +137,7 @@ function homeView(){
  return `<section class="home">
    <div class="home-art"><img alt="Mumpf, ein freundlicher kleiner grüner Drache, in einer sonnigen Märchenhöhle" src="assets/mumpf-cover.webp"><div class="art-caption">Gemeinsam auf Mumpfs Spur.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Abenteuer 01 · Testversion 0.5</div>
+    <div class="eyebrow">Abenteuer 01 · Testversion 0.6</div>
     <h1>Der verschwundene Drache</h1>
     <p class="lead">Ein kleiner Drache ist verschwunden. Folgt seiner Spur durch den Zauberwald und findet heraus, was ihm passiert ist!</p>
     <div class="chips"><span>2 Spieler</span><span>4–7 Jahre + Erwachsene</span><span>ca. 15–25 Min.</span></div>
@@ -144,21 +161,30 @@ function introView(){
    <div class="intro-body">
     <span class="role-pill">${adult?'📖 Drachenbuch':'🧭 Entdecker'}</span>
     <h1>${adult?'Du hast das Drachenbuch!':'Du bist Mumpfs Entdecker!'}</h1>
+    ${adult?`<div class="invite"><strong>Zuerst: Ruft euch an.</strong><p>Schick diesen Link an dein Enkelkind. Er öffnet direkt die Kinderrolle. Ein Telefonanruf mit Lautsprecher reicht.</p><button class="secondary copy-link" data-copy="kind">Link fürs Kind kopieren</button></div>`:''}
+    <div class="role-guide"><strong>${adult?'So spielt ihr zusammen':'So hilfst du Mumpf'}</strong>
+      ${adult?`<ol><li>📖 Lies die cremefarbenen Geschichtentexte laut. Das Kind beschreibt sein Bild; du wählst das passende Bild im Buch.</li><li>👂 Lies den neuen Abschnitt vor. Sag danach: „Jetzt tipp aufs Ohr.“ Das Kind löst selbst.</li><li>✨ Bestätige, wenn das Kind fertig ist. Lies weiter. Erst wenn beide bereit sind, wechseln beide ins nächste Kapitel.</li></ol><p>Grüne Hinweise sind nur für dich. Die Geräte wechseln nicht automatisch.</p>`:`<div class="kid-rules"><span>👀 <b>Schau aufs Bild.</b></span><span>🗣️ <b>Erzähl, was du siehst.</b></span><span>👂 <b>Hör zu und tippe aufs Ohr, wenn Oma oder Opa fertig ist.</b></span></div>`}
+    </div>
     <div class="prolog reading-card"><span class="reading-heading">${adult?'📖 Laut vorlesen · Die Geschichte beginnt':'📖 Die Geschichte beginnt'}</span><p class="reading-text">${e(PROLOG)}</p></div>
-    <div class="role-guide"><strong>${adult?'Deine Rolle: Erzählerin oder Erzähler':'Deine Rolle: Entdeckerin oder Entdecker'}</strong><ol><li>📖 <b>Vorlesen:</b> Oma oder Opa liest die Geschichte vor. Das Kind beschreibt, was es sieht.</li><li>👂 <b>Zuhören:</b> Oma oder Opa wählt im Drachenbuch das passende Bild und liest weiter. Die Lösung steckt in der Geschichte.</li><li>✨ <b>Entdecken:</b> Das Kind öffnet die Auswahlbilder und löst die Aufgabe. Danach geht die Geschichte weiter.</li></ol>${adult?'<p><b>Merke:</b> Lies nur die cremefarbenen Geschichtentexte laut. Die grünen Hinweise und die Knöpfe sind nur für dich.</p>':'<p>Hör gut zu – die Geschichte verrät dir, welches Bild du auswählen musst!</p>'}</div>
-    <div class="invite"><strong>${adult?'Link für das Kind':'Link für Oma oder Opa'}</strong><p>Schickt diesen Link an den Mitspieler, wenn er noch nicht dabei ist. Ein Telefonanruf mit Lautsprecher reicht – Video ist nicht nötig.</p><button class="secondary copy-link" data-copy="${adult?'kind':'oma'}">Link kopieren</button></div>
-    <p class="dialogue">Ihr startet auf beiden Geräten bei Station 1. Sprecht euch vor „Weiter“ ab – die Geräte synchronisieren sich nicht automatisch.</p>
+    ${adult?'':`<details class="invite"><summary>Link für Oma oder Opa</summary><p>Nur falls deine Begleitung den eigenen Link noch nicht hat.</p><button class="secondary copy-link" data-copy="oma">Link für Oma oder Opa kopieren</button></details>`}
     <button class="primary" id="begin">Wir sind beide bereit →</button>
     <button class="plain-button" id="back-home">Andere Rolle wählen</button>
     <div class="feedback" role="status">${e(feedback)}</div>
    </div>
   </section>`;
 }
+function optionVisual(opt,small=false){
+ if(['elbow','belly','knee'].includes(opt.visual)){
+   return `<span class="body-picto ${e(opt.visual)}${small?' mini':''}" aria-hidden="true"><span class="body-head"></span><span class="body-torso"></span><span class="body-arm left"></span><span class="body-arm right"></span><span class="body-leg left"></span><span class="body-leg right"></span><span class="body-marker"></span></span>`;
+ }
+ if(opt.visual) return `<span class="scene-picto ${e(opt.visual)}${small?' mini':''}" aria-hidden="true"><span>${opt.visual==='frog-sound'?'♪':opt.visual==='wanda-word'?'💬':opt.visual==='giant-move'?'↔':' '}</span></span>`;
+ return `<span class="symbol" aria-hidden="true">${e(opt.symbol)}</span>`;
+}
 function renderOption(opt,i){
  const isPicked=picked.includes(i);
  const target=role==='oma'?STATIONS[step-1].adultCorrect:STATIONS[step-1].childCorrect[picked.length];
  const highlight=!solved&&!isPicked&&hint>=2&&target===i;
- return `<button class="option${isPicked?' picked':''}${highlight?' hint':''}" data-choice="${i}" ${solved||isPicked?'disabled':''} aria-label="${e(opt.label)}"><span class="symbol" aria-hidden="true">${e(opt.symbol)}</span><span class="opt-text">${e(opt.label)}</span></button>`;
+ return `<button class="option${isPicked?' picked':''}${highlight?' hint':''}" data-choice="${i}" ${solved||isPicked?'disabled':''} aria-label="${e(opt.label)}">${optionVisual(opt)}<span class="opt-text">${e(opt.label)}</span></button>`;
 }
 function taleCard(text, part, adult){
  return `<article class="reading-card" aria-label="Geschichte"><div class="reading-heading"><span aria-hidden="true">📖</span><strong>${adult?'Laut vorlesen':'Die Geschichte'} · ${part}</strong></div><p class="reading-text">${e(text)}</p></article>`;
@@ -174,21 +200,21 @@ function gameView(){
  step===6?`<div class="scene-art scene-secret" role="img" aria-label="${solved?'Mumpf ist wieder sichtbar':'Magische Schluckauf-Spirale; Mumpf gewinnt seine Farbe zurück'}"><img class="mumpf-reveal" src="assets/mumpf-cover.webp" alt="" style="opacity:${[0,.34,.68,1][picked.length]??0}"><span class="swirl" style="opacity:${[1,.76,.35,0][picked.length]??1}">🌀</span></div>`:
  `<div class="scene-art scene-${step-1}" role="img" aria-label="${e(s.place)}"></div>`;
  const choices=`<div class="options ${options.length===4?'four':''}">${options.map(renderOption).join('')}</div>`;
- const seq=!adult&&s.childCorrect.length>1?`<div class="sequence" aria-label="${picked.length} von ${s.childCorrect.length} gewählt">Reihenfolge ${s.childCorrect.map((_,i)=>`<span class="seq-slot ${picked[i]!==undefined?'filled':''}">${picked[i]!==undefined?e(options[picked[i]].symbol):i+1}</span>`).join('')}</div>`:'';
+ const seq=!adult&&s.childCorrect.length>1?`<div class="sequence" aria-label="${picked.length} von ${s.childCorrect.length} gewählt">Reihenfolge ${s.childCorrect.map((_,i)=>`<span class="seq-slot ${picked[i]!==undefined?'filled':''}">${picked[i]!==undefined?optionVisual(options[picked[i]],true):i+1}</span>`).join('')}</div>`:'';
  let body='';
  if(done){
-   body=`${pastStory(s,true)}${taleCard(s.success,'3 · Weiter geht’s',adult)}<div class="reader-controls"><span class="reader-label">${adult?'Nur für dich · Nicht vorlesen':'Gemeinsam weiter'}</span><p>${adult?'Lies den letzten Absatz vor. Geht erst weiter, wenn ihr beide bereit seid.':'Hör zu, wie die Geschichte weitergeht. Seid ihr beide bereit?'}</p><button class="primary" id="next">${step===6?'Gemeinsam zum Finale':'Beide bereit? Weiter →'}</button></div>`;
+   body=`${pastStory(s,true)}${taleCard(s.success,'3 · Weiter geht’s',adult)}<div class="reader-controls"><span class="reader-label">${adult?'Nur für dich · Nicht vorlesen':'Gemeinsam weiter'}</span><p>${adult?'Lies den letzten Absatz vor. Geht erst weiter, wenn ihr beide bereit seid.':'Sag Oma oder Opa, dass du es geschafft hast! Hör erst den Schluss an. Wechselt dann zusammen.'}</p><button class="primary" id="next">${step===6?'Gemeinsam zum Finale':adult?'Beide bereit? Weiter →':'Oma ist fertig – weiter →'}</button></div>`;
  }else if(adult&&solved){
    const answer=s.childCorrect.map(i=>s.childOptions[i]);
    body=`${pastStory(s,false)}${taleCard(s.storyHint,'2 · Die Spur',true)}
-     <aside class="private-solution"><span class="reader-label">🔒 Nur für dich · Nicht vorlesen</span><span class="solution-caption">Richtige Lösung des Kindes</span><div class="answer-chips">${answer.map((a,i)=>`<span>${answer.length>1?(i+1)+'. ':''}${e(a.symbol)} ${e(a.label)}</span>`).join('')}</div><p>Wenn du den Absatz vorgelesen hast, lass das Kind selbst lösen. Das Kind tippt auf „Jetzt lösen“. Hilf bei Bedarf, indem du den Absatz wiederholst.${step===6?' Spielt die drei Dinge aus der Geschichte gemeinsam nach. Das Kind tippt nach jedem Teil auf das passende Bild.':''}</p></aside>
+     <aside class="private-solution"><span class="reader-label">🔒 Nur für dich · Nicht vorlesen</span><span class="solution-caption">Richtige Lösung des Kindes</span><div class="answer-chips">${answer.map((a,i)=>`<span>${answer.length>1?(i+1)+'. ':''}${e(a.label)}</span>`).join('')}</div><p>Sag nach dem Vorlesen: „Jetzt tipp aufs Ohr.“ Lass das Kind selbst lösen. Falls es Hilfe braucht: ${e(LISTEN_HELP[step-1])} Nach zwei Fehlversuchen leuchtet das passende Bild beim Kind golden.${step===6?' Spielt die drei Dinge aus der Geschichte gemeinsam nach. Das Kind tippt nach jedem Teil auf das passende Bild.':''}</p></aside>
      <button class="primary" id="confirm-child">Kind hat es geschafft →</button>`;
  }else if(adult){
-   body=`${taleCard(s.intro,'1 · Entdecken',true)}<div class="reader-controls"><span class="reader-label">Nur für dich · Nicht vorlesen</span><p>Warte nach dem Vorlesen auf die Antwort deines Kindes. Wähle das passende Bild.</p><div class="challenge-label">${e(s.adultPrompt)}</div>${choices}</div>`;
+   body=`${taleCard(s.intro,'1 · Entdecken',true)}<div class="reader-controls"><span class="reader-label">Nur für dich · Nicht vorlesen</span><p>Warte nach dem Vorlesen auf die Antwort deines Kindes. Wähle das passende Bild. Wenn es nur zeigt oder nicht weiterweiß: ${e(ADULT_HELP[step-1])}</p><div class="challenge-label">${e(s.adultPrompt)}</div>${choices}</div>`;
  }else if(!heard){
-   body=`${taleCard(s.intro,'1 · Entdecken',false)}<div class="reader-controls"><b>👀 Schau und erzähl</b><p>Schau aufs Bild. Erzähl Oma oder Opa, was du siehst. Dann hör gut zu!</p>${hint?`<div class="clue-card"><span class="clue-symbol" aria-hidden="true">${e(s.hintIcons)}</span><div><small>Bildhilfe</small><strong>${e(s.hint)}</strong></div></div>`:''}<button class="primary heard-button" id="heard">👂 Jetzt lösen</button><small>Erst zuhören, dann tippen.</small></div>`;
+   body=`${taleCard(s.intro,'1 · Entdecken',false)}<div class="reader-controls"><b>👀 Schau und erzähl</b><p>Schau aufs Bild: ${e(s.childPrompt)} Sag es Oma oder Opa und hör dann gut zu!</p>${hint?`<div class="clue-card"><span class="clue-symbol" aria-hidden="true">${e(s.hintIcons)}</span><div><small>Bildhilfe</small><strong>${e(s.hint)}</strong></div></div>`:''}<button class="primary heard-button" id="heard"><span aria-hidden="true">👂</span> Tipp gehört!</button><small>Erst tippen, wenn Oma oder Opa fertig vorgelesen hat.</small></div>`;
  }else{
-   body=`${pastStory(s,false)}<div class="reader-controls child-challenge"><b>👂 Was hast du gehört?</b><p>${s.childCorrect.length>1?'Tippe auf die Bilder in der richtigen Reihenfolge.':'Tippe auf das passende Bild.'}</p>${step===4||step===6?`<p class="action-note">${step===4?'Macht die Bewegungen des Riesen gemeinsam und tippe dann die passenden Bilder.':'Spielt das Drachenlachen aus der Geschichte gemeinsam nach. Tippe nach jedem Teil auf das passende Bild.'}</p>`:''}${seq}${choices}</div>`;
+   body=`${pastStory(s,false)}<div class="reader-controls child-challenge"><b>👂 Was hast du gehört?</b><p>${s.childCorrect.length>1?'Tippe auf die Bilder in der richtigen Reihenfolge.':'Tippe auf das passende Bild.'}</p>${step===4||step===6?`<p class="action-note">${step===4?'Macht die Bewegungen des Riesen gemeinsam und tippe dann die passenden Bilder.':'Spielt das Drachenlachen aus der Geschichte gemeinsam nach. Tippe nach jedem Teil auf das passende Bild.'}</p>`:''}${seq}${choices}<button class="plain-button listen-again" id="listen-again">👂 Ich möchte noch zuhören</button></div>`;
  }
  return `<div class="role-status"><span class="role-pill">${adult?'📖 Drachenbuch':'🧭 Entdecker'}</span><div class="progress-dots" aria-label="Station ${step} von 6">${progress}<span>${step}/6</span></div></div>
  <section class="stage ${adult?'adult-stage':'child-stage'}">
@@ -197,11 +223,12 @@ function gameView(){
  <div class="stage-head"><span class="station-emblem" aria-hidden="true">${s.emblem}</span><div><div class="eyebrow">Kapitel ${step} von 6</div><h1>${e(s.name)}</h1></div></div>
  ${body}
  <div class="feedback" role="status" aria-live="polite">${e(feedback)}</div>
- <div class="tools"><button class="secondary" id="prev">← Zurück</button>${!solved?`<button class="secondary" id="help">💡 Hilfe</button>`:''}</div>
+ <div class="tools"><button class="secondary" id="prev">${step===1?'← Zum Anfang':'← Voriges Kapitel'}</button>${!solved?`<button class="secondary" id="help">💡 Hilfe</button>` :''}</div>
+ <details class="chapter-recovery"><summary>Seid ihr in verschiedenen Kapiteln?</summary><p>Vergleicht die Kapitelnummern miteinander. Wählt nur dann hier das gleiche Kapitel. Es startet auf diesem Gerät von vorn.</p><div class="chapter-jump">${STATIONS.map((st,i)=>`<button class="secondary" data-jump="${i+1}" aria-label="Kapitel ${i+1}: ${e(st.name)}"${step===i+1?' aria-current="step"':''}>${i+1}</button>`).join('')}</div></details>
  </div></section>`;
 }
 function endView(){
- return `<section class="end"><img src="assets/mumpf-cover.webp" alt="Mumpf ist wieder sichtbar"><div class="end-body"><div class="eyebrow">Alles ist wieder gut</div><h1>Mumpf ist wieder da!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer eigener Gruß</b><p>Wenn ihr Lust habt, denkt euch zusammen eine lustige Bewegung, ein Geräusch und ein Quatschwort aus. Bei eurem nächsten Anruf könnt ihr euch damit begrüßen.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button></div><p class="lead" style="font-size:14px">Danke, dass ihr unser erstes Abenteuer testet!</p></div></section>`;
+ return `<section class="end"><img src="assets/mumpf-cover.webp" alt="Mumpf ist wieder sichtbar"><div class="end-body"><div class="eyebrow">Alles ist wieder gut</div><h1>Mumpf ist wieder da!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer eigener Gruß</b><p>Wenn ihr Lust habt, denkt euch zusammen eine lustige Bewegung, ein Geräusch und ein Quatschwort aus. Bei eurem nächsten Anruf könnt ihr euch damit begrüßen.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr unser erstes Abenteuer testet!</p></div></section>`;
 }
 function render(scroll=false){
  home.hidden=page==='home';
@@ -211,12 +238,14 @@ function render(scroll=false){
  app.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyLink(b,b.dataset.copy)));
  const on=(id,fn)=>{const a=document.querySelector('#'+id);if(a)a.addEventListener('click',fn)};
  on('heard',()=>{heard=true;hint=0;feedback='';render();app.querySelector('.child-challenge')?.scrollIntoView({block:'nearest',behavior:'smooth'});app.querySelector('[data-choice]')?.focus();});
+ on('listen-again',()=>{returnToListening();render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});});
+ app.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>navigate(role,Number(b.dataset.jump))));
  on('confirm-child',()=>{if(role==='oma'&&solved&&!confirmed){confirmed=true;feedback='';render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});}});
- on('begin',()=>navigate(role,1));on('back-home',()=>navigate(null));on('return',()=>navigate(null));on('again',()=>navigate(role,1));
+ on('begin',()=>navigate(role,1));on('back-home',()=>navigate(null));on('return',()=>navigate(null));on('again',()=>navigate(role,1));on('last-chapter',()=>navigate(role,6));
  on('prev',()=>navigate(role,step-1));on('next',()=>{if(chapterDone())navigate(role,step+1)});
  on('help',()=>{
    hint=Math.min(3,hint+1);
-   feedback=role==='kind'&&!heard?'Schaut gemeinsam auf das Bild und hört der Geschichte zu.':hint===1?(role==='oma'?'Bitte dein Kind, das Bild noch einmal zu beschreiben.':'Bitte Oma oder Opa, den Abschnitt noch einmal vorzulesen.'):'Schau auf die goldene Markierung. Gemeinsam schafft ihr das!';
+   feedback=role==='kind'&&!heard?'Schaut gemeinsam auf das Bild und hört der Geschichte zu.':hint===1?(role==='oma'?ADULT_HELP[step-1]:'Bitte Oma oder Opa, den Abschnitt noch einmal vorzulesen.'):'Schau auf die goldene Markierung. Gemeinsam schafft ihr das!';
    render();
  });
  app.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.choice),b)));
@@ -232,10 +261,10 @@ function choose(index,button){
    if(solved) app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});
  } else {
    busy=true;errors+=1;hint=Math.max(hint,errors>=2?2:0);
-   feedback=s.wrong;button.classList.add('wrong');button.setAttribute('aria-invalid','true');
+   feedback=adult?(errors>=2?'Das goldene Bild hilft dir.':'Frag dein Kind noch einmal nach dem Bild.'):(errors>=2?'Das goldene Bild hilft dir. Versuch es noch einmal.':s.wrong);button.classList.add('wrong');button.setAttribute('aria-invalid','true');
    const f=app.querySelector('.feedback');if(f)f.textContent=feedback;
-   const oldStep=step,oldRole=role;
-   setTimeout(()=>{if(oldStep===step&&oldRole===role){busy=false;render();}},300);
+   const oldStep=step,oldRole=role,oldRevision=revision;
+   setTimeout(()=>{if(oldStep===step&&oldRole===role&&oldRevision===revision){busy=false;render();}},300);
  }
 }
 window.addEventListener('popstate',()=>{params();resetLogic();render(true);});
