@@ -1,7 +1,7 @@
 'use strict';
 // Original static cooperative adventure. No accounts, tracking, browser storage or live sync.
-const PROLOG = "Heute ist Wipfelfest! Einmal im Jahr machen es sich die Waldtiere auf den dicken Ästen der großen Festlinde gemütlich. Dort gibt es Kuchen, und wenn es dunkel wird, steigen goldene Lichter über dem Wald auf. Dann rufen alle: „Aaah!“ Woher die Lichter kommen, weiß niemand.\n\n„Als ich klein war, gab es sie noch gar nicht“, sagt Opa Borke. Er reibt sich das Knie. „Geh du ruhig zum Fest, Pinsel. So hoch klettern kann ich nicht mehr.“\n\nPinsel ist ein kleines Eichhörnchen, und ein Wipfelfest ohne Opa gefällt ihm überhaupt nicht. Er holt den alten Rucksack, in dem Opas Decke liegt. Da fällt ein zerknittertes Blatt Papier heraus, auf dem Bäume, Steine und Wege gemalt sind.\n\n„Meine Schatzkarte!“, ruft Opa. „Als Kind hatte ich einmal eine goldene Schwebenuss. Wenn man so eine Zaubernuss in der Pfote hält und sich wünscht, an einen bestimmten Ort zu schweben, trägt sie einen dorthin. Beim ersten Gähnen oder wenn man sie weglegt, sinkt man ganz sanft wieder hinunter. Ich habe sie damals nach dem Schweben vergraben, damit sie mir nicht davonfliegt.“\n\nPinsel schaut Opas Knie an, dann die Karte und schließlich die Baumwipfel. „Opa, wir brauchen diese Nuss!“\n\nOpa lächelt, nimmt seinen Wanderstock und setzt den Rucksack auf. „Dann los, junger Schatzsucher!“";
-const END_STORY = "Pinsel gibt jedem eine Schwebenuss. Die fünfte bleibt im Rucksack. Sie halten die Nüsse fest in ihren Pfoten und denken an die große Festlinde. Zuerst heben sich Opas Schuhe vom Boden. Er hält die Nuss in einer Pfote und seinen Wanderstock in der anderen. Dann schwebt Pinsel mit dem Rucksack in die Höhe, Balduin nimmt seinen Schwimmring mit, und Frau Dachs hält in der anderen Pfote den Kuchen ganz fest.\n\n„Mein Knie hat heute Urlaub!“, lacht Opa Borke. Er schwebt langsam neben Pinsel her.\n\nDie Tiere auf der Festlinde staunen nicht schlecht, als die vier ankommen. Balduin setzt sich auf einen breiten Ast, und Frau Dachs landet so vorsichtig, dass nicht einmal eine Kuchenkrume auf den Boden fällt. „Guten Abend“, sagt sie würdevoll. „Ist für uns noch Platz?“\n\nSie essen und lachen, und rundherum steigen die goldenen Lichter auf. Irgendwann gähnt Opa Borke. Er gleitet mitsamt seiner Erdbeerhose sanft hinunter auf das weiche Moos. Als auch die anderen müde werden, landen sie neben ihm.\n\nZu Hause erinnert sich Pinsel an die letzte goldene Nuss im Rucksack. Er vergräbt sie hinter dem Haus, damit sie nicht davonfliegt und eines Tages noch ein Schatzbaum wächst. Und damit er die Stelle wiederfindet, malt er eine Karte.\n\nAm nächsten Morgen sucht Opa seine schiefe Lesebrille. Pinsel sucht seine neue Schatzkarte.\n\nBeides liegt unter dem Küchentisch.";
+const PROLOG = "Heute ist Wipfelfest! Einmal im Jahr machen es sich die Waldtiere auf den dicken Ästen der großen Festlinde gemütlich. Dort gibt es Kuchen, und wenn es dunkel wird, steigen goldene Lichter über dem Wald auf. Dann rufen alle: „Aaah!“ Woher die Lichter kommen, weiß niemand.\n\n„Als ich klein war, gab es sie noch gar nicht“, sagt Opa Borke. Er reibt sich das Knie. „Geh du ruhig zum Fest, Pinsel. So hoch klettern kann ich nicht mehr.“\n\nPinsel ist ein kleines Eichhörnchen, und ein Wipfelfest ohne Opa gefällt ihm überhaupt nicht. Er möchte es Opa wenigstens auf der Gartenbank gemütlich machen und holt den alten Rucksack mit Opas Decke. Dabei fällt ein zerknittertes Blatt Papier heraus, auf dem Bäume, Steine und Wege gemalt sind.\n\n„Meine Schatzkarte!“, ruft Opa. „Als Kind bekam ich von meiner Oma eine goldene Schwebenuss. Wenn du sie in der Pfote hältst und dich an einen Ort wünschst, schwebst du dorthin und landest dort. Wenn du unterwegs gähnst, sinkst du schon vorher ganz sanft zu Boden. Meine Nuss wollte immer nach oben. Darum habe ich sie vergraben, damit sie mir nicht davonfliegt.“\n\n„Warum hast du sie nie wieder ausgegraben?“, fragt Pinsel. „Meine Karte war verschwunden“, sagt Opa und schmunzelt. „Bis heute!“\n\nPinsel schaut Opas Knie an, dann die Karte und schließlich die Baumwipfel. „Opa, wir brauchen diese Nuss!“\n\nOpa lächelt, nimmt seinen Wanderstock und setzt den Rucksack auf. „Dann los, junger Schatzsucher!“";
+const END_STORY = "Pinsel öffnet den Rucksack vorsichtig mit der Öffnung nach unten. Opa, Balduin, Frau Dachs und Pinsel greifen nacheinander hinein. Die fünfte Nuss bleibt sicher in der kleinen Tasche. Mit je einer Schwebenuss in der Pfote wünschen sich die vier hinauf zur großen Festlinde. Zuerst heben sich Opas Schuhe vom Boden. Er hält die Nuss in einer Pfote und seinen Wanderstock in der anderen. Dann schwebt Pinsel mit dem Rucksack in die Höhe, Balduin nimmt seinen Schwimmring mit, und Frau Dachs hält in der anderen Pfote den Kuchen ganz fest.\n\n„Mein Knie hat heute Urlaub!“, lacht Opa Borke. Er schwebt langsam neben Pinsel her.\n\nDie Tiere auf der Festlinde staunen nicht schlecht, als die vier ankommen. Balduin setzt sich auf einen breiten Ast, und Frau Dachs landet so vorsichtig, dass nicht einmal eine Kuchenkrume auf den Boden fällt. „Guten Abend“, sagt sie würdevoll. „Ist für uns noch Platz?“\n\nPinsel fängt ihre vier Schwebenüsse wieder im Rucksack auf und schließt ihn. Dann setzt er sich ganz dicht neben Opa. Die beiden teilen sich ein großes Stück Kuchen und sehen den goldenen Lichtern zu.\n\n„Woher die Lichter wohl kommen?“, fragt eine kleine Maus. Pinsel lächelt. „Von Opas Schatzbaum!“ Er erzählt ihr von ihrer Reise. Opa legt den Arm um Pinsel. „Danke, dass du mich mitgenommen hast.“\n\n„Ohne dich wäre es doch kein richtiges Wipfelfest“, flüstert Pinsel.\n\nAls das Fest zu Ende geht, nehmen alle vier ihre Nüsse wieder aus dem Rucksack. Sie wünschen sich hinunter auf die Wiese. Auf dem Weg gähnt Opa Borke und gleitet mitsamt seiner Erdbeerhose sanft auf das weiche Moos. Als auch die anderen gelandet sind, öffnen sie ihre Pfoten. Vier goldene Lichter schweben davon.\n\nZu Hause erinnert sich Pinsel an die fünfte goldene Nuss in der kleinen Tasche. Er holt sie heraus und vergräbt sie hinter dem Haus, damit sie nicht davonfliegt und eines Tages noch ein Schatzbaum wächst. Und damit er die Stelle wiederfindet, malt er eine Karte.\n\nAm nächsten Morgen sucht Opa seine schiefe Lesebrille. Pinsel sucht seine neue Schatzkarte.\n\nBeides liegt unter dem Küchentisch.";
 const STATIONS = [
   {
     "name": "Die alte Schatzkarte",
@@ -28,7 +28,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 1,
-    "storyHint": "„Mein gelber Schal!“, ruft Opa. „Den habe ich der kleinen Tanne umgebunden, damit ich sie wiederfinde. Sie war damals genauso groß wie ich.“\n\nPinsel schaut von der Karte in den Wald. Vor ihnen stehen drei Tannen, eine kleine, eine etwas größere und eine riesengroße. „Opa, der Baum ist doch all die Jahre gewachsen! Wir müssen zur größten Tanne gehen.“",
+    "storyHint": "„Mein gelber Schal!“, ruft Opa. „Den habe ich der kleinen Tanne umgebunden, damit ich sie wiederfinde. Sie war damals genauso groß wie ich.“\n\nPinsel schaut von der Karte in den Wald. Vor ihnen stehen drei Tannen, eine kleine, eine etwas größere und eine riesengroße. „Opa, die beiden kleinen Tannen sehen noch ganz jung aus. Deine ist doch all die Jahre gewachsen! Lass uns bei der größten Tanne nach dem Schal schauen.“",
     "childOptions": [
       {
         "symbol": "🌲",
@@ -57,12 +57,12 @@ const STATIONS = [
     "success": "An der größten Tanne entdeckt Pinsel tief unten einen gelben Zipfel. Der alte Schal steckt zwischen zwei Ästen, und in seiner kleinen Hängematte schläft eine Meise. Opa kichert. „Den bekomme ich wohl nicht zurück.“\n\nHinter der Tanne folgt Pinsel dem gemalten Weg bis zu einem dünnen blauen Strich. „Ah, das Bächlein!“, sagt Opa. „Da bin ich früher mit einem einzigen Hüpfer hinübergekommen.“ Sie gehen weiter, bis es zwischen den Bäumen blau glitzert."
   },
   {
-    "name": "Aus Bach wird See",
-    "emblem": "🛶",
+    "name": "Das Bächlein",
+    "emblem": "💧",
     "place": "Balduin am Bibersee",
     "hintIcons": "🦫 🛟",
     "hint": "Der Biber trägt einen orangefarbenen Schwimmring.",
-    "intro": "„Huch!“, ruft Opa. Vor ihnen liegt kein kleines Bächlein, sondern ein richtiger See. Am Ufer winkt Balduin, der Biber. „Den habt ihr mir zu verdanken!“, sagt er stolz. „Mit meinem Damm habe ich das Wasser aufgestaut.“\n\nBalduin mag Wasser sehr gern, aber im tiefen Wasser ist er besonders vorsichtig. Was trägt er denn um den Bauch?",
+    "intro": "„Huch!“, ruft Opa. Vor ihnen liegt kein kleines Bächlein, sondern ein richtiger See. Am Ufer winkt Balduin, der Biber. „Den habt ihr mir zu verdanken!“, sagt er stolz. „Ich habe einen Damm gebaut, und da ist das Wasser hiergeblieben.“\n\nBalduin planscht vergnügt im flachen Wasser. Was trägt er denn um den Bauch?",
     "childPrompt": "Was trägt Balduin um den Bauch?",
     "adultPrompt": "Was sieht dein Mitspieler beim Biber?",
     "adultOptions": [
@@ -83,7 +83,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 0,
-    "storyHint": "„Mit Schwimmring ist man auf der sicheren Seite“, erklärt Balduin. Pinsel zeigt ihm die Karte und erzählt von der Schwebenuss. „Ah, auf die andere Seite müsst ihr? Da habe ich drei kleine Boote. Das rote Boot mit dem Fisch hat leider ein Loch. Im grünen mit dem Blatt schlafen die Entenküken. Aber mein gelbes Boot mit der Sonne, das fährt wunderbar!“",
+    "storyHint": "„Mein Schwimmring ist fast so rund wie mein Bauch!“, kichert Balduin. Pinsel zeigt ihm die Karte und erzählt von der Schwebenuss. „Ah, auf die andere Seite müsst ihr? Da habe ich drei kleine Boote. Das rote Boot mit dem Fisch hat leider ein Loch. Im grünen mit dem Blatt schlafen die Entenküken. Aber mein gelbes Boot mit der Sonne, das fährt wunderbar!“",
     "childOptions": [
       {
         "symbol": "🐟",
@@ -105,15 +105,15 @@ const STATIONS = [
       2
     ],
     "wrong": "Welches Boot ist heil und frei? Hör noch einmal gut zu.",
-    "success": "Balduin holt Schwimmwesten, und bald schaukelt das gelbe Boot über den See. Opa kennt sich mit Rudern nicht besonders gut aus, gibt aber trotzdem ganz viele Tipps. Deshalb fahren sie einmal im Kreis, bis Pinsel vor Lachen fast vom Sitz rutscht.\n\n„Auf der Festlinde war ich noch nie“, erzählt Balduin unterwegs. „Biber klettern nicht. Wenn ich einen Baum bearbeite, liegt er hinterher auf dem Boden.“ Am anderen Ufer macht er das Boot fest. „Ich komme mit. Diese Zaubernuss möchte ich sehen!“\n\nPinsel klappt den nächsten Teil der Karte auf. Aber hier passen die gemalten Bäume überhaupt nicht mehr zu den echten."
+    "success": "Balduin holt für alle Schwimmwesten. Bald schaukelt das gelbe Boot über den See. Opa kennt sich mit Rudern nicht besonders gut aus, gibt aber trotzdem ganz viele Tipps. Deshalb fahren sie einmal im Kreis, bis Pinsel vor Lachen fast vom Sitz rutscht.\n\n„Auf der Festlinde war ich noch nie“, erzählt Balduin unterwegs. „Biber klettern nicht. Wenn ich einen Baum bearbeite, liegt er hinterher auf dem Boden.“ Am anderen Ufer macht er das Boot fest. „Ich komme mit. Diese Zaubernuss möchte ich sehen!“\n\nPinsel klappt den nächsten Teil der Karte auf. Aber hier passen die gemalten Bäume überhaupt nicht mehr zu den echten."
   },
   {
-    "name": "Der Hasenfelsen",
+    "name": "Welcher Weg?",
     "emblem": "🪨",
-    "place": "Ein Felsen zwischen drei Blumenwegen",
+    "place": "Ein Felsen an einer Weggabelung",
     "hintIcons": "🐇 🪨",
     "hint": "Der graue Felsen hat zwei lange Ohren wie ein Hase.",
-    "intro": "Drei Wege führen von der Wiese in den Wald. Opa dreht sich einmal um sich selbst. „Die Tannen sind gewachsen, und der Bach ist ein See geworden. Wie soll ich denn da noch etwas wiedererkennen?“\n\n„Steine wachsen nicht“, überlegt Pinsel. Auf der Wiese steht ein großer Felsen, der wie ein Tier aussieht. Welches Tier erkennst du darin?",
+    "intro": "Am anderen Ufer führt ein Wiesenweg in den Wald und teilt sich zwischen bunten Blumen. Opa dreht sich einmal um sich selbst. „Die Tannen sind gewachsen, und der Bach ist ein See geworden. Wie soll ich denn da noch etwas wiedererkennen?“\n\n„Steine wachsen nicht“, überlegt Pinsel. Auf der Wiese steht ein großer Felsen, der wie ein Tier aussieht. Welches Tier erkennst du darin?",
     "childPrompt": "An welches Tier erinnert der Felsen?",
     "adultPrompt": "Welches Tier erkennt das Kind im Felsen?",
     "adultOptions": [
@@ -156,12 +156,12 @@ const STATIONS = [
     "success": "Auf dem Weg mit den roten Blumen singt Balduin ein Schatzsucherlied. Es hat nur einen Reim, nämlich „Schatz“ und „Platz“, aber dafür kann er ihn sehr oft wiederholen.\n\nBald wird der Weg schmaler und führt zu einer dichten Brombeerhecke. „Die war früher winzig!“, sagt Opa. „Aber da unten ist noch mein alter Durchschlupf. Dahinter ging der Weg weiter.“ Bevor Pinsel etwas sagen kann, steckt Opa schon seine Nase durch die Öffnung."
   },
   {
-    "name": "Opas Erdbeerhose",
-    "emblem": "🍓",
+    "name": "Opas Abkürzung",
+    "emblem": "🌿",
     "place": "Opa Borke steckt mit dem Rucksack in der Hecke",
     "hintIcons": "🍓",
     "hint": "Auf Opas blauer Hose sind rote Erdbeeren.",
-    "intro": "Erst geht es gut vorwärts, dann gar nicht mehr. „Huch! Mein Rucksack hat sich in der Hecke verfangen!“, ruft Opa. Draußen sehen wir nur noch seinen Rucksack, seine Schuhe und die lustige blaue Hose. Was ist auf Opas Hose gemalt?",
+    "intro": "Erst geht es gut vorwärts, dann gar nicht mehr. „Huch! Mein Rucksack hat sich in der Hecke verfangen!“, ruft Opa. Draußen sehen Pinsel und Balduin nur noch den Rucksack, Opas Schuhe und seine lustige blaue Hose. Was ist auf Opas Hose gemalt?",
     "childPrompt": "Was ist auf der blauen Hose?",
     "adultPrompt": "Welches Muster hat Opas Hose?",
     "adultOptions": [
@@ -204,11 +204,11 @@ const STATIONS = [
       0
     ],
     "wrong": "Was hängt fest, und worauf kann Opa sich danach stützen?",
-    "success": "Pinsel hilft, den Rucksack von den Zweigen zu lösen. Opa bekommt seinen Stock zu fassen, macht einen Schritt rückwärts und landet wohlbehalten wieder auf dem Weg.\n\n„Dabei gibt es doch eine Gartentür!“, lacht Frau Dachs. „Kommt, ich zeige euch den Weg um mein Haus herum.“ Auf der anderen Seite der Hecke steigt ein herrlicher Kuchenduft aus der Küche. Pinsel erzählt von der Schatzkarte.\n\n„Ich backe jedes Jahr Kuchen für das Wipfelfest“, sagt Frau Dachs. „Aber hinaufgeklettert bin ich noch nie. Dachse haben dafür keine guten Kletterpfoten.“ Also packt sie ihren Kuchen ein und kommt mit zur Schatzsuche. Bald öffnet sich der Wald zu einer stillen Lichtung."
+    "success": "Frau Dachs und Pinsel lösen den Rucksack von den Zweigen. Opa bekommt seinen Stock zu fassen, macht einen Schritt rückwärts und landet wohlbehalten wieder auf dem Weg. Pinsel reicht ihm seinen Rucksack zurück.\n\n„Dabei gibt es doch eine Gartentür!“, lacht Frau Dachs. „Kommt, ich zeige euch den Weg um mein Haus herum.“ Auf der anderen Seite der Hecke steigt ein herrlicher Kuchenduft aus der Küche. Pinsel erzählt von der Schatzkarte.\n\n„Ich backe jedes Jahr Kuchen für das Wipfelfest“, sagt Frau Dachs. „Aber hinaufgeklettert bin ich noch nie. Dachse haben dafür keine guten Kletterpfoten.“ Also packt sie ihren Kuchen ein und kommt mit zur Schatzsuche. Bald öffnet sich der Wald zu einer stillen Lichtung."
   },
   {
     "name": "Der bemalte Stein",
-    "emblem": "🐾",
+    "emblem": "🪨",
     "place": "Ein alter grauer Stein auf einer Lichtung",
     "hintIcons": "🔵 🐾",
     "hint": "Ein blauer Pfotenabdruck ist auf den Stein gemalt.",
@@ -261,7 +261,7 @@ const STATIONS = [
     "success": "Am hohlen Baumstumpf vorbei und bis zum weißen Stein: Genau dort hat Opa ein Kreuz auf die Karte gemalt. Nur steht hinter dem Stein ein dicker Baum, der auf der Karte gar nicht zu sehen ist.\n\n„Der steht genau über meinem Schatz!“, seufzt Opa. Zwischen zwei Wurzeln entdeckt Pinsel etwas Goldenes. Er schiebt ein wenig Erde zur Seite, hebt es vorsichtig auf und pustet den Sand weg.\n\nEs ist eine halbe goldene Nussschale. Und sie ist leer."
   },
   {
-    "name": "Der Schatz im Baum",
+    "name": "Ein Blick nach oben",
     "emblem": "🌳",
     "place": "Blick von unten in die Krone des geheimnisvollen Baumes",
     "hintIcons": "🌰 ✨",
@@ -285,7 +285,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 1,
-    "storyHint": "„Opa! Deine Nuss ist gar nicht weg! Sie ist gewachsen, genau wie die Tanne!“, ruft Pinsel.\n\nOpa schaut die leere Schale an, dann den großen Baum und schließlich die goldenen Nüsse. „Ich habe also keinen Schatz versteckt. Ich habe einen Schatzbaum gepflanzt!“\n\nOpa gibt Pinsel den Rucksack. Pinsel setzt ihn auf und klettert flink in die Krone. Die meisten Nüsse hängen nach unten und sind noch nicht reif. „Schau, wenn eine goldene Schwebenuss reif ist, zieht sie ihren Zweig nach oben wie ein Luftballon!“, ruft Opa. „Die goldene Nuss, die nach oben schwebt, können wir gebrauchen.“",
+    "storyHint": "„Opa! Deine Nuss ist gar nicht weg! Sie ist gewachsen, genau wie die Tanne!“, ruft Pinsel.\n\nOpa schaut die leere Schale an, dann den großen Baum und schließlich die goldenen Nüsse. „Ich habe also keinen Schatz versteckt. Ich habe einen Schatzbaum gepflanzt!“\n\nOpa gibt Pinsel den Rucksack. Pinsel setzt ihn auf und klettert flink in die Krone. Die meisten Nüsse hängen nach unten. „Schau, die eine zieht ihren Zweig nach oben wie ein Luftballon!“, ruft Opa. „Genau so hat meine Nuss früher an meiner Pfote gezogen. Die goldene Nuss, die nach oben schwebt, ist reif. Die brauchen wir!“",
     "childOptions": [
       {
         "symbol": "🌰",
@@ -307,7 +307,7 @@ const STATIONS = [
       2
     ],
     "wrong": "Welche Nuss zieht ihren Zweig nach oben?",
-    "success": "Pinsel pflückt die goldene Nuss, die nach oben zieht. Sie zieht kräftig an seiner Pfote. Pinsel steckt sie schnell in den Rucksack, damit sie nicht wegfliegt.\n\nDann macht es ringsum plopp, plopp, plopp. Die reifen Nüsse lösen sich von ihren Zweigen und steigen wie kleine goldene Lampen in den Abendhimmel. Aus der Ferne schallt ein vertrautes „Aaah!“ herüber.\n\n„Die goldenen Lichter vom Fest!“, ruft Pinsel. „Die kamen die ganze Zeit von deinem Baum!“ Opa staunt. Pinsel fängt noch vier reife Nüsse in seinem offenen Rucksack und klettert zu Opa hinunter. „Jetzt können wir alle zusammen zum Wipfelfest!“"
+    "success": "Pinsel pflückt die goldene Nuss, die nach oben zieht. Sie zieht kräftig an seiner Pfote. Pinsel steckt sie in die kleine Tasche im Rucksack und zieht schnell den Reißverschluss zu.\n\nDann macht es ringsum plopp, plopp, plopp. Die reifen Nüsse lösen sich von ihren Zweigen und steigen wie kleine goldene Lampen in den Abendhimmel. Aus der Ferne schallt ein vertrautes „Aaah!“ herüber.\n\n„Die goldenen Lichter vom Fest!“, ruft Pinsel. „Die kamen die ganze Zeit von deinem Baum!“ Opa staunt. Pinsel hält seinen Rucksack mit der Öffnung nach unten wie eine Glocke über die aufsteigenden Nüsse. Plopp, plopp, plopp, plopp! Er fängt noch vier reife Nüsse darin auf, schließt den Rucksack und klettert zu Opa hinunter. „Jetzt können wir alle zusammen zum Wipfelfest!“"
   }
 ];
 const ADULT_HELP = [
@@ -369,7 +369,7 @@ function homeView(){
  return `<section class="home">
    <div class="home-art"><img alt="Eine liebevoll gemalte geheimnisvolle Waldlandschaft mit einer Schatzkarte" src="assets/zauberwald-cover.webp"><div class="art-caption">Gemeinsam auf Schatzsuche.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Kollektion 1 · Abenteuer 01 · Testversion 0.1</div>
+    <div class="eyebrow">Kollektion 1 · Abenteuer 01 · Testversion 0.2</div>
     <h1>Der Schatz im Zauberwald</h1>
     <p class="lead">Eine alte Schatzkarte führt euch durch den Zauberwald. Findet die richtigen Wege und entdeckt, was sich am Ende der Karte verbirgt!</p>
     <div class="chips"><span>2 Spieler</span><span>4–6 Jahre + Erwachsene</span><span>ca. 20–30 Min.</span></div>

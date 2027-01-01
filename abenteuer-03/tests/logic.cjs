@@ -58,13 +58,31 @@ console.log('PASS: alle 6 Kapitel, 12 Rollen-Kapitel-Kombinationen und Finale. B
 const naturalClues=[/größten Tanne/,/gelbes Boot mit der Sonne/,/Weg mit den roten Blumen/,/Zuerst nehmen wir dir den Rucksack ab.*Dann stützt du dich auf deinen Wanderstock/s,/zuerst zum hohlen Baumstumpf.*Dann weiter zu dem weißen Stein/s,/goldene Nuss, die nach oben schwebt/];
 for(const [i,p] of naturalClues.entries())assert.match(run('STATIONS['+i+'].storyHint'),p);
 assert.doesNotMatch(run('STATIONS[5].intro'),/goldene Nüsse|Schwebenuss/);
-assert.match(run('PROLOG'),/Schwebenuss.*wünscht.*Gähnen/s);
+assert.match(run('PROLOG'),/Schwebenuss.*wünschst.*landest dort.*unterwegs gähnst/s);
 assert.doesNotMatch(run('END_STORY'),/Bissen|beißen|Nuss gegessen/);
 assert.match(run('STATIONS[5].success'),/noch vier reife Nüsse/);
-assert.match(run('END_STORY'),/Die fünfte bleibt im Rucksack/);
-const md=fs.readFileSync(require('node:path').join(__dirname,'../geschichte-v01.md'),'utf8');
+assert.match(run('END_STORY'),/Die fünfte Nuss bleibt sicher in der kleinen Tasche/);
+const md=fs.readFileSync(require('node:path').join(__dirname,'../geschichte-v02.md'),'utf8');
 const readAloud=md.split(/^#{2,3} .*\n\n/gm).slice(1).map(s=>s.trim()).filter(Boolean);
 const inGame=run('[PROLOG,...STATIONS.flatMap(s=>[s.intro,s.storyHint,s.success]),END_STORY]');
 assert.equal(readAloud.length,20);
 assert.deepEqual(readAloud,Array.from(inGame));
 console.log('PASS: natürliche Lösungshinweise, 5 Schwebenüsse, Magieregel, Auflösung und exakte Textübereinstimmung.');
+
+// V0.2: check the information visible before the observation puzzle, not just answer gating.
+const concealed=[[/Hasenfelsen|Hase|🐇/,2],[/Erdbeerhose|Erdbeeren|🍓/,3],[/Pfotenabdruck|🐾/,4],[/Schatz im Baum|goldene Nüsse|🌰/,5]];
+for(const [pattern,i] of concealed){
+ const metadata=run(`STATIONS[${i}]`);
+ assert.doesNotMatch([metadata.name,metadata.emblem,metadata.place].join(' '),pattern);
+ for(const role of ['kind','oma']){
+  run(`navigate('${role}',${i+1})`);
+  const heading=view().match(/<div class="stage-head">.*?<\/h1>/s)[0];
+  assert.doesNotMatch(heading,pattern);
+ }
+}
+assert.match(run('STATIONS[5].success'),/kleine Tasche.*Reißverschluss zu.*Öffnung nach unten.*noch vier reife Nüsse.*schließt den Rucksack/s);
+assert.match(run('END_STORY'),/fängt ihre vier Schwebenüsse wieder im Rucksack auf.*schließt ihn.*nehmen alle vier ihre Nüsse wieder.*Auf dem Weg gähnt.*gelandet sind.*Vier goldene Lichter schweben davon.*fünfte goldene Nuss/s);
+assert.match(run('END_STORY'),/Ohne dich wäre es doch kein richtiges Wipfelfest/);
+assert.doesNotMatch(run('STATIONS[1].storyHint'),/sicheren Seite/);
+assert.doesNotMatch(run('STATIONS[2].intro'),/Drei Wege/);
+console.log('PASS: V0.2 – keine verräterischen Überschriften/Symbole, Magieregel, Nussaufbewahrung, Landung und emotionales Finale.');
