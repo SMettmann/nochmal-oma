@@ -1,2 +1,46 @@
-# nochmal-oma
-Nochmal, Oma! – Kooperative digitale Abenteuer für Großeltern und Enkel. Privates Entwicklungsprojekt.
+# Nochmal, Oma! 🎈
+
+> Gemeinsame Abenteuer mit Oma, Opa und Enkelkind – egal, wie weit sie voneinander entfernt sind.
+
+**Status:** privates Entwicklungsprojekt · 01.01.2027 · Arbeitsname, Namensrechte und Domain noch ungeprüft.
+
+## Ziel
+
+Eine digitale Marke für kooperative Familienabenteuer. Erwachsene und Kinder spielen gemeinsam über Entfernung. Das Erlebnis steht vor Technik, Lernzwang oder Kaufdruck. Die erste Version muss ohne Installation und ohne Kinderkonten funktionieren.
+
+## MVP: Abenteuer 01 – Der verschwundene Drache (Arbeitstitel)
+
+- Zielgruppe zunächst 4–7 Jahre mit erwachsener Begleitung; Altersangabe ist eine Testhypothese.
+- 15–25 Minuten Spielzeit, 5–7 kleine, abwechslungsreiche Stationen.
+- Zwei unterschiedliche Ansichten: Kind und Großelternteil. Beide sehen Hinweise, die der jeweils andere braucht.
+- Kurze Vorlesetexte, spielerische Entscheidungen, klare visuelle Hinweise, freundliche Hilfe bei einem Fehler. Keine Zeitlimits, keine Sackgassen, kein Frust.
+- Einem bestehenden Telefon-/Videoanruf folgt ein Link pro Rolle; zunächst manuelles gemeinsames Weitergehen, kein Live-Sync und keine eigene Videotelefonie.
+- Originale Geschichte und Figuren; eine konsistente, hochwertige Illustrationssprache. Keine bestehenden geschützten Figuren.
+- Responsive Bedienung mit großen Schaltflächen, gut lesbarer Schrift, klaren Hinweisen und Ton optional/ausgeschaltet. Keine Werbung im Spielerlebnis.
+- Keine persönlichen Kinderdaten, Mails oder Fotos, keine Speicherung von Audio/Video, keine offenen Chats.
+
+## Arbeitsweise
+
+1. Story und Spielmechanik gemeinsam mit Claude entwerfen und kritisch gegenprüfen.
+2. Szenen/Illustrationen sowie klare Bedienoberfläche erstellen.
+3. Einen einfachen Browser-Prototyp (HTML, CSS, JS) mit zwei Rollen und Rollenlinks entwickeln.
+4. Jede Station vollständig auf Lösbarkeit, Verständlichkeit und korrekte Rollenhinweise prüfen; auf Handy, Tablet und Desktop testen.
+5. Eine kostenarme, kontrolliert erreichbare Testversion bereitstellen. Quellcode bleibt privat; keine öffentliche Veröffentlichung ohne Freigabe.
+6. Sven testet selbst, danach 5–10 Familien mit erwachsener Begleitung. Feedback auswerten, verbessern, erneut testen.
+7. Erst bei erfolgreichem Test über weitere Folgen, Preis, Shop, Zahlungsabwicklung, Domain und Marketing entscheiden.
+
+## Erfolgskriterien für den ersten Test
+
+- Beide Rollen gelangen ohne zusätzliche Erklärung ins Spiel.
+- Ein Erwachsener und ein Kind können das Abenteuer ohne technische Hilfe beenden.
+- Das Kind und der Erwachsene tragen beide aktiv zur Lösung bei; keine Rolle ist nur Zuschauer.
+- Mindestens ein Großteil der Testfamilien möchte ein weiteres Abenteuer spielen; konkrete Rückmeldungen statt nur Lob.
+- Geräte-/Browserprobleme und konkrete Stolperstellen dokumentiert.
+
+## Kosten-, Sicherheits- und Qualitätsgrenzen
+
+Keine bezahlten Dienste, keine Werbung und keine endgültige Veröffentlichung ohne Svens Zustimmung. Start mit kostenlosen bzw. bereits verfügbaren Entwicklungswerkzeugen. Kein Sammeln von Kinderdaten; beim Test Feedback ausschließlich von Erwachsenen und nach Möglichkeit ohne personenbezogene Details. Bisher sind Marktpotenzial, Preise und Name Hypothesen.
+
+## Geplante Produktentwicklung nach erfolgreichem Test
+
+Weitere eigenständige Abenteuer (Weltraum, Schatzinsel, Dinosaurierpark usw.), verschiedene Schwierigkeitsstufen, Geschenkpakete. Erst bei validierter Nachfrage skalieren.
