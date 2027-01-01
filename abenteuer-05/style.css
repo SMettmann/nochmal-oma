@@ -385,3 +385,9 @@ body{background:radial-gradient(ellipse at 85% 4%,#fdf2d8 0%,transparent 55%),va
 .crane{background-position:0 0}.stop-red{background-position:50% 0}.hook-rope{background-position:100% 0}.open-gripper{background-position:0 100%}.winch{background-position:50% 100%}.sun-hill{background-position:100% 100%}
 .crane .p-shape,.stop-red .p-shape,.hook-rope .p-shape,.open-gripper .p-shape,.winch .p-shape,.sun-hill .p-shape,.crane .p-detail,.stop-red .p-detail,.hook-rope .p-detail,.open-gripper .p-detail,.winch .p-detail,.sun-hill .p-detail,.crane .p-extra,.stop-red .p-extra,.hook-rope .p-extra,.open-gripper .p-extra,.winch .p-extra,.sun-hill .p-extra{display:none}
 @media(max-width:440px){.moon-pattern{min-height:50px;padding:4px;gap:1px}.pattern-mark{font-size:18px}.pattern-mark.bar{font-size:24px}.wheels-buried .p-detail,.wheels-free .p-detail,.wheel-missing .p-detail{border-width:3px;box-shadow:19px 0 0 var(--wheel)}.wheel-missing .p-detail{box-shadow:none}}
+
+/* V0.2: three visually distinct actions, readable even without captions. */
+.hook-rope,.open-gripper,.winch{background-image:url('assets/mond-rettung.webp');background-repeat:no-repeat;background-size:200% 200%;background-color:#eee8db}
+.hook-rope{background-position:0 0}.open-gripper{background-position:100% 0}.winch{background-position:0 100%}
+.sequence-options .moon-picto{width:min(100%,96px);border-radius:11px}
+@media(max-width:440px){.sequence-options .moon-picto{width:min(100%,78px)}}

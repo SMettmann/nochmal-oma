@@ -47,7 +47,7 @@ for(let i=0;i<6;i++){
 for(const role of ["kind","oma"]){run(`navigate('${role}',7)`);has('Die Rettungsmission ist gelungen!');has('Euer Mond-Gruß');has('Wenn ihr Lust habt');}
 run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(const role of ["kind","oma"]){run(`navigate('${role}',0)`);has('id="begin"');has('Die Geschichte beginnt');}run('navigate(null)');has('Ich bin das Kind');
 
-const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v01.md"),"utf8");
+const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v02.md"),"utf8");
 const sections=md.split(/^#{2,3} .*\n\n/gm).slice(1).map(s=>s.trim()).filter(Boolean);
 assert.deepEqual(sections,Array.from(run("[PROLOG,...STATIONS.flatMap(s=>[s.intro,s.storyHint,s.success]),END_STORY]")));
 assert.equal(sections.length,20);
@@ -58,16 +58,23 @@ console.log("PASS: alle 6 Kapitel, 12 Rollen-Kapitel-Kombinationen und Finale; T
 assert.deepEqual(Array.from(adult),[1,0,2,1,0,1]);
 assert.deepEqual(Array.from(child,c=>Array.from(c)),[[2],[1],[0],[2],[1,2,0],[2]]);
 assert.match(run("STATIONS[1].storyHint"),/Strich, Strich, Stern/);
-assert.match(run("STATIONS[4].storyHint"),/Zuerst.*Greifhaken.*Greifer öffnen.*ganz zum Schluss.*Winde/s);
-assert.match(run("STATIONS[5].storyHint"),/Funk kam unten im Krater nicht über den Rand/);
-assert.match(run("STATIONS[5].success"),/Floh löst Knuts Bremse/);
+assert.match(run("STATIONS[4].storyHint"),/Zuerst hält unser Kranhaken.*Dann öffnet Knut seine Hand.*ganz zum Schluss zieht die Winde/s);
+assert.match(run("STATIONS[5].storyHint"),/unten im Krater kam mein Funk nicht über den Rand/);
+const rescue=run("STATIONS[5].success");
+assert.match(rescue,/blaue Seil vom Kranhaken löst.*Kranhaken nach Knuts Zugring und hält ihn fest.*grüne Licht.*Erst jetzt löst Floh Knuts Bremse.*Bremse wieder an.*löst den Kranhaken/s);
+assert.match(run("PROLOG"),/seinen Freund Knut/);
+assert.match(run("STATIONS[0].storyHint"),/Rolle nennt man Winde/);
+assert.match(run("STATIONS[1].storyHint"),/Stempeln.*Strich, Strich, Stern/s);
+assert.doesNotMatch(run("STATIONS[4].storyHint"),/grüne[s]? Licht/);
+assert.match(run("STATIONS[5].storyHint"),/Ich wollte Knut nur seine Antenne zurückholen.*sagt Juri.*Ich habe es mit meinem Funkgerät/s);
+assert.match(run("STATIONS[5].success"),/Habt ihr Floh\?/);
 assert.match(run("STATIONS[4].success"),/Schatten des Doppelbergs/);
 assert.match(run("END_STORY"),/hielt fest/);
 assert.doesNotMatch(html,/kuchen-cover|kuchen-szenen|Kuchenfall|Detektivbuch/);
 const path=require("node:path");
-for (const asset of ["mond-cover.webp","mond-szenen.webp","mond-symbole.webp"]) assert.ok(fs.existsSync(path.join(__dirname,"../assets",asset)),asset);
+for (const asset of ["mond-cover.webp","mond-szenen.webp","mond-symbole.webp","mond-rettung.webp"]) assert.ok(fs.existsSync(path.join(__dirname,"../assets",asset)),asset);
 run("navigate('kind',2);heard=true;render()");has("moon-pattern");has("Strich – Strich – Stern");
-run("navigate('kind',5);heard=true;render()");has("sequence");run("choose(1,{})");assert.equal(run("picked.length"),1);
+run("navigate('kind',5);heard=true;render()");has("sequence-options");has("Kranhaken hält das blaue Seil");has("Knut öffnet seine Hand");has("Floh wird hochgezogen");run("choose(1,{})");assert.equal(run("picked.length"),1);
 run("choose(0,{classList:{add(){}},setAttribute(){}})");assert.equal(run("picked.length"),1);assert.equal(run("solved"),false);
 run("choose(2,{})");lacks('id="next"');run("choose(0,{})");has('id="next"');
 console.log("PASS: Muster, falsche Reihenfolge, dreiteilige Hörlösung, Logik und Mond-Assets.");

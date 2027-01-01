@@ -1,6 +1,6 @@
 'use strict';
 // Original cooperative adventure – no accounts, tracking or live sync.
-const PROLOG = "Der Mond ist nicht aus Käse. Oma Käthe hat nachgesehen. Sie ist Kapitänin einer Mondstation, in der ihr Enkel Juri seine Ferien verbringt. Unter der großen Glaskuppel kann er viel höher hüpfen als zu Hause auf der Erde.\n\nDoch heute hat Juri keine Lust zu hüpfen. Knut, der große Mondroboter, ist nicht nach Hause gekommen. Normalerweise meldet er sich pünktlich. Seit dem Mittag aber hört man von ihm keinen einzigen Piep. Auch sein kleiner Freund Floh fehlt an der Ladestation. Floh fährt gern mit Knut mit, und sein eigenes Funkgerät reicht nur über kurze Strecken.\n\n„Knut steckt bestimmt irgendwo fest“, sagt Oma Käthe. „Sein Rücken ist voller Sonnenplatten. Damit sammelt er Strom. Doch wenn er lange im Schatten bleibt, wird er müde und schläft schließlich ein. Wir sollten ihn suchen.“\n\nJuri ist sofort bereit. Seinen Helm hat er auch schon aufgesetzt. Er sitzt verkehrt herum.";
+const PROLOG = "Der Mond ist nicht aus Käse. Oma Käthe hat nachgesehen. Sie ist Kapitänin einer Mondstation, in der ihr Enkel Juri seine Ferien verbringt. Unter der großen Glaskuppel kann er viel höher hüpfen als zu Hause auf der Erde.\n\nDoch heute hat Juri keine Lust zu hüpfen. Er wartet auf seinen Freund Knut, den großen Mondroboter. Gestern hat Knut ihn noch so behutsam auf seiner großen Hand hochgehoben, dass Juri durch ein hohes Fenster die blaue Erde sehen konnte. Heute ist Knut nicht nach Hause gekommen. Normalerweise meldet er sich pünktlich, aber seit dem Mittag hört man von ihm keinen einzigen Piep. Auch sein kleiner Roboterfreund Floh fehlt an der Ladestation. Die beiden sind fast immer zusammen unterwegs.\n\n„Knut steckt bestimmt irgendwo fest“, sagt Oma Käthe. „Sein Rücken ist voller Sonnenplatten. Damit sammelt er Strom. Doch wenn er lange im Schatten bleibt, wird er müde und schläft schließlich ein. Wir sollten ihn suchen.“\n\nJuri ist sofort bereit. Seinen Helm hat er auch schon aufgesetzt. Er sitzt verkehrt herum.";
 const END_STORY = "Auf dem Rückweg fährt Knut wieder aus eigener Kraft. Floh sitzt auf seiner Schulter und erzählt von dem Krater, der mit jedem Mal ein bisschen tiefer wird. Über ihnen hängt die Erde am dunklen Himmel, blau und wunderschön. Juri winkt hinauf, falls dort gerade jemand herüberschaut.\n\nIn der Mondstation muss Oma Käthe noch ihren Bericht schreiben. „Roboter Knut steckte fest“, liest sie vor. Juri räuspert sich. Da streicht sie die letzten beiden Wörter durch und schreibt stattdessen: „Roboter Knut hielt fest.“\n\n„Und wir haben zusammen beide nach Hause gebracht“, sagt Juri stolz. Oma Käthe lächelt. „Ohne deine Augen hätte ich das nicht geschafft.“\n\nSpäter ist es ganz ruhig unter der Glaskuppel. Juri schaut noch einmal bei der Ladestation vorbei. Knut und Floh stehen nebeneinander und tanken Strom. Beide sind eingeschlafen. Aber Knuts Greifer ist noch geschlossen, und darin liegt ein Ende von Flohs blauem Seil.\n\nDas andere Ende hat Floh.\n\nNur zur Sicherheit.";
 const STATIONS = [
   {
@@ -30,7 +30,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 1,
-    "storyHint": "„Zwei Spitzen!“, sagt Oma Käthe. „Das ist der Doppelberg. Dort gibt es Stellen mit tiefem, weichem Mondstaub. Vielleicht steckt Knut mit seinen Rädern darin fest.“\n\nIn der Garage wartet ihr Mondkäfer, ein Fahrzeug mit dicken Rädern und einer dichten Kabine. An der Wand hängen eine große Schaufel, ein Besen und ein Rettungskran. Der Kran hat einen besonderen Greifhaken, der sich wie eine Hand öffnen und fest schließen kann.\n\nJuri überlegt. „Knut ist schwer wie ein Klavier. Wenn ein Rad feststeckt, können wir ihn nicht einfach mit einem Besen freifegen. Mit dem Rettungskran können wir ihn aus dem Staub ziehen.“",
+    "storyHint": "„Zwei Spitzen!“, sagt Oma Käthe. „Das ist der Doppelberg. Dort gibt es Stellen mit tiefem, weichem Mondstaub. Vielleicht steckt Knut mit seinen Rädern darin fest.“\n\nIn der Garage wartet ihr Mondkäfer, ein Fahrzeug mit dicken Rädern und einer dichten Kabine. An der Wand hängen eine große Schaufel, ein Besen und ein Rettungskran. Der Kran hat einen Greifhaken, der sich wie eine Hand öffnen und fest schließen kann. An einer großen Rolle sitzt sein Seil. Diese Rolle nennt man Winde, denn sie wickelt das Seil auf, wenn der Kran etwas hochzieht.\n\nJuri überlegt. „Knut ist schwer wie ein Klavier. Wenn ein Rad feststeckt, können wir ihn nicht einfach mit einem Besen freifegen. Mit dem Rettungskran können wir ihn aus dem Staub ziehen.“",
     "childOptions": [
       {
         "symbol": "🪏",
@@ -77,7 +77,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 0,
-    "storyHint": "„Eine ganz schmale Radspur“, sagt Juri. „Vielleicht ist Floh mit Knut unterwegs gewesen!“\n\n„Das kann sein“, antwortet Oma Käthe. „Doch zuerst müssen wir herausfinden, welche der breiten Spuren wirklich von Knut stammt. Seine Räder hinterlassen ein ganz besonderes Muster im weichen Boden. Immer wieder zwei Striche und dann einen Stern: Strich, Strich, Stern. Dann fängt es von vorne an.“\n\nJuri schaut auf die drei breiten Spuren, die sich vor dem Mondkäfer trennen. Nur eine davon hat Knuts Muster. Wenn sie dieser Spur folgen, finden sie heraus, wohin er gefahren ist.",
+    "storyHint": "„Eine ganz schmale Radspur“, sagt Juri. „Vielleicht ist Floh mit Knut unterwegs gewesen!“\n\n„Das kann sein“, antwortet Oma Käthe. „Doch zuerst müssen wir herausfinden, welche der breiten Spuren wirklich von Knut stammt. Unsere Mondroboter markieren ihre Wege mit kleinen Stempeln im weichen Boden, damit wir ihre Spuren wiederfinden. Knuts Zeichen besteht immer aus zwei Strichen und einem Stern: Strich, Strich, Stern. Dann fängt es von vorne an.“\n\nJuri schaut auf die drei breiten Spuren, die sich vor dem Mondkäfer trennen. Neben jeder Spur entdeckt er solche Zeichen. Nur eine davon hat Knuts Muster. Wenn sie dieser Spur folgen, finden sie heraus, wohin er gefahren ist.",
     "childOptions": [
       {
         "symbol": "",
@@ -110,7 +110,7 @@ const STATIONS = [
     "childCorrect": [
       1
     ],
-    "wrong": "Wie war Knuts Radmuster? Hör noch einmal genau hin.",
+    "wrong": "Wie war Knuts Zeichen im Mondstaub? Hör noch einmal genau hin.",
     "success": "„Da drüben, Oma! Die Spur führt links um den Berg herum.“\n\nDer Mondkäfer folgt den Strichen und Sternen. Juri bemerkt etwas Seltsames: Auf dem Weg, den sie jetzt gewählt haben, verläuft ebenfalls eine schmale Spur dicht neben Knuts breiter Spur, sogar in jeder Kurve.\n\n„Ich glaube wirklich, dass Floh dabei war“, murmelt er. Hinter dem Doppelberg aber wird der Boden hart, und plötzlich sind beide Spuren verschwunden."
   },
   {
@@ -219,7 +219,7 @@ const STATIONS = [
     "place": "Knuts Greifer über dem Kraterrand",
     "hintIcons": "🔵",
     "hint": "Knut hält ein straffes blaues Seil.",
-    "intro": "Jetzt steht der Mondkäfer so, dass Juri Knuts anderen Arm sehen kann. Er zeigt über den Kraterrand und hält etwas in seinem Greifer fest. Es führt nach unten in die Tiefe. Knut bewegt seinen Arm nicht, nicht einmal ein winziges Stück.\n\nWas hält er da fest?",
+    "intro": "Jetzt steht der Mondkäfer so, dass Juri Knuts anderen Arm sehen kann. Knut streckt ihn über den Kraterrand und hält etwas in seiner Roboterhand fest. Es führt hinunter in die Tiefe. Knut bewegt seinen Arm nicht, nicht einmal ein winziges Stück.\n\nWas hält er da fest?",
     "childPrompt": "Was hält Knut über dem Kraterrand fest?",
     "adultPrompt": "Was hält Knut über dem Kraterrand fest?",
     "adultOptions": [
@@ -238,21 +238,21 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 0,
-    "storyHint": "„Ein blaues Seil“, flüstert Juri. Er richtet die Lampe nach unten. Unten am steilen Hang glimmt ein winziges orangefarbenes Licht.\n\n„Das ist Floh! Oma, Knut steckt gar nicht fest. Er hält fest!“\n\nOma Käthe wird ganz still. „Das Seil liegt an einer scharfen Felskante. Wenn Knut daran zieht, könnte es beschädigt werden. Unser Rettungskran reicht aber über die Kante hinaus. Sein besonderer Greifhaken kann Flohs Seil fest umschließen und es von der Kante wegheben.“\n\n„Dann darf Knut nicht zu früh loslassen“, überlegt Juri. „Zuerst muss unser Greifhaken das blaue Seil übernehmen. Sobald das kleine grüne Licht am Haken zeigt, dass es fest sitzt, kann Knut seinen Greifer öffnen. Erst ganz zum Schluss darf die Winde Floh nach oben ziehen.“",
+    "storyHint": "„Ein blaues Seil“, flüstert Juri. Er richtet die Lampe nach unten. Unten am steilen Hang glimmt ein winziges orangefarbenes Licht.\n\n„Das ist Floh! Oma, Knut steckt gar nicht fest. Er hält fest!“\n\nOma Käthe wird ganz still. „Schau, das Seil liegt auf einer scharfen Felskante. Wenn Knut Floh hochzieht, könnte das Seil reißen. Mit unserem Kran können wir es von der Kante wegheben.“\n\nJuri schaut auf Knuts feste Roboterhand. „Wenn er jetzt loslässt, rutscht Floh doch noch weiter hinunter!“\n\n„Genau“, sagt Oma Käthe. „Wie machen wir es also?“\n\nJuri zeigt auf den Kran. „Zuerst hält unser Kranhaken das blaue Seil fest. Dann öffnet Knut seine Hand, und ganz zum Schluss zieht die Winde Floh nach oben!“",
     "childOptions": [
       {
         "symbol": "",
-        "label": "Winde zieht",
+        "label": "Floh wird hochgezogen",
         "visual": "winch"
       },
       {
         "symbol": "",
-        "label": "Greifhaken hält das blaue Seil",
+        "label": "Kranhaken hält das blaue Seil",
         "visual": "hook-rope"
       },
       {
         "symbol": "",
-        "label": "Knuts Greifer öffnet sich",
+        "label": "Knut öffnet seine Hand",
         "visual": "open-gripper"
       }
     ],
@@ -261,8 +261,8 @@ const STATIONS = [
       2,
       0
     ],
-    "wrong": "Was muss passieren, bevor Knut seinen Greifer öffnet?",
-    "success": "„Ein kleines Stück nach links, Oma. Ja, genau da!“\n\nOma Käthe bewegt den Kran, bis der Greifhaken das blaue Seil sicher über der scharfen Kante hält. Am Haken leuchtet das grüne Licht. Juri gibt Knut durch das Fenster ein Zeichen. Knut schaut ihn lange an und öffnet dann langsam seinen Greifer.\n\nFlohs Seil wird jetzt vom Kran gehalten. Die Winde zieht den kleinen Roboter sanft nach oben. Als er endlich wieder auf festem Boden steht, jubelt Juri so laut, dass Oma Käthe lachen muss.\n\nNur Knut bewegt sich nicht. Seit Stunden hat er im Schatten des Doppelbergs gestanden und Floh mit seiner letzten gespeicherten Energie festgehalten. Sein Licht wird schwächer. Nun, da Floh sicher ist, schläft Knut ein."
+    "wrong": "Denk daran, in welcher Reihenfolge Juri die Rettung geplant hat.",
+    "success": "„Ein kleines Stück nach links, Oma. Ja, genau da!“\n\nOma Käthe bewegt den Kran, bis der Kranhaken das blaue Seil sicher über der scharfen Kante hält. Am Haken leuchtet ein grünes Licht: Jetzt sitzt das Seil fest. Juri gibt Knut durch das Fenster ein Zeichen. Knut schaut ihn lange an und öffnet dann langsam seine Hand.\n\nFlohs Seil wird jetzt vom Kran gehalten. Die Winde zieht den kleinen Roboter sanft nach oben. Als er endlich wieder auf festem Boden steht, jubelt Juri so laut, dass Oma Käthe lachen muss.\n\nNur Knut bewegt sich nicht. Seit Stunden hat er im Schatten des Doppelbergs gestanden und Floh mit seiner letzten gespeicherten Energie festgehalten. Sein Licht wird schwächer. Nun, da Floh sicher ist, schläft Knut ein."
   },
   {
     "name": "Knut braucht Licht",
@@ -289,7 +289,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 1,
-    "storyHint": "„Knuts Antenne!“, ruft Juri.\n\nJetzt ist Floh nah genug, dass sein kleines Funkgerät den Mondkäfer erreicht. „Ich habe um Hilfe gerufen, aber mein Funk kam unten im Krater nicht über den Rand“, erzählt Floh. „Nach dem letzten Foto hat sich die Antenne gelöst und ist in den Krater gerollt. Ich wollte sie holen. Knut hat mein Rettungsseil gehalten. Aber dann ist der weiche Staub unter meinen Rädern weggerutscht, und er musste mich festhalten. Ohne seine Antenne konnte er euch nicht mehr rufen.“\n\n„Dann habt ihr beide versucht, einander zu helfen“, sagt Oma Käthe gerührt.\n\nJuri schaut auf Knuts Sonnenplatten. „Er braucht Licht, damit er wieder aufwacht. Hier im Schatten des Doppelbergs bekommt er kein Sonnenlicht, und auch hinter den Felsen ist es dunkel. Aber auf dem kleinen Hügel dort drüben scheint die Sonne. Da bringen wir ihn hin!“",
+    "storyHint": "„Knuts Antenne!“, ruft Juri.\n\nIm Lautsprecher des Mondkäfers knistert es. Floh meldet sich. „Ich wollte Knut nur seine Antenne zurückholen. Sie ist nach dem letzten Foto abgefallen und in den Krater gerollt. Als ich hinterherfuhr, rutschte der Staub unter meinen Rädern weg!“\n\n„Und deshalb hat Knut dich am Seil festgehalten“, sagt Juri. „Ohne seine Antenne konnte er uns nicht rufen.“\n\n„Ich habe es mit meinem Funkgerät versucht“, erzählt Floh. „Aber unten im Krater kam mein Funk nicht über den Rand.“\n\n„Dann habt ihr beide versucht, einander zu helfen“, sagt Oma Käthe gerührt.\n\nJuri schaut auf Knuts Sonnenplatten. „Er braucht Licht, damit er wieder aufwacht. Hier im Schatten des Doppelbergs bekommt er kein Sonnenlicht, und auch hinter den Felsen ist es dunkel. Aber auf dem kleinen Hügel dort drüben scheint die Sonne. Da bringen wir ihn hin!“",
     "childOptions": [
       {
         "symbol": "",
@@ -311,7 +311,7 @@ const STATIONS = [
       2
     ],
     "wrong": "Wo kann Knut seine Sonnenplatten wieder aufladen?",
-    "success": "Floh löst Knuts Bremse an dem kleinen Hebel neben den Rädern. Jetzt können sie frei rollen, obwohl Knut noch schläft. Der Rettungskran greift wieder nach Knuts Zugring. Ganz vorsichtig fährt der Mondkäfer zum sonnigen Hügel. Floh schiebt von hinten, was ungefähr so viel hilft wie eine Ameise beim Klavierumzug.\n\nOben fällt das Sonnenlicht auf Knuts Platten, und nach einer Weile summt es leise in seinem Bauch. Floh zieht sich an den Haltegriffen auf Knuts Schulter und steckt die Antenne in den vorgesehenen Anschluss.\n\nKnut öffnet die Augen. Im Lautsprecher knistert es. Zum ersten Mal seit dem Mittag hören sie seine tiefe Stimme. Er fragt nicht, wo er ist. Er fragt nicht, was passiert ist.\n\n„Habt ihr Floh?“\n\n„Ich sitze auf deiner Schulter“, sagt Floh. Knut dreht den Kopf, und seine Augen leuchten vor Freude."
+    "success": "Floh steht längst sicher auf dem Fels, als Oma Käthe das blaue Seil vom Kranhaken löst. Danach greift der Kranhaken nach Knuts Zugring und hält ihn fest. Als Juri sieht, dass das grüne Licht leuchtet, gibt er Floh ein Zeichen. Erst jetzt löst Floh Knuts Bremse an dem kleinen Hebel neben den Rädern. Knut kann rollen, obwohl er noch schläft.\n\nGanz vorsichtig fährt der Mondkäfer zum sonnigen Hügel. Floh schiebt von hinten, was ungefähr so viel hilft wie eine Ameise beim Klavierumzug. Oben zieht er Knuts Bremse wieder an, und Oma Käthe löst den Kranhaken.\n\nNun fällt das Sonnenlicht auf Knuts Platten, und nach einer Weile summt es leise in seinem Bauch. Floh zieht sich an den Haltegriffen auf Knuts Schulter und steckt die Antenne wieder an ihren Platz.\n\nKnut öffnet die Augen. Im Lautsprecher knistert es. Zum ersten Mal seit dem Mittag hören sie seine tiefe Stimme. Er fragt nicht, wo er ist. Er fragt nicht, was passiert ist.\n\n„Habt ihr Floh?“\n\n„Ich sitze auf deiner Schulter“, sagt Floh. Knut dreht den Kopf, und seine Augen leuchten vor Freude."
   }
 ];
 const ADULT_HELP = [
@@ -324,10 +324,10 @@ const ADULT_HELP = [
 ];
 const LISTEN_HELP = [
   "Was wollen sie mitnehmen, um Knut herauszuziehen?",
-  "Was kommt bei Knuts Muster nach den beiden Strichen?",
+  "Was kommt bei Knuts Zeichen nach den beiden Strichen?",
   "Was kann den dunklen Boden beleuchten?",
   "Welche Farbe hat der Knopf, mit dem Juri den Kran anhält?",
-  "Erst der Greifhaken, danach Knuts offene Hand, dann die Winde. Hört noch einmal zusammen zu.",
+  "Hört den Rettungsplan noch einmal an: Was macht der Kranhaken zuerst? Was macht Knut danach? Was passiert am Schluss mit Floh?",
   "Wo scheint noch die Sonne?"
 ];
 const app=document.querySelector('#app');
@@ -373,7 +373,7 @@ function homeView(){
  return `<section class="home">
    <div class="home-art"><img alt="Juri und Oma Käthe im Mondkäfer, ein großer Mondroboter auf der Mondoberfläche" src="assets/mond-cover.webp"><div class="art-caption">Gemeinsam durch das Mondabenteuer.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Kollektion 1 · Abenteuer 03 · Testversion 0.1</div>
+    <div class="eyebrow">Kollektion 1 · Abenteuer 03 · Testversion 0.2</div>
     <h1>Rettungsmission auf dem Mond</h1>
     <p class="lead">Knut meldet sich nicht mehr! Findet gemeinsam heraus, was auf dem Mond passiert ist, und helft ihm sicher nach Hause.</p>
     <div class="chips"><span>2 Spieler</span><span>6–7 Jahre + Erwachsene</span><span>ca. 20–35 Min.</span></div>
@@ -432,7 +432,7 @@ function gameView(){
  const progress=STATIONS.map((_,i)=>`<span class="dot ${i+1<step?'done':i+1===step?'active':''}"></span>`).join('');
  const art=adult?`<div class="scene-adult"><div class="book-page"><div class="book-symbol" aria-hidden="true">📖 ${s.emblem}</div><strong>Euer Rettungshandbuch</strong><small>Kapitel ${step} · Nur für dich</small></div></div>`:
  `<div class="scene-art scene-${step-1}" role="img" aria-label="${e(s.place + ". " + s.hint)}"></div>`;
- const choices=`<div class="options ${options.length===4?'four':''}">${options.map(renderOption).join('')}</div>`;
+ const choices=`<div class="options ${options.length===4?'four':!adult&&s.childCorrect.length>1?'sequence-options':''}">${options.map(renderOption).join('')}</div>`;
  const seq=!adult&&s.childCorrect.length>1?`<div class="sequence" aria-label="${picked.length} von ${s.childCorrect.length} gewählt">Reihenfolge ${s.childCorrect.map((_,i)=>`<span class="seq-slot ${picked[i]!==undefined?'filled':''}">${picked[i]!==undefined?optionVisual(options[picked[i]],true):i+1}</span>`).join('')}</div>`:'';
  let body='';
  if(done){
