@@ -101,7 +101,7 @@ function homeView(){
     <div class="chips"><span>2 Spieler</span><span>6–7 Jahre + Erwachsene</span><span>ca. 20–30 Min.</span></div>
     <p><strong>Wer spielt auf diesem Gerät?</strong></p>
     <div class="role-buttons">
-      <a class="role-option" href="${e(url('kind',0))}" data-role="kind"><span class="role-icon">🧭</span><span><strong>Ich bin das Kind</strong><small>Entdecke die Insel und knackt gemeinsam die Geheimcodes.</small></span><span class="role-arrow" aria-hidden="true">›</span></a>
+      <a class="role-option" href="${e(url('kind',0))}" data-role="kind"><span class="role-icon">🧭</span><span><strong>Ich bin das Kind</strong><small>Entdecke die Insel und knacke gemeinsam mit deiner Begleitung die Geheimcodes.</small></span><span class="role-arrow" aria-hidden="true">›</span></a>
       <a class="role-option adult" href="${e(url('oma',0))}" data-role="oma"><span class="role-icon">📖</span><span><strong>Ich bin Oma, Opa oder Begleitung</strong><small>Lies die Geschichte aus dem Piratenbuch vor.</small></span><span class="role-arrow" aria-hidden="true">›</span></a>
     </div>
    </div>

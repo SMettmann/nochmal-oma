@@ -2,11 +2,11 @@
 
 ## Prolog
 
-Früher, so erzählt man sich im Hafen, gab es zwei Piraten, die auf dem Meer miteinander um die Wette fuhren: Käpt'n Donnerbart und die Rote Welle. Wenn ihre Boote vor der Stiefelinsel lagen, hörte man manchmal ein gewaltiges Donnern. Was die beiden dort trieben, wusste niemand so genau.
+Früher, so erzählt man sich im Hafen, gab es zwei Piraten, die auf dem Meer miteinander um die Wette fuhren: Käpt'n Donnerbart und die Rote Welle. Wenn ihre Boote vor der kleinen Insel gegenüber dem Hafen lagen, hörte man manchmal ein gewaltiges Donnern. Was die beiden dort trieben, wusste niemand so genau.
 
 Mats ist sieben und verbringt die Ferien am Meer bei seiner Uroma Wilma und seiner Tante Jette. Wilma sitzt am liebsten am Fenster. Auf ein Stück Papier hat sie sich ein Spielfeld gezeichnet, auf dem sie mit Muscheln gegen sich selbst spielt. An einer Schnur um ihren Hals trägt sie ein kleines rotes Holzschiff.
 
-„Warst du auch schon einmal auf der Stiefelinsel?“, fragt Mats, wenn sie ihm von früher erzählt. Wilma lächelt dann immer ein bisschen wehmütig. „Das ist eine lange Geschichte.“
+„Warst du auch schon einmal auf der Insel dort drüben?“, fragt Mats, wenn sie ihm von früher erzählt. Wilma lächelt dann immer ein bisschen wehmütig. „Das ist eine lange Geschichte.“
 
 In der letzten Nacht hat ein Sturm die Wellen bis hoch an den Strand geworfen. Am nächsten Morgen ist das Meer wieder ruhig. Als Mats mit Jette am Wasser spazieren geht, entdeckt er zwischen den Muscheln eine grüne Flasche mit einem Korken. Darin steckt ein zusammengerolltes Papier.
 

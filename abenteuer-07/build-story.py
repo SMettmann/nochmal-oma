@@ -1,11 +1,11 @@
 import json
 from pathlib import Path
 p=Path(__file__).parent
-prolog="""Früher, so erzählt man sich im Hafen, gab es zwei Piraten, die auf dem Meer miteinander um die Wette fuhren: Käpt'n Donnerbart und die Rote Welle. Wenn ihre Boote vor der Stiefelinsel lagen, hörte man manchmal ein gewaltiges Donnern. Was die beiden dort trieben, wusste niemand so genau.
+prolog="""Früher, so erzählt man sich im Hafen, gab es zwei Piraten, die auf dem Meer miteinander um die Wette fuhren: Käpt'n Donnerbart und die Rote Welle. Wenn ihre Boote vor der kleinen Insel gegenüber dem Hafen lagen, hörte man manchmal ein gewaltiges Donnern. Was die beiden dort trieben, wusste niemand so genau.
 
 Mats ist sieben und verbringt die Ferien am Meer bei seiner Uroma Wilma und seiner Tante Jette. Wilma sitzt am liebsten am Fenster. Auf ein Stück Papier hat sie sich ein Spielfeld gezeichnet, auf dem sie mit Muscheln gegen sich selbst spielt. An einer Schnur um ihren Hals trägt sie ein kleines rotes Holzschiff.
 
-„Warst du auch schon einmal auf der Stiefelinsel?“, fragt Mats, wenn sie ihm von früher erzählt. Wilma lächelt dann immer ein bisschen wehmütig. „Das ist eine lange Geschichte.“
+„Warst du auch schon einmal auf der Insel dort drüben?“, fragt Mats, wenn sie ihm von früher erzählt. Wilma lächelt dann immer ein bisschen wehmütig. „Das ist eine lange Geschichte.“
 
 In der letzten Nacht hat ein Sturm die Wellen bis hoch an den Strand geworfen. Am nächsten Morgen ist das Meer wieder ruhig. Als Mats mit Jette am Wasser spazieren geht, entdeckt er zwischen den Muscheln eine grüne Flasche mit einem Korken. Darin steckt ein zusammengerolltes Papier.
 
@@ -46,7 +46,7 @@ def opt(symbol,label,visual=None,pattern=None):
 def st(name,emblem,place,hintIcons,hint,intro,question,ao,ac,story,co,cc,wrong,success,adulthelp,listenhelp):
  return dict(name=name,emblem=emblem,place=place,hintIcons=hintIcons,hint=hint,intro=intro,childPrompt=question,adultPrompt=question,adultOptions=ao,adultCorrect=ac,storyHint=story,childOptions=co,childCorrect=cc if isinstance(cc,list) else [cc],wrong=wrong,success=success,adultHelp=adulthelp,listenHelp=listenhelp)
 s=[
-st("Die Flaschenpost","🍾","Die Karte aus der Flasche","👢","Die Insel auf der Karte sieht wie ein Stiefel aus.",
+st("Die Flaschenpost","✉️","Die Karte aus der Flasche","👢","Die Insel auf der Karte sieht wie ein Stiefel aus.",
 """Jette setzt sich mit Mats auf eine Bank am Strand und zieht den Korken aus der Flasche. Das Papier ist erstaunlich gut erhalten, obwohl außen an der Flasche schon kleine Muscheln festgewachsen sind.
 
 Als Mats das Papier vorsichtig glattstreicht, sieht er eine Insel, die eine ganz merkwürdige Form hat. Das übrige Papier ist noch einmal gefaltet.
