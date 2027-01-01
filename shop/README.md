@@ -1,6 +1,6 @@
 # Nochmal, Oma! – Verkaufsseiten-Vorschau
 
-Öffentliche Vorschauseite unter `/shop/`, getrennt von den drei bestehenden Spielen.
+Öffentliche Vorschauseite unter `/shop/`, getrennt von den vier bestehenden Spielen.
 Alle Spiel-Links bleiben unverändert und funktionieren auch ohne diese Seite.
 
 ## Aktueller Angebotsstand
@@ -10,6 +10,7 @@ Alle Spiel-Links bleiben unverändert und funktionieren auch ohne diese Seite.
 | Der verschwundene Drache | Kostenloses Einstiegsabenteuer | Kostenlos zugänglich |
 | Das Licht unter den Wellen | Eigenständiges Extra-Abenteuer außerhalb der 12 geplanten Kollektionstitel | Kostenloser Test |
 | Der Schatz im Zauberwald | Erste Geschichte der Kollektion 1 | Kostenloser Test |
+| Wer hat den Kuchen geklaut? | Zweite Geschichte der Kollektion 1 | Kostenloser Test |
 
 ## Späterer Verkauf
 
@@ -21,4 +22,4 @@ Vor Vertriebsstart: Rechtstexte, Kontaktmöglichkeiten, Preisangaben, Zugang fü
 
 ## Gestaltung
 
-Eigenständige Startseite im Bilderbuch-Stil. Bild mit Oma und Kind sowie die vorhandenen Cover der drei Spiele. Konzept im Austausch mit Claude: "Aus einem Anruf wird ein Abenteuer", unterschiedliche Bildschirme, echte menschliche Interaktion, ehrliche Testkennzeichnung und keine erfundenen Bewertungen.
+Eigenständige Startseite im Bilderbuch-Stil. Bild mit Oma und Kind sowie die vorhandenen Cover der vier Spiele. Konzept im Austausch mit Claude: "Aus einem Anruf wird ein Abenteuer", unterschiedliche Bildschirme, echte menschliche Interaktion, ehrliche Testkennzeichnung und keine erfundenen Bewertungen.
