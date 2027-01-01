@@ -25,7 +25,7 @@ for(let i=0;i<6;i++){
   lacks('id="next"');lacks('Euer eigener Gruß');has('chapter-recovery');has(intro);lacks(clue);lacks(ending);lacks('class="private-solution"');
   has('<p class="reading-text">'+intro+'</p>');
   if(role==='kind'){
-    has('aria-label="Ohr – Tipp gehört"');lacks('Tipp gehört!</button>');lacks('data-choice=');
+    has('aria-label="Lauschender Drache – Hinweis gehört"');has('assets/mumpf-lauscht.webp');lacks('Tipp gehört!</button>');lacks('data-choice=');
     run(`choose(${answer[0]}, {})`);assert.equal(run('picked.length'),0);
     run('heard=true;render()');has('data-choice=');has('id="listen-again"');lacks(clue);lacks(ending);
   } else {has('Laut vorlesen');has('Nicht vorlesen');has('data-choice=');}
@@ -48,5 +48,5 @@ run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(con
 run("navigate('kind',4);heard=true;render()");has('body-picto elbow');has('body-picto belly');has('body-picto knee');
 run("navigate('kind',5);heard=true;render()");has('scene-picto tail');
 run("navigate('kind',6);heard=true;render()");has('scene-picto frog-sound');has('scene-picto wanda-word');has('scene-picto giant-move');
-run("navigate('kind',3);heard=true;choose(3,{});render()");assert.equal(run('picked.length'),1);run('returnToListening();render()');assert.equal(run('picked.length'),1);has('aria-label="Ohr – Tipp gehört"');lacks('Tipp gehört!</button>');run('heard=true;render()');assert.equal(run('picked.length'),1);has('option picked');
+run("navigate('kind',3);heard=true;choose(3,{});render()");assert.equal(run('picked.length'),1);run('returnToListening();render()');assert.equal(run('picked.length'),1);has('aria-label="Lauschender Drache – Hinweis gehört"');has('assets/mumpf-lauscht.webp');lacks('Tipp gehört!</button>');run('heard=true;render()');assert.equal(run('picked.length'),1);has('option picked');
 console.log('PASS: alle 6 Kapitel, 12 Rollen-Kapitel-Kombinationen und Finale. Browserlayout und reale Gespräche benötigen getrennte Praxistests.');

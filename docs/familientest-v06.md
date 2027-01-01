@@ -20,7 +20,7 @@ Keine Namen, Geburtsdaten, Adressen, Fotos, Audio-/Videoaufnahmen oder sonstige 
 - Startdauer (Min.): ______ Gesamtspielzeit (Min.): ______
 - Abbruch / Pause? Kapitel und Grund (optional, ohne Identifizierungsdetails): __________
 
-| Kapitel | Bild zuerst beschrieben? | Ohr zu früh getippt? | Fehlversuche | Hilfe von außen? | Freude, Hänger, anderes |
+| Kapitel | Bild zuerst beschrieben? | Zuhördrache zu früh getippt? | Fehlversuche | Hilfe von außen? | Freude, Hänger, anderes |
 |---|---|---|---|---|---|
 | 1 Kitzeltür | | | | | |
 | 2 Wanda | | | | | |
@@ -50,7 +50,7 @@ Mindestens 3 von 5 Kindern möchten freiwillig ein weiteres Abenteuer. Bei jedem
 
 - Beide Rollen durch alle 6 Kapitel und Finale.
 - Falsche Antwort, zwei Fehlversuche, goldene Hilfe; richtige Reihenfolge bleibt gewählt.
-- Kind tippt Ohr zu früh; kann wieder zuhören, eigene richtige Antworten bleiben.
+- Kind tippt Zuhördrachen zu früh; kann wieder zuhören, eigene richtige Antworten bleiben.
 - Begleitung lädt neu; Kapitel und Rolle bleiben korrekt, nur ihre Station beginnt von vorn.
 - Unterschiedliche Kapitel: beide finden über Kapitelwahl wieder zusammen.
 - Smartphone iOS/Safari und Android/Chrome, Tablet, Desktop; Wechsel in Telefon-App, zurück ins Spiel, Browser-Zurück-Geste.
