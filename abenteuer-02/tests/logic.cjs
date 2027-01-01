@@ -51,3 +51,12 @@ run("navigate('kind',4);heard=true;render()");has('coast-picto lid');
 run("navigate('kind',6);heard=true;render()");has('coast-picto whale-big');has('coast-picto whale-small');
 run("navigate('kind',3);heard=true;choose(3,{});render()");assert.equal(run('picked.length'),1);run('returnToListening();render()');assert.equal(run('picked.length'),1);has('aria-label="Lauschender Drache – Hinweis gehört"');has('assets/mumpf-lauscht.webp');lacks('Tipp gehört!</button>');run('heard=true;render()');assert.equal(run('picked.length'),1);has('option picked');
 console.log('PASS: alle 6 Kapitel, 12 Rollen-Kapitel-Kombinationen und Finale. Browserlayout und reale Gespräche benötigen getrennte Praxistests.');
+// Lektoratsregression: Die Bildantwort in Kap. 6 wird nicht als Walmama vorweggenommen,
+// und die unveränderten Kinderlösungen sind in den Vorlesehinweisen genannt.
+assert.doesNotMatch(run('STATIONS[5].intro + STATIONS[5].place'),/Walmutter|Walmama|seine Mama|seine Mutter/);
+const naturalClues=[/blauer Eimer/,/Holzkeil/,/rote Knopf.*gelbe Schleife/s,/Topfdeckel/,/großer Wal/,/Zuerst.*kleinen Wal.*Dann.*großen Wal/s];
+for(const [i,p] of naturalClues.entries())assert.match(run('STATIONS['+i+'].storyHint'),p);
+assert.match(run('STATIONS[1].storyHint'),/Mmmh\?/);
+assert.match(run('STATIONS[2].success'),/Mmmmh/);
+assert.match(run('STATIONS[5].success'),/blinzelt/);
+console.log('PASS: natürliche Lösungshinweise, vorbereitetes Walruf-Motiv und nicht vorweggenommene Auflösung.');
