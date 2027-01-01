@@ -2,7 +2,7 @@
 
 > Gemeinsame Abenteuer mit Oma, Opa und Enkelkind – egal, wie weit sie voneinander entfernt sind.
 
-**Status:** privates Entwicklungsprojekt · 01.01.2027 · Arbeitsname, Namensrechte und Domain noch ungeprüft.
+**Status:** öffentliches Entwicklungsprojekt · spielbare Testfassung V0.1 · 01.01.2027 · Arbeitsname, Namensrechte und Domain noch ungeprüft.
 
 ## Ziel
 
@@ -25,7 +25,7 @@ Eine digitale Marke für kooperative Familienabenteuer. Erwachsene und Kinder sp
 2. Szenen/Illustrationen sowie klare Bedienoberfläche erstellen.
 3. Einen einfachen Browser-Prototyp (HTML, CSS, JS) mit zwei Rollen und Rollenlinks entwickeln.
 4. Jede Station vollständig auf Lösbarkeit, Verständlichkeit und korrekte Rollenhinweise prüfen; auf Handy, Tablet und Desktop testen.
-5. Eine kostenarme, kontrolliert erreichbare Testversion bereitstellen. Quellcode bleibt privat; keine öffentliche Veröffentlichung ohne Freigabe.
+5. Eine kostenlose öffentliche Testfassung über GitHub Pages bereitstellen. Die öffentliche Entwicklungsfassung wurde von Sven freigegeben; ein offizieller Verkaufsstart ist noch nicht beschlossen.
 6. Sven testet selbst, danach 5–10 Familien mit erwachsener Begleitung. Feedback auswerten, verbessern, erneut testen.
 7. Erst bei erfolgreichem Test über weitere Folgen, Preis, Shop, Zahlungsabwicklung, Domain und Marketing entscheiden.
 
@@ -44,3 +44,9 @@ Keine bezahlten Dienste, keine Werbung und keine endgültige Veröffentlichung o
 ## Geplante Produktentwicklung nach erfolgreichem Test
 
 Weitere eigenständige Abenteuer (Weltraum, Schatzinsel, Dinosaurierpark usw.), verschiedene Schwierigkeitsstufen, Geschenkpakete. Erst bei validierter Nachfrage skalieren.
+
+## Stand der Spielversion V0.1
+
+Sechs vollständige Stationen mit getrennten Rollenansichten. Die Auswahl- und Reihenfolgelogik wurde automatisiert in Node geprüft. Der echte Zwei-Geräte-Test, die Prüfung auf unterschiedlichen Browsern (inklusive Ton/Vorlesen) sowie das Familienfeedback stehen noch aus. Spielstände werden nicht gespeichert; nach Neuladen beginnt die aktuelle Station erneut. Keine Konten, keine Echtzeit-Synchronisierung, kein Tracking. Alle Illustrationen sind neu für dieses Projekt entstanden.
+
+Lokal: `python -m http.server 8000` im Repository starten, dann `http://localhost:8000` öffnen. Logiktest: `node tests/logic.cjs`. Die Datei `docs/abenteuer-01-entwurf.md` dokumentiert den historischen Konzeptstand; die aktuelle Fassung ist in `spiel.js` umgesetzt.
