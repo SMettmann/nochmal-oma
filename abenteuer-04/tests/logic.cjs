@@ -47,7 +47,7 @@ for(let i=0;i<6;i++){
 for(const role of ["kind","oma"]){run(`navigate('${role}',7)`);has('Der Kuchenfall ist gelöst!');has('Euer Detektiv-Zeichen');has('Wenn ihr Lust habt');}
 run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(const role of ["kind","oma"]){run(`navigate('${role}',0)`);has('id="begin"');has('Die Geschichte beginnt');}run('navigate(null)');has('Ich bin das Kind');
 
-const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v02.md"),"utf8");
+const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v03.md"),"utf8");
 const sections=md.split(/^#{2,3} .*\n\n/gm).slice(1).map(s=>s.trim()).filter(Boolean);
 assert.deepEqual(sections,Array.from(run("[PROLOG,...STATIONS.flatMap(s=>[s.intro,s.storyHint,s.success]),END_STORY]")));
 assert.equal(sections.length,20);
@@ -68,6 +68,22 @@ assert.deepEqual(Array.from(child,c=>c[0]),[2,2,1,2,1,2]);
 const path=require("node:path");
 assert.ok(fs.existsSync(path.join(__dirname,"../assets/schlafmuetze.webp")));
 assert.match(fs.readFileSync(path.join(__dirname,"../style.css"),"utf8"),/sleep-cap\{[^}]*schlafmuetze.webp/);
-assert.match(fs.readFileSync(path.join(__dirname,"../index.html"),"utf8"),/style.css\?v=020/);
-assert.match(html,/Testversion 0.2/);
-console.log("PASS: Redaktion, Rätsel-Lösungen, Schlafmützen-Asset und Version 0.2.");
+assert.match(fs.readFileSync(path.join(__dirname,"../index.html"),"utf8"),/style.css\?v=030/);
+assert.match(html,/Testversion 0.3/);
+console.log("PASS: Redaktion, Rätsel-Lösungen, Schlafmützen-Asset und Version 0.3.");
+
+// The second review: no ladder or long yarn trail, coherent visual answer.
+assert.doesNotMatch(md,/Holzleiter|\bLeiter\b|Sprosse|langer loser Faden|Ilse geht neben ihm/);
+assert.match(run("STATIONS[2].storyHint"), /kurzen Faden.*Nagel/);
+assert.match(run("STATIONS[2].storyHint"), /Holztreppe.*untersten Stufe.*Büschel roter Wolle/s);
+assert.equal(run("STATIONS[2].childOptions[1].label"),"Holztreppe");
+assert.equal(run("STATIONS[2].childOptions[1].visual"),"attic-stairs");
+assert.match(run("STATIONS[2].success"),/dritten Stufe/);
+assert.match(run("STATIONS[4].success"), /Ach, darum war mein Kopfkissen beim Aufstehen weg/);
+assert.match(run("STATIONS[5].success"), /Ilse folgt den beiden/);
+assert.match(run("END_STORY"), /kleine Holztreppe/);
+for (const asset of ["wollspur-v03.webp","holztreppe.webp"]) assert.ok(fs.existsSync(path.join(__dirname,"../assets",asset)),asset);
+const style=fs.readFileSync(path.join(__dirname,"../style.css"),"utf8");
+assert.match(style,/scene-2\{[^}]*wollspur-v03.webp/);
+assert.match(style,/attic-stairs\{[^}]*holztreppe.webp/);
+console.log("PASS: Holztreppe, kurze Wollspur, Kissen-Erkenntnis und korrekte Bildverweise.");
