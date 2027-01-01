@@ -319,6 +319,61 @@ let picked=[], errors=0, hint=0, solved=false, busy=false, heard=false, confirme
 let feedback='';
 let page='home';
 let copyReset=0, revision=0;
+// Do not display individual choices before every required picture is decoded.
+// Cache successes for the entire visit; a failed picture may be retried.
+const choiceImageCache=new Map();
+const choiceAtlas='assets/dino-symbole.webp';
+const overlapPicture='assets/dino-spuren-v02.webp';
+function choiceImagePaths(options){
+ return [...new Set(options.filter(o=>o.visual).map(o=>o.visual==='overlap-tracks'?overlapPicture:choiceAtlas))];
+}
+function currentOptions(){
+ if(page!=='game'||step<1||step>STATIONS.length)return [];
+ const s=STATIONS[step-1];
+ return role==='oma'?s.adultOptions:s.childOptions;
+}
+function choiceImageState(options){
+ const entries=choiceImagePaths(options).map(path=>choiceImageCache.get(path)?.state);
+ if(entries.includes('error'))return 'error';
+ return entries.every(state=>state==='ready')?'ready':'loading';
+}
+function refreshChoicesWhenVisible(path){
+ // A load from a previous scene must not reset or navigate the current screen.
+ if(page!=='game'||solved||(!heard&&role==='kind')||!choiceImagePaths(currentOptions()).includes(path))return;
+ render();
+}
+function loadChoiceImage(path,retry=false){
+ const previous=choiceImageCache.get(path);
+ if(previous&&!(retry&&previous.state==='error'))return;
+ const img=new Image();
+ const entry={state:'loading',img,timer:null};
+ choiceImageCache.set(path,entry);
+ function finish(state){
+  if(choiceImageCache.get(path)!==entry||entry.state!=='loading')return;
+  clearTimeout(entry.timer);
+  entry.state=state;
+  Promise.resolve().then(()=>refreshChoicesWhenVisible(path));
+ }
+ img.onload=()=>{
+  // decode() ensures the complete picture is available, not only downloaded.
+  if(typeof img.decode==='function'){
+   try{Promise.resolve(img.decode()).then(()=>finish('ready'),()=>finish('error'));}
+   catch{finish('error');}
+  }else finish('ready');
+ };
+ img.onerror=()=>finish('error');
+ entry.timer=setTimeout(()=>finish('error'),20000);
+ img.src=path;
+}
+function preloadChoiceImages(options,retry=false){
+ for(const path of choiceImagePaths(options))loadChoiceImage(path,retry);
+}
+function choiceSetMarkup(options,extraClass=''){
+ const state=choiceImageState(options);
+ if(state==='loading')return '<div class="choice-status" role="status" aria-live="polite"><span class="choice-spinner" aria-hidden="true"></span><span>Bilder werden geladen …</span></div>';
+ if(state==='error')return '<div class="choice-status" role="status"><span>Die Bilder konnten nicht vollständig geladen werden.</span><button class="secondary" id="retry-images"><span aria-hidden="true">↻</span> Bilder erneut laden</button></div>';
+ return `<div class="options ${extraClass}">${options.map(renderOption).join('')}</div>`;
+}
 const e=(v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function params(){
  const q=new URLSearchParams(location.search);
@@ -354,7 +409,7 @@ function homeView(){
  return `<section class="home">
    <div class="home-art"><img alt="Lumi, ein kleiner orangefarbener Langhalsdino, mit Schildkröte Frau Moos" src="assets/dino-cover.webp"><div class="art-caption">Gemeinsam durch das Tal der Dinos.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Kollektion 1 · Abenteuer 04 · Testversion 0.2</div>
+    <div class="eyebrow">Kollektion 1 · Abenteuer 04 · Testversion 0.3</div>
     <h1>Der kleine Dino sucht seine Mama</h1>
     <p class="lead">Lumi wartet auf ihre Mama. Folgt mit Frau Moos den Spuren im grünen Tal und findet gemeinsam heraus, wo Mama geblieben ist.</p>
     <div class="chips"><span>2 Spieler</span><span>4–6 Jahre + Erwachsene</span><span>ca. 15–25 Min.</span></div>
@@ -413,7 +468,7 @@ function gameView(){
  const progress=STATIONS.map((_,i)=>`<span class="dot ${i+1<step?'done':i+1===step?'active':''}"></span>`).join('');
  const art=adult?`<div class="scene-adult"><div class="book-page"><div class="book-symbol" aria-hidden="true">📖 ${s.emblem}</div><strong>Euer Dino-Buch</strong><small>Kapitel ${step} · Nur für dich</small></div></div>`:
  `<div class="scene-art scene-${step-1}" role="img" aria-label="${e(s.place + ". " + s.hint)}"></div>`;
- const choices=`<div class="options ${options.length===4?'four':!adult&&s.childCorrect.length>1?'sequence-options':''}">${options.map(renderOption).join('')}</div>`;
+ const choices=choiceSetMarkup(options,options.length===4?'four':!adult&&s.childCorrect.length>1?'sequence-options':'');
  const seq=!adult&&s.childCorrect.length>1?`<div class="sequence" aria-label="${picked.length} von ${s.childCorrect.length} gewählt">Reihenfolge ${s.childCorrect.map((_,i)=>`<span class="seq-slot ${picked[i]!==undefined?'filled':''}">${picked[i]!==undefined?optionVisual(options[picked[i]],true):i+1}</span>`).join('')}</div>`:'';
  let body='';
  if(done){
@@ -445,6 +500,9 @@ function endView(){
  return `<section class="end"><img src="assets/dino-finale.webp" alt="Lumi kuschelt sich auf dem sonnigen Felsen an ihre Mama. Frau Moos sitzt neben ihnen."><div class="end-body"><div class="eyebrow">Alles ist wieder gut</div><h1>Lumi hat ihre Mama wieder!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Dino-Gruß</b><p>Wenn ihr Lust habt, macht euch ganz groß wie ein Langhalsdino und winkt euch zu. Vielleicht wird das euer eigener Dino-Gruß für den nächsten Anruf.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
 }
 function render(scroll=false){
+ // Start loading during the prologue or initial spoken section, before choices appear.
+ if(page==='intro')preloadChoiceImages(STATIONS.flatMap(s=>role==='oma'?s.adultOptions:s.childOptions));
+ if(page==='game')preloadChoiceImages(currentOptions());
  home.hidden=page==='home';
  app.innerHTML=page==='home'?homeView():page==='intro'?introView():page==='end'?endView():gameView();
  if(scroll)window.scrollTo(0,0);
@@ -452,6 +510,7 @@ function render(scroll=false){
  app.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyLink(b,b.dataset.copy)));
  const on=(id,fn)=>{const a=document.querySelector('#'+id);if(a)a.addEventListener('click',fn)};
  on('heard',()=>{heard=true;hint=0;feedback='';render();app.querySelector('.child-challenge')?.scrollIntoView({block:'nearest',behavior:'smooth'});app.querySelector('[data-choice]')?.focus();});
+ on('retry-images',()=>{preloadChoiceImages(currentOptions(),true);render();});
  on('listen-again',()=>{returnToListening();render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});});
  app.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>navigate(role,Number(b.dataset.jump))));
  on('confirm-child',()=>{if(role==='oma'&&solved&&!confirmed){confirmed=true;feedback='';render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});}});
@@ -465,7 +524,7 @@ function render(scroll=false){
  app.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.choice),b)));
 }
 function choose(index,button){
- if (solved||busy||picked.includes(index)||(role==='kind'&&!heard))return;
+ if (page!=='game'||solved||busy||picked.includes(index)||(role==='kind'&&!heard)||choiceImageState(currentOptions())!=='ready')return;
  const s=STATIONS[step-1], adult=role==='oma', answer=adult?[s.adultCorrect]:s.childCorrect;
  if(index===answer[picked.length]){
    picked.push(index);errors=0;hint=0;

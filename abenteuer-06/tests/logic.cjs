@@ -3,9 +3,10 @@ const fs=require('node:fs');const vm=require('node:vm');const assert=require('no
 const html=fs.readFileSync(require('node:path').join(__dirname,'../spiel.js'),'utf8');
 const el=()=>({hidden:false,innerHTML:'',addEventListener(){},querySelectorAll(){return[]},querySelector(){return null},classList:{add(){}},setAttribute(){}});
 const elements=new Map();const pick=id=>{if(!elements.has(id))elements.set(id,el());return elements.get(id)};
+class ImmediateImage { set src(path){this.path=path;this.onload();} }
 let location={href:'https://example.test/nochmal-oma/',search:''};
 function goto(u){location.href=u;location.search=new URL(u).search;}
-let ctx=vm.createContext({document:{querySelector:pick},window:{addEventListener(){},scrollTo(){}},history:{pushState(_,__,u){goto(u)},replaceState(_,__,u){goto(u)}},location,URL,URLSearchParams,setTimeout:f=>f(),clearTimeout(){},navigator:{},console});
+let ctx=vm.createContext({document:{querySelector:pick},window:{addEventListener(){},scrollTo(){}},history:{pushState(_,__,u){goto(u)},replaceState(_,__,u){goto(u)}},location,URL,URLSearchParams,setTimeout:(f,ms)=>{if(ms<1000)f();return 1},clearTimeout(){},Image:ImmediateImage,navigator:{},console});
 vm.runInContext(html,ctx);const run=code=>vm.runInContext(code,ctx);
 const view=()=>{
  const body=pick('#app').innerHTML;
@@ -47,7 +48,7 @@ for(let i=0;i<6;i++){
 for(const role of ["kind","oma"]){run(`navigate('${role}',7)`);has('Lumi hat ihre Mama wieder!');has('Euer Dino-Gruß');has('Wenn ihr Lust habt');}
 run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(const role of ["kind","oma"]){run(`navigate('${role}',0)`);has('id="begin"');has('Die Geschichte beginnt');}run('navigate(null)');has('Ich bin das Kind');
 
-const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v02.md"),"utf8");
+const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v03.md"),"utf8");
 const sections=md.split(/^#{2,3} .*\n\n/gm).slice(1).map(s=>s.trim()).filter(Boolean);
 assert.deepEqual(sections,Array.from(run("[PROLOG,...STATIONS.flatMap(s=>[s.intro,s.storyHint,s.success]),END_STORY]")));
 assert.equal(sections.length,20);
@@ -86,3 +87,7 @@ assert.match(css,/\.scene-art\.scene-4\{background-image:url\('assets\/dino-farn
 console.log("PASS: Lumi, Regen-Zeitfolge, Spurüberlagerung, neutraler Kapiteltitel, Rückweg und Treffpunkt V0.2.");
 
 assert.doesNotMatch(run("STATIONS[4].success"),/vielleicht nie/);
+
+const previous=fs.readFileSync(path.join(__dirname,"../geschichte-v02.md"),"utf8");
+assert.equal(md.replace("Testfassung 0.3","Testfassung 0.2"),previous,"V0.3 must preserve the story verbatim");
+console.log("PASS: die Vorlesegeschichte ist gegenüber V0.2 wortgleich.");

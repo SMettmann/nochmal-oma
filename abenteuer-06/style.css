@@ -362,3 +362,9 @@ body{background:radial-gradient(ellipse at 85% 4%,#fff3c9 0%,transparent 55%),va
    become visible only among the choices after the spoken clue. */
 .scene-art.scene-4{background-image:url('assets/dino-farnen-v02.webp');background-size:100% 100%;background-position:center}
 .dino-picto.overlap-tracks{background-image:url('assets/dino-spuren-v02.webp');background-size:100% 100%;background-position:center}
+
+/* V0.3: waiting for the entire set avoids revealing one answer first. */
+.choice-status{min-height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fffaf0;color:var(--muted);font-weight:700}
+.choice-spinner{width:42px;height:42px;border:5px solid var(--sage);border-top-color:var(--forest);border-radius:50%;animation:choice-spin .9s linear infinite}
+@keyframes choice-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.choice-spinner{animation:none;border-top-color:var(--forest)}}
