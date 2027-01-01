@@ -260,3 +260,7 @@ dialog::backdrop { background:#27382c90; }
   .answer-chips span{font-size:14px;}
 }
 .prolog.reading-card .reading-text,.end-story.reading-card .reading-text {font-size:clamp(19px,2.2vw,24px);line-height:1.55;}
+
+/* V0.5: Natural paragraphs for reading aloud. */
+.reading-text,.past-story p{white-space:pre-line;}
+.end-greeting{width:100%;max-width:620px;text-align:left;}

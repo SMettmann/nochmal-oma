@@ -1,84 +1,81 @@
 'use strict';
 // Original static cooperative adventure. No accounts, tracking, browser storage or live sync.
-const PROLOG = 'Der kleine Drache Mumpf ist weg! Jeden Abend kommt er vor dem Schlafen nach Hause. Doch heute fehlt er. Aus dem Wald hören wir: Hicks! Das klingt nach Mumpf. Wir suchen ihn und bringen ihn nach Hause. Mumpf, wir kommen!';
-const END_STORY = 'Auf dem Heimweg winkt Mumpf dem Riesen und dem Frosch. Wanda bekommt ihren Suppenlöffel zurück. Die blaue Tür kichert noch einmal. Zu Hause packt Mumpf seinen Koffer aus, zieht die warme Socke an und kuschelt sich ins Bett. „Danke, ihr zwei! Jetzt weiß ich: Ihr mögt mich auch ohne Farbe. Wenn ich euch vermisse, mache ich unseren Gruß.“ Gute Nacht, Mumpf. Du bist nicht allein.';
+const PROLOG = "Im Zauberwald wohnt ein kleiner grüner Drache namens Mumpf. Wenn er abends in seinem Bett liegt, schnarcht er wie eine Hummel in einer Gießkanne.\n\nDoch heute ist sein Bett leer. Seine Freunde machen sich Sorgen. Plötzlich hören wir aus der Ferne ein lautes „Hicks!“ Das klingt ganz nach Mumpf.\n\nWir nehmen das alte Drachenbuch mit und machen uns auf den Weg. Vielleicht können wir ihn finden und nach Hause bringen.";
+const END_STORY = "Auf dem Heimweg holen wir Mumpfs Koffer. Der Riese trägt Mumpf auf seiner moosigen Schulter und zieht Wanda den Topf vom Kopf. Plopp! Mumpf gibt ihr den Suppenlöffel zurück. Nur der Frosch behält seine Kanne auf. „Ich finde, sie steht mir“, sagt er.\n\nDie blaue Tür kichert schon, bevor jemand sie kitzelt. Endlich wieder zu Hause, zieht Mumpf seine Schlafsocke an und kuschelt sich ins Bett.\n\n„Wackelquak gehört jetzt uns allen“, murmelt er. „Aber vielleicht habt ihr zwei ja auch einen ganz eigenen Gruß?“\n\nDann fallen ihm die Augen zu. Wer ganz leise ist, kann es hören: Da schnarcht eine Hummel in einer Gießkanne. Und im Schlaf murmelt sie: „Quackelwack.“";
 const STATIONS = [
   {
     name:'Die Kitzeltür', emblem:'🍄', place:'Vor der geheimnisvollen Tür',
     hintIcons:'🚪 🟡', hint:'Rundes goldenes Fenster in der blauen Tür',
-    intro:'Am Eingang zum Wald steht die blaue Tür. Ein lautes Hicks hat sie zugeschlagen. Durch sie ist Mumpf gegangen! Wie sieht ihr Fenster aus?',
+    intro:"Der Waldweg beginnt hinter einer blauen Tür mitten im Felsen. Sie ist fest verschlossen und zittert noch ein bisschen, als hätte sie sich furchtbar erschreckt.\n\nIm Drachenbuch sind viele Zaubertüren gemalt, und jede hat ein anderes Fenster. Wie sieht das Fenster unserer Tür aus?",
     childPrompt:'Wie sieht ihr Fenster aus?',
     adultPrompt:'Welches Fenster beschreibt dein Mitspieler?',
     adultOptions:[
       {symbol:'🔺',label:'Rotes Dreieck'},{symbol:'🟡',label:'Goldener Kreis'},{symbol:'🟩',label:'Grünes Quadrat'}
     ], adultCorrect:1,
-    key:['🪶'], storyHint:'„Mumpf kitzelt mich immer mit einer Feder“, flüstert die Tür. „Das kitzelt so schön, dass ich lachen muss. Dann gehe ich auf!“',
+    key:['🪶'], storyHint:"„Ach, diese Tür!“, flüstert das Drachenbuch. „Wenn sie klemmt, hilft kein Drücken und kein Ziehen. Mumpf weiß, was sie zum Lachen bringt. Er streicht mit einer weichen Feder über das Holz. Sobald die Tür kichert, springt sie ganz von allein auf.“",
     childOptions:[{symbol:'🪮',label:'Bürste'},{symbol:'🥄',label:'Löffel'},{symbol:'🪶',label:'Feder'}], childCorrect:[2],
     wrong:'Hihi! Das kitzelt nur ein bisschen.',
-    success:'„Hihihi!“ Die Tür geht auf. „Mumpf begrüßt mich immer mit einem lustigen Geräusch. Erfindet auch eins! Macht es zusammen und merkt es euch. Mumpf hatte Hunger und ging zu Wanda.“ Mumpf, wir kommen!',
-    token:'👂', tokenName:'Unser Geräusch',
+    success:"„Hihi! Hahaha!“, prustet die Tür, und schwupp, geht sie auf. „Entschuldigt. Vorhin wollte Mumpf zu Wanda zum Essen. Kurz darauf hat es am Suppenfeuer so laut geknallt, dass ich vor Schreck zugeschlagen bin. Vielleicht weiß Wanda, was passiert ist.“\n\nHinter der Tür führt ein schmaler Pfad zwischen den Bäumen hindurch. Es duftet nach warmer Suppe.",
   },
   {
     name:'Wanda mit dem Topfhut', emblem:'🗝️', place:'Wandas verwunschener Waldweg',
     hintIcons:'🍲 🧣', hint:'Maulwurf mit rotem Topf und Ringelschal',
-    intro:'Bei Wanda ist die Suppe überall. Was trägt Wanda auf dem Kopf? Und was um den Hals?',
+    intro:"Der Duft führt uns zu Wanda. Normalerweise steht sie am Suppenfeuer, aber heute sieht die Köchin sehr lustig aus. Was hat sie auf dem Kopf? Und was trägt sie um den Hals? Schau mal genau hin.",
     childPrompt:'Was trägt Wanda auf dem Kopf und um den Hals?',
     adultPrompt:'Welche Sachen trägt Wanda?',
     adultOptions:[{symbol:'🍲 🧣',label:'Topf + Ringelschal'},{symbol:'🍲 ⚫',label:'Topf + Punkteschal'},{symbol:'👒 🧣',label:'Strohhut + Ringelschal'}], adultCorrect:0,
-    key:['🌙'], storyHint:'„Meine Suppe war zu scharf!“, sagt Wanda. „Mumpf bekam Schluckauf. Bei jedem Hicks verliert er ein bisschen Farbe. Er ging zum Frosch, um Tee zu trinken. Sein Weg führt unter dem goldenen Mond entlang.“',
+    key:['🌙'], storyHint:"„Ach, Mumpf!“, seufzt Wanda und schiebt den Topf ein Stück nach oben. „Er wollte mir beim Kochen helfen und hat aus Versehen meinen Zauberpfeffer erwischt. Als er die Suppe probierte, machte es HICKS, und mir flog der Topf auf den Kopf! Bei jedem solchen Hicks verliert ein Drache ein bisschen von seiner Farbe.\n\nMumpf wollte beim Frosch Tee trinken. Er lief den Pfad entlang, auf dessen Wegweiser ein goldener Mond gemalt ist.“",
     childOptions:[{symbol:'🍃',label:'Blatt'},{symbol:'🌙',label:'Mond'},{symbol:'☁️',label:'Wolke'}], childCorrect:[1],
     wrong:'Hoppla! Dieser Weg macht einen kleinen Umweg.',
-    success:'„Ich wollte Mumpf den Zaubergruß zeigen. Aber er lief sofort los“, ruft Wanda. „Wenn zwei Freunde den Gruß machen, kommt seine Farbe zurück. Ihr braucht ein Geräusch, ein Quatschwort und eine Bewegung. Fragt den Frosch nach dem Wort!“ Unser Geräusch haben wir schon. Mumpf, wir kommen!',
+    success:"„Er war furchtbar erschrocken und sagte, er habe alles kaputt gemacht“, erzählt Wanda. „Ich habe ihm noch nachgerufen: Ist doch nicht schlimm! Aber genau da kam wieder ein Hicks. Zu hören war bloß: Ist doch … HICKS … schlimm!“\n\nWanda schaut besorgt. „Hoffentlich denkt er nicht, dass ich ihm böse bin. Ich komme lieber mit euch.“ Und so folgen wir zu dritt dem Mondweg zum Bach.",
   },
   {
     name:'Der Frosch am Bach', emblem:'☂️', place:'Zwischen den Nebelsteinen',
     hintIcons:'🐸 🫖', hint:'Frosch mit einer Teekanne auf dem Kopf',
-    intro:'Der Mondweg führt zum Frosch am Bach. Mumpf hat hier wieder laut gehickst. Was hat der Frosch nun auf dem Kopf?',
+    intro:"Am Bach hängen kleine Nebelschwaden über dem Wasser. Auf einem großen Stein sitzt der Frosch und hält sich ganz gerade. Auf seinem Kopf wackelt nämlich etwas, das er wohl besser nicht fallen lassen sollte. Was hat er dort?",
     childPrompt:'Was trägt der Frosch auf dem Kopf?',
     adultPrompt:'Was trägt der Frosch auf dem Kopf?',
     adultOptions:[{symbol:'🎩',label:'Zylinder'},{symbol:'👑',label:'Krone'},{symbol:'🫖',label:'Teekanne'}], adultCorrect:2,
-    key:['🐚','🪶'], storyHint:'„Mumpf hüpfte über die Steine“, quakt der Frosch. „Erst auf den Stein mit der Muschel. Dann auf den mit der Feder. Die anderen Steine wackeln!“',
+    key:['🐚','🪶'], storyHint:"„Guten Abend“, quakt der Frosch. „Mumpf wollte Tee gegen seinen Schluckauf trinken, doch nach dem dritten Schluck flog mir die Teekanne auf den Kopf.“ Er zeigt auf die Steine im Wasser. „Dann hüpfte er zum anderen Ufer. Die meisten Steine wackeln, aber zwei sind fest: zuerst der mit der Muschel, dann der mit der Feder. So kommt ihr sicher hinüber!“",
     childOptions:[{symbol:'🌰',label:'Kastanie'},{symbol:'🪶',label:'Feder'},{symbol:'🍎',label:'Apfel'},{symbol:'🐚',label:'Muschel'}], childCorrect:[3,1],
     wrong:'Der Stein wackelt ein bisschen. Keine Sorge, du stehst sicher!',
-    success:'„Der Tee hat nicht geholfen“, sagt der Frosch. „Aber Mumpf rief mein Quatschwort zurück. Da wurde seine Schwanzspitze grün! Er hat sie nur nicht gesehen. Ein Wort allein reicht nicht. Erfindet auch eins und sagt es zusammen! Mumpf ging zum Riesen. Der kennt einen Trick gegen Schluckauf.“ Mumpf, wir kommen!',
-    token:'💬', tokenName:'Unser Quatschwort',
+    success:"Drüben erzählt der Frosch etwas Merkwürdiges. „Als Mumpf mich mit der Kanne sah, musste er kichern. Da wurde seine Schwanzspitze wieder grün! Er konnte sie hinter sich gar nicht sehen. Ich wollte ihm noch zurufen, er solle weiterlachen, aber es kam nur ein lautes QUAAAK heraus. Da lief er weiter zum Riesen.“\n\n„Mumpf muss wieder lachen“, meint Wanda. Der Frosch rückt seine Kanne zurecht. „Ich komme mit. Ich kenne den Weg zur Riesenhöhle.“",
   },
   {
     name:'Der verknotete Riese', emblem:'🍐', place:'In der freundlichen Riesenhöhle',
     hintIcons:'👃 👂', hint:'Der Riese hält Nase und Ohr',
-    intro:'Der Riese wollte Mumpf helfen. Doch Mumpf hat so laut gehickst, dass der Riese sich verknotet hat. Wo sind seine Hände?',
+    intro:"Hinter dem Bach führt uns der Frosch zu einer großen Höhle. Dort sitzt der freundliche Steinriese, auf dessen Kopf Moos und kleine Blumen wachsen. Sonst winkt er immer von Weitem, aber diesmal scheint er sich ganz verknotet zu haben. Wo stecken denn seine Hände?",
     childPrompt:'Wo sind die Hände des Riesen?',
     adultPrompt:'Wo sind die Hände des Riesen?',
     adultOptions:[{symbol:'🙆',label:'Am Kopf'},{symbol:'👃 👂',label:'Nase + Ohr'},{symbol:'🫃',label:'Am Bauch'}], adultCorrect:1,
-    key:['🔵','🟨'], storyHint:'„Erst muss ich mit den Knien wackeln“, brummt der Riese. „Dann reibe ich den Bauch, bis ich lachen muss. So löst sich der Knoten. Macht ihr mit?“',
+    key:['🔵','🟨'], storyHint:"„Nase zu, Ohr zu, dann gibt der Schluckauf Ruh“, näselt der Riese. „Das wollte ich Mumpf zeigen. Doch dann kam der lauteste Hicks von allen, und jetzt hänge ich fest!“\n\nEr überlegt. „Meine Großmutter kannte sich mit Knoten aus. Zuerst wackelte sie mit den Knien, bis alles locker war. Danach rieb sie sich den Bauch, bis sie lachen musste. Einem Lachen hält kein Knoten stand. Helft ihr mir?“",
     childOptions:[{symbol:'🔺',label:'Ellbogen'},{symbol:'🟨',label:'Bauch'},{symbol:'🔵',label:'Knie'}], childCorrect:[2,1],
     wrong:'Huch, jetzt kichert der Ellbogen! Probiert es noch einmal.',
-    success:'Der Riese ist frei! „Danke! Erfindet eine lustige Bewegung für Mumpf. Macht sie zusammen! Ich rief vorhin: Mumpf, ich sehe dich kaum! Da wurde er traurig. Er wollte weg und lief zu seinem Koffer in der Laternenhöhle.“ Jetzt haben wir alle drei Teile. Mumpf, wir kommen!',
-    token:'✋', tokenName:'Unsere Bewegung',
+    success:"„Ho! Hoho! HOHOHO!“ Der Riese lacht, und plopp, sind seine Hände wieder frei. Doch dann wird er ganz still. „Mumpf dachte wohl, er hätte mir wehgetan. Ich habe gerufen: Geh nicht weg! Aber ausgerechnet beim Wort nicht kam ein Hicks. Mumpf hörte nur: Geh … HICKS … weg! Er sagte, dann hole er seinen Koffer.“\n\nWanda schaut den Frosch an. „Jetzt verstehe ich! Er glaubt, wir wollen ihn nicht mehr dabeihaben. Schnell, bevor er wirklich fortgeht!“ Der Riese führt uns zur Laternenhöhle.",
   },
   {
     name:'Mumpfs Koffer', emblem:'🏮', place:'Bei Mumpfs altem Koffer',
-    hintIcons:'🧦 🥄', hint:'Rot geringelte Socke und Holzlöffel',
-    intro:'In der Laternenhöhle steht ein offener Koffer. Dahinter hören wir ein leises Hicks. Mumpf muss in der Nähe sein! Welche zwei Sachen liegen im Koffer?',
-    childPrompt:'Welche zwei Sachen liegen im Koffer?',
+    hintIcons:'🧦 🥄', hint:'Rot geringelte Socke am Koffer und Holzlöffel davor',
+    intro:"In der Laternenhöhle brennt noch Licht. Auf dem Boden steht ein kleiner offener Koffer. Jemand hat offenbar so eilig gepackt, dass etwas danebengefallen ist. Was hängt über dem Rand des Koffers und was liegt davor?",
+    childPrompt:'Was hängt über dem Rand des Koffers und was liegt davor?',
     adultPrompt:'Welche beiden Dinge beschreibt dein Mitspieler?',
     adultOptions:[{symbol:'🧦 🔴',label:'Socke + Knopf'},{symbol:'🧢 🥄',label:'Mütze + Löffel'},{symbol:'🧦 🥄',label:'Socke + Löffel'}], adultCorrect:2,
-    key:['🐉'], storyHint:'Das Drachenbuch erkennt Mumpfs Schlafsocke und Wandas Suppenlöffel. Hinter dem Koffer zuckt eine grüne Spitze. Das ist die Spitze von Mumpfs Drachenschwanz! Der Frosch hatte recht.',
+    key:['🐉'], storyHint:"„Mein Suppenlöffel!“, ruft Wanda. „Und das ist Mumpfs Schlafsocke“, brummt der Riese. „Ohne sie kann er gar nicht einschlafen. Das muss sein Koffer sein.“\n\nPlötzlich raschelt es hinter den Kissen. Im Laternenlicht blitzt eine grüne Spitze auf. „Das ist Mumpfs Drachenschwanz!“, flüstert der Frosch. „Seht ihr? Genau wie vorhin beim Bach!“",
     childOptions:[{symbol:'🐉',label:'Drachenschwanz'},{symbol:'🪢',label:'Seil'},{symbol:'🧣',label:'Schal'}], childCorrect:[0],
     wrong:'„Ich bin kein Drache! Ich bin nur gemütlich.“',
-    success:'„Ich bin nicht mehr grün. Ihr mögt mich bestimmt nicht mehr“, flüstert Mumpf. Er versteckt sich in der Kristallhöhle. „Wir mögen dich immer!“, rufen wir. „Wir haben einen Zaubergruß für dich!“ Mumpf, wir kommen!',
+    success:"„Hicks!“ Der Schwanz zuckt zurück. Vom übrigen Mumpf ist fast nichts zu sehen, aber seine Stimme klingt ganz traurig. „Ich wollte euch nicht ärgern. Jetzt habe ich alles kaputt gemacht. Ich gehe schon.“\n\n„Aber Mumpf …“, beginnt Wanda. Da kommt wieder ein Hicks, und die Laterne schaukelt. Vor Schreck huscht Mumpf in die Kristallhöhle nebenan. Wir lassen den Koffer stehen und gehen ihm nach.",
   },
   {
-    name:'Mumpfs Zaubergruß', emblem:'👑', place:'In der magischen Kristallhöhle',
+    name:'Das Drachenlachen', emblem:'👑', place:'In der magischen Kristallhöhle',
     hintIcons:'🌀', hint:'Eine Spirale',
-    intro:'Mumpf versteckt sich in der Kristallhöhle. Wir sehen ihn nicht, nur eine Zauberwolke. Das Drachenbuch kennt diese Wolken. Ihre Form verrät, wie der Gruß geht. Welche Form hat sie?',
+    intro:"In der Kristallhöhle glitzert es von allen Seiten. Irgendwo zwischen den Kristallen versteckt sich ein kleiner Drache. „Wir sind nicht böse!“, ruft Wanda.\n\n„Hicks!“, macht es hinter einem Stein. „Ich weiß doch, dass ihr böse seid“, schluchzt Mumpf. Schon wieder ist das Wort „nicht“ im Hicks untergegangen. Da steigt über seinem Versteck ein seltsames Wölkchen auf. Welche Form hat es?",
     childPrompt:'Welche Form hat die Wolke?',
     adultPrompt:'Welche Form hat die magische Wolke?',
     adultOptions:[{symbol:'💧',label:'Tropfen'},{symbol:'🌀',label:'Spirale'},{symbol:'⚡',label:'Blitz'}], adultCorrect:1,
-    key:['✋','👂','💬'], storyHint:'Die Spirale dreht sich. Im Drachenbuch steht: „Zuerst kommt eure Bewegung für die Flügel. Dann euer lustiges Geräusch für den Bauch. Zum Schluss euer Quatschwort für den Mund. Macht den Gruß zusammen, damit Mumpf mitmachen kann!“',
+    key:['✋','👂','💬'], storyHint:"Das Drachenbuch blättert von selbst um. „Ein Drachenlachen rollt von außen nach innen, genau wie diese Spirale. Erst braucht es eine lustige Bewegung, dann ein Geräusch und zuletzt ein Quatschwort, das es noch gar nicht gibt.“\n\n„Wackeln kann ich!“, brummt der Riese und schlackert mit den Knien. „Und ich kann quaken“, meint der Frosch. Wanda muss schon kichern. „Wackeln und quaken … Wackelquak!“ Hinter dem Kristall raschelt es. Mumpf ist neugierig geworden.",
     childOptions:[{symbol:'👂',label:'Geräusch'},{symbol:'💬',label:'Quatschwort'},{symbol:'✋',label:'Bewegung'}], childCorrect:[2,0,1],
     wrong:'Gleich! Erst kommt etwas anderes. Kein Problem.',
-    success:'Mumpf macht mit. Seine Flügel werden grün. Sein Bauch wird grün. Seine Nase wird grün. Der Schluckauf ist weg! „Ihr habt mich gefunden! Jetzt möchte ich nach Hause!“',
+    success:"Beim Wackeln tauchen zwei grüne Flügel auf. Als alle wie der Frosch quaken, erscheint ein runder grüner Bauch. Und als wir „Wackelquak!“ sagen, will Mumpf das Wort nachsprechen. „Quackelwack!“ Er lacht so sehr, dass er auf den Po plumpst. Da sitzt er, grün von der Nase bis zur Schwanzspitze. Ein letztes Hicks zerplatzt wie eine Seifenblase.\n\n„Ihr seid wirklich nicht böse?“, fragt Mumpf. „Ist doch nicht schlimm!“, sagt Wanda noch einmal. Alle halten die Luft an. Kein Hicks. „Ach so!“, ruft Mumpf. „Da war ja noch ein Nicht drin!“\n\n„Und ich wollte, dass du weiterlachst“, sagt der Frosch. „Und dass du nicht weggehst“, brummt der Riese. Mumpf schaut die Freunde an. „Dann komme ich mit euch nach Hause!“",
   },
 ];
 const app=document.querySelector('#app');
@@ -121,9 +118,9 @@ function copyLink(button,r){
 }
 function homeView(){
  return `<section class="home">
-   <div class="home-art"><img alt="Mumpf, ein freundlicher kleiner grüner Drache, in einer sonnigen Märchenhöhle" src="assets/mumpf-cover.webp"><div class="art-caption">Ein Abenteuer. Zwei Menschen. Ein Familiengruß.</div></div>
+   <div class="home-art"><img alt="Mumpf, ein freundlicher kleiner grüner Drache, in einer sonnigen Märchenhöhle" src="assets/mumpf-cover.webp"><div class="art-caption">Gemeinsam auf Mumpfs Spur.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Abenteuer 01 · Testversion 0.4</div>
+    <div class="eyebrow">Abenteuer 01 · Testversion 0.5</div>
     <h1>Der verschwundene Drache</h1>
     <p class="lead">Ein kleiner Drache ist verschwunden. Folgt seiner Spur durch den Zauberwald und findet heraus, was ihm passiert ist!</p>
     <div class="chips"><span>2 Spieler</span><span>4–7 Jahre + Erwachsene</span><span>ca. 15–25 Min.</span></div>
@@ -173,7 +170,6 @@ function chapterDone(){return role==='oma'?confirmed:solved;}
 function gameView(){
  const s=STATIONS[step-1], adult=role==='oma', options=adult?s.adultOptions:s.childOptions, done=chapterDone();
  const progress=STATIONS.map((_,i)=>`<span class="dot ${i+1<step?'done':i+1===step?'active':''}"></span>`).join('');
- const trail=[{icon:'👂',label:'Geräusch',station:1},{icon:'💬',label:'Quatschwort',station:3},{icon:'✋',label:'Bewegung',station:4}].map(t=>{const got=step>t.station||(step===t.station&&done);return `<span class="trail-token ${got?'collected':''}" aria-label="${t.label} ${got?'gefunden':'noch nicht gelernt'}">${t.icon} <small>${t.label}</small></span>`;}).join('');
  const art=adult?`<div class="scene-adult"><div class="book-page"><div class="book-symbol" aria-hidden="true">📖 ${s.emblem}</div><strong>Magisches Drachenbuch</strong><small>Kapitel ${step} · Nur für dich</small></div></div>`:
  step===6?`<div class="scene-art scene-secret" role="img" aria-label="${solved?'Mumpf ist wieder sichtbar':'Magische Schluckauf-Spirale; Mumpf gewinnt seine Farbe zurück'}"><img class="mumpf-reveal" src="assets/mumpf-cover.webp" alt="" style="opacity:${[0,.34,.68,1][picked.length]??0}"><span class="swirl" style="opacity:${[1,.76,.35,0][picked.length]??1}">🌀</span></div>`:
  `<div class="scene-art scene-${step-1}" role="img" aria-label="${e(s.place)}"></div>`;
@@ -181,32 +177,31 @@ function gameView(){
  const seq=!adult&&s.childCorrect.length>1?`<div class="sequence" aria-label="${picked.length} von ${s.childCorrect.length} gewählt">Reihenfolge ${s.childCorrect.map((_,i)=>`<span class="seq-slot ${picked[i]!==undefined?'filled':''}">${picked[i]!==undefined?e(options[picked[i]].symbol):i+1}</span>`).join('')}</div>`:'';
  let body='';
  if(done){
-   body=`${pastStory(s,true)}${taleCard(s.success,'3 · Weiter geht’s',adult)}<div class="reader-controls"><span class="reader-label">${adult?'Nur für dich · Nicht vorlesen':'Gemeinsam weiter'}</span><p>${adult?'Lies den letzten Absatz vor. Geht erst weiter, wenn ihr beide bereit seid.':'Hör zu, wie die Geschichte weitergeht. Seid ihr beide bereit?'}</p>${s.token?`<div class="earned-token">${e(s.token)} ${e(s.tokenName)}</div>`:''}<button class="primary" id="next">${step===6?'Gemeinsam zum Finale':'Beide bereit? Weiter →'}</button></div>`;
+   body=`${pastStory(s,true)}${taleCard(s.success,'3 · Weiter geht’s',adult)}<div class="reader-controls"><span class="reader-label">${adult?'Nur für dich · Nicht vorlesen':'Gemeinsam weiter'}</span><p>${adult?'Lies den letzten Absatz vor. Geht erst weiter, wenn ihr beide bereit seid.':'Hör zu, wie die Geschichte weitergeht. Seid ihr beide bereit?'}</p><button class="primary" id="next">${step===6?'Gemeinsam zum Finale':'Beide bereit? Weiter →'}</button></div>`;
  }else if(adult&&solved){
    const answer=s.childCorrect.map(i=>s.childOptions[i]);
    body=`${pastStory(s,false)}${taleCard(s.storyHint,'2 · Die Spur',true)}
-     <aside class="private-solution"><span class="reader-label">🔒 Nur für dich · Nicht vorlesen</span><span class="solution-caption">Richtige Lösung des Kindes</span><div class="answer-chips">${answer.map((a,i)=>`<span>${answer.length>1?(i+1)+'. ':''}${e(a.symbol)} ${e(a.label)}</span>`).join('')}</div><p>Wenn du den Absatz vorgelesen hast, lass das Kind selbst lösen. Das Kind tippt auf „Jetzt lösen“. Hilf bei Bedarf, indem du den Absatz wiederholst.${step===6?' Wenn ihr einen Teil eures Grußes vergessen habt, erfindet ihn einfach neu.':''}</p></aside>
+     <aside class="private-solution"><span class="reader-label">🔒 Nur für dich · Nicht vorlesen</span><span class="solution-caption">Richtige Lösung des Kindes</span><div class="answer-chips">${answer.map((a,i)=>`<span>${answer.length>1?(i+1)+'. ':''}${e(a.symbol)} ${e(a.label)}</span>`).join('')}</div><p>Wenn du den Absatz vorgelesen hast, lass das Kind selbst lösen. Das Kind tippt auf „Jetzt lösen“. Hilf bei Bedarf, indem du den Absatz wiederholst.${step===6?' Spielt die drei Dinge aus der Geschichte gemeinsam nach. Das Kind tippt nach jedem Teil auf das passende Bild.':''}</p></aside>
      <button class="primary" id="confirm-child">Kind hat es geschafft →</button>`;
  }else if(adult){
    body=`${taleCard(s.intro,'1 · Entdecken',true)}<div class="reader-controls"><span class="reader-label">Nur für dich · Nicht vorlesen</span><p>Warte nach dem Vorlesen auf die Antwort deines Kindes. Wähle das passende Bild.</p><div class="challenge-label">${e(s.adultPrompt)}</div>${choices}</div>`;
  }else if(!heard){
    body=`${taleCard(s.intro,'1 · Entdecken',false)}<div class="reader-controls"><b>👀 Schau und erzähl</b><p>Schau aufs Bild. Erzähl Oma oder Opa, was du siehst. Dann hör gut zu!</p>${hint?`<div class="clue-card"><span class="clue-symbol" aria-hidden="true">${e(s.hintIcons)}</span><div><small>Bildhilfe</small><strong>${e(s.hint)}</strong></div></div>`:''}<button class="primary heard-button" id="heard">👂 Jetzt lösen</button><small>Erst zuhören, dann tippen.</small></div>`;
  }else{
-   body=`${pastStory(s,false)}<div class="reader-controls child-challenge"><b>👂 Was hast du gehört?</b><p>${s.childCorrect.length>1?'Tippe auf die Bilder in der richtigen Reihenfolge.':'Tippe auf das passende Bild.'}</p>${step===4||step===6?`<p class="action-note">${step===4?'Macht die Bewegungen des Riesen gemeinsam und tippe dann die passenden Bilder.':'Macht jeden Teil eures Grußes gemeinsam, bevor du das passende Bild antippst.'}</p>`:''}${seq}${choices}</div>`;
+   body=`${pastStory(s,false)}<div class="reader-controls child-challenge"><b>👂 Was hast du gehört?</b><p>${s.childCorrect.length>1?'Tippe auf die Bilder in der richtigen Reihenfolge.':'Tippe auf das passende Bild.'}</p>${step===4||step===6?`<p class="action-note">${step===4?'Macht die Bewegungen des Riesen gemeinsam und tippe dann die passenden Bilder.':'Spielt das Drachenlachen aus der Geschichte gemeinsam nach. Tippe nach jedem Teil auf das passende Bild.'}</p>`:''}${seq}${choices}</div>`;
  }
  return `<div class="role-status"><span class="role-pill">${adult?'📖 Drachenbuch':'🧭 Entdecker'}</span><div class="progress-dots" aria-label="Station ${step} von 6">${progress}<span>${step}/6</span></div></div>
  <section class="stage ${adult?'adult-stage':'child-stage'}">
  <aside class="story-panel">${art}<div class="story-caption"><span>${s.emblem}</span><span>${e(adult?'Drachenbuch · '+s.name:s.place)}</span></div></aside>
  <div class="game-panel">
  <div class="stage-head"><span class="station-emblem" aria-hidden="true">${s.emblem}</span><div><div class="eyebrow">Kapitel ${step} von 6</div><h1>${e(s.name)}</h1></div></div>
- <div class="greeting-trail" aria-label="Unser Familiengruß"><span>Unser Gruß</span>${trail}</div>
  ${body}
  <div class="feedback" role="status" aria-live="polite">${e(feedback)}</div>
  <div class="tools"><button class="secondary" id="prev">← Zurück</button>${!solved?`<button class="secondary" id="help">💡 Hilfe</button>`:''}</div>
  </div></section>`;
 }
 function endView(){
- return `<section class="end"><img src="assets/mumpf-cover.webp" alt="Mumpf ist wieder sichtbar"><div class="end-body"><div class="eyebrow">Alles ist wieder gut</div><h1>Mumpf ist wieder da!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="family-emblems" aria-label="Bewegung, Geräusch, Quatschwort">✋ 👂 💬</div><p>Macht noch einmal euren eigenen Familiengruß. Auch aus der Ferne gehört dieser Moment euch.</p><p class="end-quote">Wir finden dich immer, Mumpf.</p><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button></div><p class="lead" style="font-size:14px">Danke, dass ihr unser erstes Abenteuer testet!</p></div></section>`;
+ return `<section class="end"><img src="assets/mumpf-cover.webp" alt="Mumpf ist wieder sichtbar"><div class="end-body"><div class="eyebrow">Alles ist wieder gut</div><h1>Mumpf ist wieder da!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer eigener Gruß</b><p>Wenn ihr Lust habt, denkt euch zusammen eine lustige Bewegung, ein Geräusch und ein Quatschwort aus. Bei eurem nächsten Anruf könnt ihr euch damit begrüßen.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button></div><p class="lead" style="font-size:14px">Danke, dass ihr unser erstes Abenteuer testet!</p></div></section>`;
 }
 function render(scroll=false){
  home.hidden=page==='home';

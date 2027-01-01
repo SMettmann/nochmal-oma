@@ -13,6 +13,7 @@ const view=()=>{
  return body;
 };
 assert.doesNotMatch(html,/speechSynthesis|SpeechSynthesisUtterance|function speak\(/);
+assert.doesNotMatch(html,/greeting-trail|earned-token|tokenName|Unser Gruß/);
 const has=(t)=>assert.ok(view().includes(t),'Expected '+t);
 const lacks=(t)=>assert.ok(!view().includes(t),'Unexpected '+t);
 assert.match(view(),/Der verschwundene Drache/);
@@ -21,7 +22,7 @@ for(let i=0;i<6;i++){
  const intro=run('e(STATIONS['+i+'].intro)'), clue=run('e(STATIONS['+i+'].storyHint)'), ending=run('e(STATIONS['+i+'].success)');
  for(const [role,answer] of [['kind',child[i]],['oma',[adult[i]]]]){
   run(`navigate('${role}',${i+1})`);assert.equal(run('solved'),false);assert.equal(run('confirmed'),false);assert.equal(run('chapterDone()'),false);
-  lacks('id="next"');has(intro);lacks(clue);lacks(ending);lacks('class="private-solution"');
+  lacks('id="next"');lacks('Euer eigener Gruß');has(intro);lacks(clue);lacks(ending);lacks('class="private-solution"');
   has('<p class="reading-text">'+intro+'</p>');
   if(role==='kind'){
     has('Jetzt lösen');lacks('data-choice=');
@@ -38,10 +39,10 @@ for(let i=0;i<6;i++){
     has('<p class="reading-text">'+clue+'</p>');
     run('confirmed=true;render()');lacks('id="confirm-child"');lacks('class="private-solution"');
   } else {lacks('class="private-solution"');lacks('id="confirm-child"');}
-  assert.equal(run('chapterDone()'),true);has('id="next"');has(ending);has(clue);has('<p class="reading-text">'+ending+'</p>');
+  assert.equal(run('chapterDone()'),true);has('id="next"');lacks('Euer eigener Gruß');has(ending);has(clue);has('<p class="reading-text">'+ending+'</p>');
  }
  console.log('Kapitel '+(i+1)+': gemeinsamer Einstieg, Hinweis bleibt geheim, Lösung, Lesestufen, Fehlerhilfe & Weiter-Sperre OK');
 }
-run("navigate('kind',7)");has('Mumpf ist wieder da!');run("navigate('oma',7)");has('Mumpf ist wieder da!');
+for(const role of ["kind","oma"]){run(`navigate('${role}',7)`);has('Mumpf ist wieder da!');has('Euer eigener Gruß');has('Wenn ihr Lust habt');}
 run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(const role of ["kind","oma"]){run(`navigate('${role}',0)`);has('id="begin"');has('Die Geschichte beginnt');}run('navigate(null)');has('Ich bin das Kind');
 console.log('PASS: alle 6 Kapitel, 12 Rollen-Kapitel-Kombinationen und Finale. Browserlayout und reale Gespräche benötigen getrennte Praxistests.');
