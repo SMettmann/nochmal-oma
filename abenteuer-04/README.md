@@ -1,4 +1,4 @@
-# Wer hat den Kuchen geklaut? — Testversion 0.1
+# Wer hat den Kuchen geklaut? — Testversion 0.2
 
 Kollektion 1 · Abenteuer 2 · 5–7 Jahre · geschätzt 20–30 Minuten
 Ein Originalabenteuer für zwei Geräte. Vorleser und Kind lösen jeweils sechs Beobachtungs- und Zuhörfragen gemeinsam. Keine Synchronisierung, Anmeldung, KI-Stimme, Werbung oder Zahlung.
@@ -6,6 +6,10 @@ Ein Originalabenteuer für zwei Geräte. Vorleser und Kind lösen jeweils sechs 
 ## Erarbeitung
 
 Gemeinsam mit Claude: Grundidee des freundlichen Kinderkrimis, Aufbau mit sechs Stationen, Lektoratsrückmeldung. Die Fadenspur, Einladung, Bilddetails, Wiedererkennen und Schluss wurden anschließend logisch überarbeitet. Alle Illustrationen sind neu für dieses Abenteuer. Der Schlussgruß ist optional und erst nach der Geschichte.
+
+## Änderungen in 0.2
+
+Zeitfolge (Backabend, Nacht, nächster Nachmittag), Übergänge der Spur, Ilses Wissen über den Besucher und Schlussdialog korrigiert. Schlafmütze mit rotem Bommel durch eine klar erkennbare Originalillustration ersetzt. Rätsel und Rollenfolge unverändert. Die frühere Testfassung bleibt als Textdokument erhalten.
 
 ## Test
 

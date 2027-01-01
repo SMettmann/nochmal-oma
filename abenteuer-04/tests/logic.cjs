@@ -47,9 +47,27 @@ for(let i=0;i<6;i++){
 for(const role of ["kind","oma"]){run(`navigate('${role}',7)`);has('Der Kuchenfall ist gelöst!');has('Euer Detektiv-Zeichen');has('Wenn ihr Lust habt');}
 run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(const role of ["kind","oma"]){run(`navigate('${role}',0)`);has('id="begin"');has('Die Geschichte beginnt');}run('navigate(null)');has('Ich bin das Kind');
 
-const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v01.md"),"utf8");
+const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v02.md"),"utf8");
 const sections=md.split(/^#{2,3} .*\n\n/gm).slice(1).map(s=>s.trim()).filter(Boolean);
 assert.deepEqual(sections,Array.from(run("[PROLOG,...STATIONS.flatMap(s=>[s.intro,s.storyHint,s.success]),END_STORY]")));
 assert.equal(sections.length,20);
 for(let i=0;i<6;i++){ const s=run("STATIONS["+i+"]"); assert.equal(s.adultOptions.length,3); assert.equal(s.childOptions.length,3); assert.equal(s.childCorrect.length,1); assert.ok(s.adultCorrect>=0&&s.adultCorrect<=2); assert.ok(s.childCorrect[0]>=0&&s.childCorrect[0]<=2); assert.equal(new Set(s.adultOptions.map(o=>o.label)).size,3); assert.equal(new Set(s.childOptions.map(o=>o.label)).size,3); }
 console.log("PASS: alle 6 Kapitel, 12 Rollen-Kapitel-Kombinationen und Finale; Textdatei entspricht dem Spiel.");
+
+// Check the specific corrections agreed on in the editorial review.
+assert.match(run("PROLOG"), /gestern Abend/);
+assert.match(run("PROLOG"), /eilig aus dem Bett gesprungen/);
+for (let i=0;i<5;i++) assert.doesNotMatch(run("STATIONS["+i+"].intro+' '+STATIONS["+i+"].storyHint+' '+STATIONS["+i+"].success"), /\bIlse\b/);
+assert.match(run("STATIONS[2].intro"), /Zuckerguss inzwischen fest/);
+assert.match(run("STATIONS[4].success"), /beim Aufstehen/);
+assert.match(run("STATIONS[5].storyHint"), /Flurlampe.*Augen geschlossen/);
+assert.match(run("STATIONS[5].storyHint"), /Ehe ich mich bedanken konnte/);
+assert.doesNotMatch(md,/heute Morgen|Frau Ilse|wie haben Sie|Diesmal ganz wach|Diesmal war ich sogar wach/);
+assert.deepEqual(Array.from(adult),[1,0,2,0,1,1]);
+assert.deepEqual(Array.from(child,c=>c[0]),[2,2,1,2,1,2]);
+const path=require("node:path");
+assert.ok(fs.existsSync(path.join(__dirname,"../assets/schlafmuetze.webp")));
+assert.match(fs.readFileSync(path.join(__dirname,"../style.css"),"utf8"),/sleep-cap\{[^}]*schlafmuetze.webp/);
+assert.match(fs.readFileSync(path.join(__dirname,"../index.html"),"utf8"),/style.css\?v=020/);
+assert.match(html,/Testversion 0.2/);
+console.log("PASS: Redaktion, Rätsel-Lösungen, Schlafmützen-Asset und Version 0.2.");

@@ -343,9 +343,8 @@ body{background:radial-gradient(ellipse at 85% 4%,#fff4cd 0%,transparent 46%),va
 .beak-blue .p-extra,.beak-orange .p-extra,.beak-green .p-extra{width:11%;height:13%;top:27%;left:49%;border-radius:50%;background:#342c24}
 .chef .p-shape{width:68%;height:43%;top:15%;left:16%;background:#fffef5;border-radius:45%;box-shadow:-8px 1px 0 -2px #fffef5,8px 1px 0 -2px #fffef5;border:1px solid #aea99a}
 .chef .p-detail{inset:47% 25% 15%;background:#fffefa;border:1px solid #b4ac96;border-radius:3px}
-.sleep-cap .p-shape{inset:11% 22% 25% 11%;background:#d9af49;clip-path:polygon(10% 100%,20% 62%,60% 0,100% 58%,83% 75%,64% 51%,80% 100%);filter:drop-shadow(0 2px 2px #77562f)}
-.sleep-cap .p-detail{inset:68% 24% 19% 10%;background:#a77532;border-radius:6px}
-.sleep-cap .p-extra{width:26%;height:26%;border-radius:50%;background:#b9372f;top:43%;right:5%;box-shadow:0 2px 3px #68291b40}
+.sleep-cap{background:#ece9d9 url('assets/schlafmuetze.webp') center / 96% 96% no-repeat}
+.sleep-cap .p-shape,.sleep-cap .p-detail,.sleep-cap .p-extra{display:none}
 .wool .p-shape{width:68%;height:49%;left:16%;top:19%;border:5px solid #b23930;border-left-color:transparent;border-radius:60%;transform:rotate(25deg)}
 .wool .p-detail{width:49%;height:33%;left:11%;bottom:11%;border:4px solid #b23930;border-top-color:transparent;border-right-color:transparent;border-radius:50%;transform:rotate(20deg)}
 .pom-red .p-shape{width:62%;height:60%;left:18%;top:15%;border-radius:48%;background:radial-gradient(circle at 33% 29%,#df5f4b,#ba352f 55%,#9f2d25);box-shadow:0 3px 3px #77351e40}

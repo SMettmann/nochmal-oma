@@ -1,7 +1,7 @@
 'use strict';
 // Original cooperative adventure – no accounts, tracking or live sync.
-const PROLOG = "In dem Haus mit der krummen Treppe wohnt auf jedem Stockwerk jemand anderes. Heute Abend feiern alle zusammen im Hof. Bruno Bär hat dafür einen großen Blaubeerkuchen gebacken, mit himmelblauem Zuckerguss, und ihn am Abend unter seine Glasglocke gestellt.\n\nAls Bruno am Nachmittag den Kuchen für das Fest holen will, brüllt er so laut, dass sogar oben unterm Dach die Teetassen klirren. „Mein Kuchen ist weg!“\n\nZum Glück wohnt im zweiten Stock ein Detektiv. Nepomuk ist ein Siebenschläfer, ein kleines Tier mit weichem graubraunem Fell und einem buschigen Schwanz. Gerade ist er aufgestanden. Sein Nacken ist steif, und sein Detektivhut sitzt heute ein bisschen schief.\n\n„Wir finden den Kuchen noch vor dem Fest!“, verspricht er. Neben ihm steht die sechsjährige Maus Tilli, seine beste Assistentin. Sie hat eine Lupe dabei, weil Nepomuk seine immer verlegt. Und sie sieht Dinge, die Nepomuk manchmal übersieht.";
-const END_STORY = "Im Hof leuchten schon die Lampions. Bruno staunt, als er seinen ganzen Blaubeerkuchen wieder vor sich sieht.\n\n„Wer hat ihn denn nun genommen?“, fragt er.\n\nNepomuk räuspert sich. „Ich. Im Schlaf. Es tut mir leid, Bruno.“\n\nBruno schaut erst auf Nepomuk und dann auf Ilse. Schließlich lächelt er. „Zum Glück ist der Kuchen wieder da. Und Frau Ilse ist auch da! Herzlich willkommen. Setzen Sie sich doch zu uns.“\n\nTilli rückt einen Stuhl heran. Paul holt sein großes Bild und malt der Igelfrau eine Tasse in die Pfote. Jetzt weiß er schon etwas über sie. Und endlich feiern alle Nachbarn zusammen.\n\n„Na, Herr Detektiv, wie haben Sie den Fall gelöst?“, möchte Bruno wissen.\n\nNepomuk grinst. „Mit meiner allerbesten Assistentin.“ Tilli strahlt.\n\nAm nächsten Nachmittag ertönt aus der Küche wieder Brunos Stimme: „Wo ist meine Marmelade?“\n\nNepomuk kommt mit Tilli angerannt, blickt einmal über den Tisch und zeigt direkt neben Brunos Ellenbogen.\n\n„Fall gelöst“, sagt er. „Diesmal war ich sogar wach!“\n\nAm Abend klopft es unterm Dach. Ilse hat schon zwei Tassen auf den Tisch gestellt.\n\nDiesmal hat Nepomuk die Augen offen.";
+const PROLOG = "In dem Haus mit der krummen Treppe wohnt auf jedem Stockwerk jemand anderes. Heute Abend feiern alle zusammen im Hof. Bruno Bär hat dafür einen großen Blaubeerkuchen gebacken, mit himmelblauem Zuckerguss, und ihn gestern Abend unter seine Glasglocke gestellt.\n\nAls Bruno am Nachmittag den Kuchen für das Fest holen will, brüllt er so laut, dass sogar oben unterm Dach die Teetassen klirren. „Mein Kuchen ist weg!“\n\nZum Glück wohnt im zweiten Stock ein Detektiv. Nepomuk ist ein Siebenschläfer, ein kleines Tier mit weichem graubraunem Fell und einem buschigen Schwanz. Als Bruno gerufen hat, ist Nepomuk eilig aus dem Bett gesprungen. Jetzt ist sein Nacken steif, und sein Detektivhut sitzt ein bisschen schief.\n\n„Wir finden den Kuchen noch vor dem Fest!“, verspricht er. Neben ihm steht die sechsjährige Maus Tilli, seine beste Assistentin. Sie hat eine Lupe dabei, weil Nepomuk seine immer verlegt. Und sie sieht Dinge, die Nepomuk manchmal übersieht.";
+const END_STORY = "Im Hof leuchten schon die Lampions. Bruno staunt, als er seinen ganzen Blaubeerkuchen wieder vor sich sieht.\n\n„Wer hat ihn denn nun genommen?“, fragt er.\n\nNepomuk räuspert sich. „Ich. Im Schlaf. Es tut mir leid, Bruno.“\n\nBruno schaut erst auf Nepomuk und dann auf Ilse. Schließlich lächelt er. „Zum Glück ist der Kuchen wieder da. Und unsere neue Nachbarin ist auch da! Herzlich willkommen. Setzen Sie sich doch zu uns.“\n\nTilli rückt einen Stuhl heran. Paul holt sein großes Bild und malt der Igelfrau darauf eine Tasse in die Pfote. Jetzt weiß er schon etwas über sie. Und endlich feiern alle Nachbarn zusammen.\n\n„Na, Herr Detektiv, wie hast du den Fall gelöst?“, möchte Bruno wissen.\n\nNepomuk grinst. „Mit meiner allerbesten Assistentin.“ Tilli strahlt.\n\nAm nächsten Nachmittag ertönt aus der Küche wieder Brunos Stimme: „Wo ist meine Marmelade?“\n\nNepomuk kommt mit Tilli angerannt, blickt einmal über den Tisch und zeigt direkt neben Brunos Ellenbogen.\n\n„Fall gelöst“, sagt Nepomuk. „Ganz ohne Lupe!“\n\nAm Abend steigt Nepomuk noch einmal die Leiter zur Dachwohnung hinauf und klopft an Ilses Tür. Drinnen stehen schon zwei Tassen auf dem Tisch.\n\nDiesmal hat Nepomuk die Augen offen.";
 const STATIONS = [
   {
     "name": "Brunos Küche",
@@ -77,7 +77,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 0,
-    "storyHint": "„Blau!“, ruft Nepomuk. „Genau wie der Zuckerguss!“\n\n„Das ist Farbe“, protestiert Paul. Er zeigt auf seinen Pinsel mit der blauen Farbe. „Ich habe beim Malen gekleckert.“ Hinter ihm steht ein großes Bild, auf dem alle Hausbewohner zu sehen sind. Auch die neue Igelfrau hat er angefangen zu malen. „Ich habe sie bisher nur kurz am Fenster gesehen. Sie ist vor drei Tagen eingezogen. Ich weiß noch gar nicht, was sie gern macht.“\n\n„Aber heute Nacht habe ich jemanden gehört“, erzählt Paul. „Als ich die Tür einen Spalt öffnete, ging jemand mit einem Kuchen die Treppe hoch. Und dabei hat er geschnarcht! Ich konnte sein Gesicht nicht sehen. Nur die Schlafmütze mit dem dicken roten Bommel.“",
+    "storyHint": "„Blau!“, ruft Nepomuk. „Genau wie der Zuckerguss!“\n\n„Das ist Farbe“, protestiert Paul. Er zeigt auf seinen Pinsel mit der blauen Farbe. „Ich habe beim Malen gekleckert.“ Hinter ihm steht ein großes Bild, auf dem schon einige Nachbarn zu sehen sind. Auch die neue Igelfrau hat er angefangen zu malen. „Ich habe sie bisher nur kurz am Fenster gesehen. Sie ist vor drei Tagen eingezogen. Ich weiß noch gar nicht, was sie gern macht.“\n\n„Aber heute Nacht habe ich jemanden gehört“, erzählt Paul. „Als ich die Tür einen Spalt öffnete, ging jemand mit einem Kuchen die Treppe hoch. Und dabei hat er geschnarcht! Ich konnte sein Gesicht nicht sehen. Nur die Schlafmütze mit dem dicken roten Bommel.“",
     "childOptions": [
       {
         "symbol": "🎩",
@@ -106,7 +106,7 @@ const STATIONS = [
     "place": "Ein altes Treppengeländer",
     "hintIcons": "🧶",
     "hint": "Ein roter Wollfaden hängt am Nagel.",
-    "intro": "Weiter oben sind keine blauen Kleckse mehr zu entdecken. Tilli schaut sich gründlich um. Plötzlich bleibt sie an einem alten Geländer stehen.\n\nAus dem Holz ragt ein krummer Nagel heraus. Daran ist etwas hängengeblieben, das dort überhaupt nicht hingehört. Kannst du erkennen, was es ist?",
+    "intro": "Weiter oben sind keine blauen Kleckse mehr zu entdecken. Vielleicht war der Zuckerguss inzwischen fest geworden. Tilli schaut sich gründlich um. Plötzlich bleibt sie an einem alten Geländer stehen.\n\nAus dem Holz ragt ein krummer Nagel heraus. Daran ist etwas hängengeblieben, das dort überhaupt nicht hingehört. Kannst du erkennen, was es ist?",
     "childPrompt": "Was ist am Nagel hängengeblieben?",
     "adultPrompt": "Was ist am Nagel hängengeblieben?",
     "adultOptions": [
@@ -236,7 +236,7 @@ const STATIONS = [
       1
     ],
     "wrong": "Was soll Nepomuk hochheben?",
-    "success": "Nepomuk nimmt seinen Hut ab. Darunter trägt er tatsächlich noch seine Schlafmütze! Der rote Bommel ist ganz ausgefranst.\n\nEr fasst sich an den steifen Nacken. „Und mein Kopfkissen habe ich heute Morgen auch nicht gefunden.“\n\nTilli sieht ihn an. „Vielleicht bist du in der Nacht selbst mit dem Kuchen nach oben gegangen. Aber sicher wissen wir das erst, wenn wir die Nachbarin fragen.“\n\nNepomuk senkt den Kopf. „Oje. Ausgerechnet ich?“\n\nIlse muss sie gehört haben, denn plötzlich dreht sich der Türknauf."
+    "success": "Nepomuk nimmt seinen Hut ab. Darunter trägt er tatsächlich noch seine Schlafmütze! Der rote Bommel ist ganz ausgefranst.\n\nEr fasst sich an den steifen Nacken. „Und mein Kopfkissen habe ich beim Aufstehen auch nicht gefunden.“\n\nTilli sieht ihn an. „Vielleicht bist du in der Nacht selbst mit dem Kuchen nach oben gegangen. Aber sicher wissen wir das erst, wenn wir die Nachbarin fragen.“\n\nNepomuk senkt den Kopf. „Oje. Ausgerechnet ich?“\n\nDie Nachbarin muss sie gehört haben, denn plötzlich dreht sich der Türknauf."
   },
   {
     "name": "Hinter der Tür",
@@ -262,7 +262,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 1,
-    "storyHint": "„Zwei Tassen“, sagt Ilse Igel. „Falls mein freundlicher Besucher wiederkommt. Heute Nacht hat es geklopft. Im Flur war es dunkel, aber Ihre Mütze konnte ich gut erkennen. Sie haben mir den Kuchen gebracht und gesagt: Herzlich willkommen im Haus. Dann sind Sie wieder weggegangen. Weil Sie plötzlich so verschwunden waren, habe ich ein Bild als Dank an die Tür gehängt.“\n\n„Das habe ich gesagt?“, flüstert Nepomuk. „Ich habe es doch schon seit Tagen geübt!“\n\n„Warum haben Sie den Kuchen nicht angeschnitten?“, fragt Tilli.\n\n„Ich wollte lieber gemeinsam mit jemandem essen“, sagt Ilse.\n\nNepomuk atmet tief ein. Im Schlaf war das Begrüßen offenbar ganz leicht gewesen. Jetzt ist er wach und sein Herz klopft bis in die Mützenspitze. Er hält Ilse freundlich seine Pfote hin.",
+    "storyHint": "„Zwei Tassen“, sagt Ilse Igel. „Falls mein freundlicher Besucher wiederkommt. Heute Nacht hat es geklopft. Im schummrigen Flur habe ich Ihre Schlafmütze gut gesehen. Als Sie mir den Kuchen gereicht haben, fiel das Licht meiner kleinen Flurlampe auf Ihr Gesicht. Da sah ich, dass Sie die Augen geschlossen hatten. Sie haben gesagt: Herzlich willkommen im Haus. Ehe ich mich bedanken konnte, waren Sie schon wieder auf dem Weg nach unten. Darum habe ich Ihnen das Bild an die Tür gehängt.“\n\n„Das habe ich gesagt?“, flüstert Nepomuk. „Ich habe es doch schon seit Tagen geübt!“\n\n„Warum haben Sie den Kuchen nicht angeschnitten?“, fragt Tilli.\n\n„Ich wollte lieber gemeinsam mit jemandem essen“, sagt Ilse.\n\nNepomuk atmet tief ein. Im Schlaf war das Begrüßen offenbar ganz leicht gewesen. Jetzt ist er wach und sein Herz klopft bis in die Mützenspitze. Er hält Ilse freundlich seine Pfote hin.",
     "childOptions": [
       {
         "symbol": "🎂",
@@ -281,7 +281,7 @@ const STATIONS = [
       2
     ],
     "wrong": "Was hält Nepomuk Ilse zur Begrüßung hin?",
-    "success": "„Herzlich willkommen im Haus“, sagt Nepomuk, und diesmal hat er die Augen offen. „Ich habe Brunos Kuchen versehentlich mitgenommen. Unten feiern heute alle Nachbarn. Kommen Sie mit?“ Er reicht ihr endlich die Einladung aus seiner Tasche. „Die wollte ich Ihnen schon vor Tagen geben.“\n\n„Sehr gern“, sagt Ilse. Vorsichtig schüttelt sie seine Pfote.\n\nTilli bringt die Tassen mit, und Nepomuk trägt den Kuchen zum zweiten Mal durch das ganze Treppenhaus. Ilse geht neben ihm. Diesmal ganz wach!"
+    "success": "„Herzlich willkommen im Haus“, sagt Nepomuk, und diesmal hat er die Augen offen. „Ich habe Brunos Kuchen versehentlich mitgenommen. Unten feiern heute alle Nachbarn. Kommen Sie mit?“ Er reicht ihr endlich die Einladung aus seiner Tasche. „Die wollte ich Ihnen schon vor Tagen geben.“\n\n„Sehr gern“, sagt Ilse. Vorsichtig schüttelt sie seine Pfote.\n\nTilli bringt die Tassen mit, und Nepomuk trägt den Kuchen zum zweiten Mal durch das ganze Treppenhaus. Ilse geht neben ihm."
   }
 ];
 const ADULT_HELP = [
@@ -343,7 +343,7 @@ function homeView(){
  return `<section class="home">
    <div class="home-art"><img alt="Nepomuk und Tilli untersuchen eine Glasglocke in Brunos Küche" src="assets/kuchen-cover.webp"><div class="art-caption">Gemeinsam auf Spurensuche.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Kollektion 1 · Abenteuer 02 · Testversion 0.1</div>
+    <div class="eyebrow">Kollektion 1 · Abenteuer 02 · Testversion 0.2</div>
     <h1>Wer hat den Kuchen geklaut?</h1>
     <p class="lead">Der Festkuchen ist verschwunden! Folgt geheimnisvollen Spuren und löst den Fall – gemeinsam.</p>
     <div class="chips"><span>2 Spieler</span><span>5–7 Jahre + Erwachsene</span><span>ca. 20–30 Min.</span></div>
