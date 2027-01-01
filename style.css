@@ -232,3 +232,35 @@ dialog::backdrop { background:#27382c90; }
   .intro-body{padding:17px;gap:14px;}
   .end-story{padding:15px;font-size:16px;}
 }
+
+/* V0.3: The spoken story always looks like the same book page.
+   Technical prompts and the private answer are clearly separate. */
+.reading-card { display:grid;gap:12px;padding:clamp(16px,2.4vw,25px);background:#fff8e9;border:1px solid #e4d4b8;border-radius:20px;box-shadow:0 3px 14px #695a3b09;scroll-margin-top:16px; }
+.reading-heading {display:flex;align-items:center;gap:8px;color:#8f6935;font-size:13px;font-weight:800;}
+.reading-heading span {font-size:20px;}
+.reading-text {font-family:Georgia,'Times New Roman',serif;font-size:clamp(19px,2.2vw,24px);line-height:1.55;color:#302d22;margin:0;}
+.read-inline {justify-self:start;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:#856337;font-weight:650;font-size:13px;padding:8px 0;}
+.read-inline:hover {text-decoration:underline;}
+.reader-controls,.private-solution {display:grid;gap:10px;padding:15px;background:#edf3e6;border:1px solid #c9dbc6;border-radius:15px;color:#284f38;min-width:0;}
+.reader-label {font-size:12px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;color:#315d3d;}
+.reader-controls p,.private-solution p {font-size:14px;line-height:1.5;margin:0;}
+.reader-controls small {font-size:12px;line-height:1.4;color:var(--muted);}
+.reader-controls b {font-size:17px;}
+.reader-controls .primary{margin-top:3px;}
+.reader-controls .options{width:100%;}
+.private-solution {background:#e8f0e2;border-color:#bbd1b3;}
+.solution-caption {font-weight:750;font-size:14px;}
+.answer-chips {display:flex;gap:7px;flex-wrap:wrap;}
+.answer-chips span {background:#fffefa;border:1px solid #b5c8ae;border-radius:12px;padding:8px 11px;font-size:16px;font-weight:750;}
+.past-story {border:1px solid #e3dccf;background:#f7f3eb;border-radius:12px;padding:10px 13px;color:#6b655c;font-size:13px;}
+.past-story summary {cursor:pointer;font-weight:650;}
+.past-story p {font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.55;margin-top:12px;color:#403b31;}
+.earned-token {padding:8px 11px;border-radius:12px;background:#fafdf6;border:1px solid #b9d1ac;font-weight:750;}
+.child-challenge {scroll-margin-top:16px;}
+@media (max-width:740px) {
+  .reading-card {padding:15px;border-radius:16px;gap:9px;}
+  .reading-text {font-size:19px;line-height:1.53;}
+  .reader-controls,.private-solution {padding:12px;}
+  .answer-chips span{font-size:14px;}
+}
+.prolog.reading-card .reading-text,.end-story.reading-card .reading-text {font-size:clamp(19px,2.2vw,24px);line-height:1.55;}
