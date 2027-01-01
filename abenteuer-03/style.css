@@ -366,8 +366,8 @@ body{background:radial-gradient(ellipse at 85% 4%,#fff4cd 0%,transparent 46%),va
 .flower-white .p-detail,.flower-red .p-detail,.flower-blue .p-detail,.flower-white .p-extra,.flower-red .p-extra,.flower-blue .p-extra{width:37%;height:37%;border-radius:50%;background:radial-gradient(circle,#f0bb41 0 19%,var(--petal) 21% 56%,transparent 58%);filter:drop-shadow(0 1px 0 var(--edge))}
 .flower-white .p-detail,.flower-red .p-detail,.flower-blue .p-detail{left:4%;bottom:16%;box-shadow:0 -22px 0 -7px var(--petal)}
 .flower-white .p-extra,.flower-red .p-extra,.flower-blue .p-extra{right:4%;bottom:40%;box-shadow:0 24px 0 -6px var(--petal)}
-.walking-stick .p-shape{height:83%;width:12%;left:46%;top:9%;border-radius:6px;transform:rotate(13deg);background:linear-gradient(90deg,#9a6434,#d5a96e,#81512a)}
-.walking-stick .p-detail{height:20%;width:32%;left:38%;top:8%;border-radius:10px 12px 10px 4px;transform:rotate(13deg);background:linear-gradient(0deg,#8b5a2e,#d2ab73)}
+.walking-stick .p-shape{height:68%;width:10%;left:57%;top:23%;border-radius:4px;background:linear-gradient(90deg,#916032,#d1a26a,#81512a)}
+.walking-stick .p-detail{height:27%;width:36%;left:31%;top:9%;border:clamp(2px,0.42vw,5px) solid #a47745;border-bottom:0;border-radius:52% 52% 0 0;background:transparent}
 .fish-red .p-shape{inset:28% 22% 25% 12%;background:#c34d42;border-radius:50%}
 .fish-red .p-detail{inset:27% 8% 25% 65%;background:#ab3731;clip-path:polygon(0 50%,100% 0,100% 100%)}
 .fish-red .p-extra{width:10%;height:10%;top:41%;left:24%;background:#fff8df;border:2px solid #5d4031;border-radius:50%}
