@@ -375,7 +375,7 @@ function homeView(){
    <div class="home-content">
     <div class="eyebrow">Kollektion 1 · Abenteuer 03 · Testversion 0.1</div>
     <h1>Rettungsmission auf dem Mond</h1>
-    <p class="lead">Ein kleiner Roboter steckt auf dem Mond fest. Helft gemeinsam bei der Rettung und bringt ihn sicher nach Hause.</p>
+    <p class="lead">Knut meldet sich nicht mehr! Findet gemeinsam heraus, was auf dem Mond passiert ist, und helft ihm sicher nach Hause.</p>
     <div class="chips"><span>2 Spieler</span><span>6–7 Jahre + Erwachsene</span><span>ca. 20–35 Min.</span></div>
     <p><strong>Wer spielt auf diesem Gerät?</strong></p>
     <div class="role-buttons">
