@@ -1,7 +1,7 @@
 'use strict';
 // Original static cooperative adventure. No accounts, tracking, browser storage or live sync.
 const PROLOG = "Heute ist Wipfelfest! Einmal im Jahr machen es sich die Waldtiere auf den dicken Ästen der großen Festlinde gemütlich. Dort gibt es Kuchen, und wenn es dunkel wird, steigen goldene Lichter über dem Wald auf. Dann rufen alle: „Aaah!“ Woher die Lichter kommen, weiß niemand.\n\n„Als ich klein war, gab es sie noch gar nicht“, sagt Opa Borke. Er reibt sich das Knie. „Geh du ruhig zum Fest, Pinsel. So hoch klettern kann ich nicht mehr.“\n\nPinsel ist ein kleines Eichhörnchen, und ein Wipfelfest ohne Opa gefällt ihm überhaupt nicht. Er möchte es Opa wenigstens auf der Gartenbank gemütlich machen. Als er die Decke aus dem alten Rucksack holt, fällt ein zerknittertes Blatt Papier heraus, auf dem Bäume, Steine und Wege gemalt sind. Pinsel legt die Decke auf die Bank und hält Opa das Blatt hin.\n\n„Meine Schatzkarte!“, ruft Opa. „Als Kind bekam ich von meiner Oma eine goldene Schwebenuss, die sie von einer Reise aus einem fernen Wald mitgebracht hatte. Wenn du sie in der Pfote hältst und dich an einen Ort wünschst, schwebst du dorthin und landest dort. Wenn du unterwegs gähnst, sinkst du schon vorher ganz sanft zu Boden. Meine Nuss wollte immer nach oben. Darum habe ich sie vergraben, damit sie mir nicht davonfliegt.“\n\n„Warum hast du sie nie wieder ausgegraben?“, fragt Pinsel. „Meine Karte war verschwunden“, sagt Opa und schmunzelt. „Bis heute!“\n\nPinsel schaut Opas Knie an, dann die Karte und schließlich die Baumwipfel. „Opa, wir brauchen diese Nuss!“\n\nOpa lächelt, nimmt seinen Wanderstock und setzt den Rucksack auf. „Dann los, junger Schatzsucher!“";
-const END_STORY = "Pinsel öffnet den Rucksack vorsichtig mit der Öffnung nach unten. Opa, Balduin, Frau Dachs und Pinsel greifen nacheinander hinein. Die fünfte Nuss bleibt sicher in der kleinen Tasche. Mit je einer Schwebenuss in der Pfote wünschen sich die vier hinauf zur großen Festlinde. Zuerst heben sich Opas Schuhe vom Boden. Er hält die Nuss in einer Pfote und seinen Wanderstock in der anderen. Dann schwebt Pinsel mit dem Rucksack in die Höhe, Balduin nimmt seinen Schwimmring mit, und Frau Dachs hält in der anderen Pfote den Kuchen ganz fest.\n\n„Mein Knie hat heute Urlaub!“, lacht Opa Borke. Er schwebt langsam neben Pinsel her.\n\nDie Tiere auf der Festlinde staunen nicht schlecht, als die vier ankommen. Balduin setzt sich auf einen breiten Ast, und Frau Dachs landet so vorsichtig, dass nicht einmal eine Kuchenkrume auf den Boden fällt. „Guten Abend“, sagt sie würdevoll. „Ist für uns noch Platz?“\n\nPinsel fängt ihre vier Schwebenüsse wieder im Rucksack auf und schließt ihn. Dann setzt er sich ganz dicht neben Opa. Die beiden teilen sich ein großes Stück Kuchen und sehen den goldenen Lichtern zu.\n\n„Woher die Lichter wohl kommen?“, fragt eine kleine Maus. Pinsel lächelt. „Von Opas Schatzbaum!“ Er erzählt ihr von ihrer Reise. Opa legt den Arm um Pinsel. „Danke, dass du mich mitgenommen hast.“\n\n„Ohne dich wäre es doch kein richtiges Wipfelfest“, flüstert Pinsel.\n\nAls das Fest zu Ende geht, nehmen alle vier ihre Nüsse wieder aus dem Rucksack. Sie wünschen sich hinunter auf die Wiese. Auf dem Weg gähnt Opa Borke und gleitet mitsamt seiner Erdbeerhose sanft auf das weiche Moos. Als auch die anderen gelandet sind, öffnen sie ihre Pfoten. Vier goldene Lichter schweben davon.\n\nZu Hause erinnert sich Pinsel an die fünfte goldene Nuss in der kleinen Tasche. Er holt sie heraus und vergräbt sie hinter dem Haus, damit sie nicht davonfliegt und eines Tages noch ein Schatzbaum wächst. Und damit er die Stelle wiederfindet, malt er eine Karte.\n\nAm nächsten Morgen sucht Opa seine schiefe Lesebrille. Pinsel sucht seine neue Schatzkarte.\n\nBeides liegt unter dem Küchentisch.";
+const END_STORY = "Pinsel öffnet den Rucksack vorsichtig mit der Öffnung nach unten. Opa, Balduin, Frau Dachs und Pinsel greifen nacheinander hinein. Die fünfte Nuss bleibt sicher in der kleinen Tasche. Mit je einer Schwebenuss in der Pfote wünschen sich die vier hinauf zur großen Festlinde. Zuerst heben sich Opas Schuhe vom Boden. Er hält die Nuss in einer Pfote und seinen Wanderstock in der anderen. Dann schwebt Pinsel mit dem Rucksack in die Höhe, Balduin nimmt seinen Schwimmring mit, und Frau Dachs hält in der anderen Pfote den Kuchen ganz fest.\n\n„Mein Knie hat heute Urlaub!“, lacht Opa Borke. Er schwebt langsam neben Pinsel her.\n\nDie Tiere auf der Festlinde staunen nicht schlecht, als die vier ankommen. Balduin setzt sich auf einen breiten Ast, und Frau Dachs landet so vorsichtig, dass nicht einmal eine Kuchenkrume auf den Boden fällt. „Guten Abend“, sagt sie würdevoll. „Ist für uns noch Platz?“\n\nPinsel fängt ihre vier Schwebenüsse wieder im Rucksack auf und schließt ihn. Dann setzt er sich ganz dicht neben Opa. Die beiden teilen sich ein großes Stück Kuchen und sehen den goldenen Lichtern zu.\n\n„Woher die Lichter wohl kommen?“, fragt eine kleine Maus. Pinsel lächelt. „Von Opas Schatzbaum!“ Er erzählt ihr von der Schatzsuche. Opa legt den Arm um Pinsel. „Danke, dass du mich mitgenommen hast.“\n\n„Ohne dich wäre es doch kein richtiges Wipfelfest“, flüstert Pinsel.\n\nAls das Fest zu Ende geht, nehmen alle vier ihre Nüsse wieder aus dem Rucksack. Sie wünschen sich hinunter auf die Wiese. Auf dem Weg gähnt Opa Borke und gleitet mitsamt seiner Erdbeerhose sanft auf das weiche Moos. Als auch die anderen gelandet sind, öffnen sie ihre Pfoten. Vier goldene Lichter schweben davon.\n\nZu Hause erinnert sich Pinsel an die fünfte goldene Nuss in der kleinen Tasche. Er holt sie heraus und vergräbt sie hinter dem Haus, damit sie nicht davonfliegt und eines Tages noch ein Schatzbaum wächst. Und damit er die Stelle wiederfindet, malt er eine Karte.\n\nAm nächsten Morgen sucht Opa seine schiefe Lesebrille. Pinsel sucht seine neue Schatzkarte.\n\nBeides liegt unter dem Küchentisch.";
 const STATIONS = [
   {
     "name": "Die alte Schatzkarte",
@@ -54,7 +54,7 @@ const STATIONS = [
       2
     ],
     "wrong": "Welche Tanne ist in all den Jahren am größten geworden?",
-    "success": "An der größten Tanne entdeckt Pinsel tief unten einen gelben Zipfel. Der alte Schal steckt zwischen zwei Ästen, und in seiner kleinen Hängematte schläft eine Meise. Opa kichert. „Den bekomme ich wohl nicht zurück.“\n\nHinter der Tanne folgt Pinsel dem gemalten Weg bis zu einem dünnen blauen Strich. „Ah, das Bächlein!“, sagt Opa. „Da bin ich früher mit einem einzigen Hüpfer hinübergekommen.“ Sie gehen weiter, bis es zwischen den Bäumen blau glitzert."
+    "success": "An der größten Tanne entdeckt Pinsel tief unten einen gelben Zipfel. Der alte Schal hängt zwischen zwei Ästen wie eine kleine Hängematte, und darin schläft eine Meise. Opa kichert. „Den bekomme ich wohl nicht zurück.“\n\nHinter der Tanne folgt Pinsel dem gemalten Weg bis zu einem dünnen blauen Strich. „Ah, das Bächlein!“, sagt Opa. „Da bin ich früher mit einem einzigen Hüpfer hinübergekommen.“ Sie gehen weiter, bis es zwischen den Bäumen blau glitzert."
   },
   {
     "name": "Das Bächlein",
@@ -179,7 +179,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 1,
-    "storyHint": "„Das ist meine Lieblingshose mit den Erdbeeren!“, brummt Opa.\n\nDirekt hinter der Hecke steht heute ein kleines Haus. Aus dem offenen Küchenfenster schaut Frau Dachs. „Nanu, wer guckt denn da aus meinen Brombeeren?“ Sie kommt um die Ecke und sieht, wo der Rucksack festhängt.\n\n„Keine Sorge! Zuerst nehmen wir dir den Rucksack ab. Dann stützt du dich auf deinen Wanderstock, und du kannst vorsichtig wieder rückwärts herauskommen.“",
+    "storyHint": "„Das ist meine Lieblingshose mit den Erdbeeren!“, brummt Opa.\n\nDirekt hinter der Hecke steht heute ein kleines Haus. Aus dem offenen Küchenfenster schaut Frau Dachs. „Nanu, wer guckt denn da aus meinen Brombeeren?“ Sie kommt um die Ecke und sieht, wo der Rucksack festhängt.\n\n„Keine Sorge! Zuerst nehmen wir dir den Rucksack ab. Dann stützt du dich auf deinen Wanderstock und kommst vorsichtig rückwärts heraus.“",
     "childOptions": [
       {
         "symbol": "🦯",
@@ -212,7 +212,7 @@ const STATIONS = [
     "place": "Ein alter grauer Stein auf einer Lichtung",
     "hintIcons": "🔵 🐾",
     "hint": "Ein blauer Pfotenabdruck ist auf den Stein gemalt.",
-    "intro": "Die Sonne steht schon tief. Auf der Lichtung glitzern die Gräser im Abendlicht. „Hier muss es sein“, murmelt Opa und sieht sich suchend um. Pinsel entdeckt zwischen den Grashalmen einen flachen grauen Stein.\n\n„Da habe ich damals ein Zeichen auf den Stein gemalt, damit ich die Stelle wiederfinde“, sagt Opa aufgeregt. Was siehst du darauf?",
+    "intro": "Die Sonne steht schon tief. Auf der Lichtung glitzern die Gräser im Abendlicht. „Hier muss es sein“, murmelt Opa und sieht sich suchend um. Pinsel entdeckt zwischen den Grashalmen einen flachen grauen Stein.\n\n„Ich habe damals ein Zeichen daraufgemalt, damit ich die Stelle wiederfinde“, sagt Opa aufgeregt. Was siehst du darauf?",
     "childPrompt": "Was ist auf dem Stein zu sehen?",
     "adultPrompt": "Welches Zeichen erkennt das Kind?",
     "adultOptions": [
@@ -367,9 +367,9 @@ function copyLink(button,r){
 }
 function homeView(){
  return `<section class="home">
-   <div class="home-art"><img alt="Eine liebevoll gemalte geheimnisvolle Waldlandschaft mit einer Schatzkarte" src="assets/zauberwald-cover.webp"><div class="art-caption">Gemeinsam auf Schatzsuche.</div></div>
+   <div class="home-art"><img alt="Eine liebevoll gemalte geheimnisvolle Waldlandschaft mit einer Schatzkarte" src="assets/zauberwald-cover-v022.webp"><div class="art-caption">Gemeinsam auf Schatzsuche.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Kollektion 1 · Abenteuer 01 · Testversion 0.2.1</div>
+    <div class="eyebrow">Kollektion 1 · Abenteuer 01 · Testversion 0.2.2</div>
     <h1>Der Schatz im Zauberwald</h1>
     <p class="lead">Eine alte Schatzkarte führt euch durch den Zauberwald. Findet die richtigen Wege und entdeckt, was sich am Ende der Karte verbirgt!</p>
     <div class="chips"><span>2 Spieler</span><span>4–6 Jahre + Erwachsene</span><span>ca. 20–30 Min.</span></div>
@@ -389,7 +389,7 @@ function homeView(){
 function introView(){
  const adult=role==='oma';
  return `<section class="intro">
-   <div><img src="assets/zauberwald-cover.webp" alt="Eine Schatzkarte im Zauberwald"></div>
+   <div><img src="assets/zauberwald-cover-v022.webp" alt="Eine Schatzkarte im Zauberwald"></div>
    <div class="intro-body">
     <span class="role-pill">${adult?'📖 Schatzbuch':'🧭 Entdecker'}</span>
     <h1>${adult?'Du hast das Schatzbuch!':'Du bist Schatzsucher!'}</h1>
@@ -456,7 +456,7 @@ function gameView(){
  </div></section>`;
 }
 function endView(){
- return `<section class="end"><img src="assets/zauberwald-cover.webp" alt="Der Zauberwald"><div class="end-body"><div class="eyebrow">Alles ist wieder gut</div><h1>Der Schatz ist gefunden!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Schatzsucher-Zeichen</b><p>Wenn ihr Lust habt, erfindet ein eigenes Schatzsucher-Zeichen, das nur ihr beide kennt. Vielleicht legt ihr eure Hände wie eine Schatzkarte zusammen oder winkt euch auf eine besondere Art.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
+ return `<section class="end"><img src="assets/zauberwald-cover-v022.webp" alt="Der Zauberwald"><div class="end-body"><div class="eyebrow">Alles ist wieder gut</div><h1>Der Schatz ist gefunden!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Schatzsucher-Zeichen</b><p>Wenn ihr Lust habt, erfindet ein eigenes Schatzsucher-Zeichen, das nur ihr beide kennt. Vielleicht legt ihr eure Hände wie eine Schatzkarte zusammen oder winkt euch auf eine besondere Art.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
 }
 function render(scroll=false){
  home.hidden=page==='home';

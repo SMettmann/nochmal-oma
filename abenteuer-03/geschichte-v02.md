@@ -1,4 +1,4 @@
-# Der Schatz im Zauberwald – Testfassung 0.2.1
+# Der Schatz im Zauberwald – Testfassung 0.2.2
 
 Lektorats- und Spieltestfassung · 01.01.2027 · Sven Mettmann / gemeinsam mit Claude und ChatGPT entwickelt.
 
@@ -32,7 +32,7 @@ Pinsel schaut von der Karte in den Wald. Vor ihnen stehen drei Tannen, eine klei
 
 ### Schluss
 
-An der größten Tanne entdeckt Pinsel tief unten einen gelben Zipfel. Der alte Schal steckt zwischen zwei Ästen, und in seiner kleinen Hängematte schläft eine Meise. Opa kichert. „Den bekomme ich wohl nicht zurück.“
+An der größten Tanne entdeckt Pinsel tief unten einen gelben Zipfel. Der alte Schal hängt zwischen zwei Ästen wie eine kleine Hängematte, und darin schläft eine Meise. Opa kichert. „Den bekomme ich wohl nicht zurück.“
 
 Hinter der Tanne folgt Pinsel dem gemalten Weg bis zu einem dünnen blauen Strich. „Ah, das Bächlein!“, sagt Opa. „Da bin ich früher mit einem einzigen Hüpfer hinübergekommen.“ Sie gehen weiter, bis es zwischen den Bäumen blau glitzert.
 
@@ -88,7 +88,7 @@ Erst geht es gut vorwärts, dann gar nicht mehr. „Huch! Mein Rucksack hat sich
 
 Direkt hinter der Hecke steht heute ein kleines Haus. Aus dem offenen Küchenfenster schaut Frau Dachs. „Nanu, wer guckt denn da aus meinen Brombeeren?“ Sie kommt um die Ecke und sieht, wo der Rucksack festhängt.
 
-„Keine Sorge! Zuerst nehmen wir dir den Rucksack ab. Dann stützt du dich auf deinen Wanderstock, und du kannst vorsichtig wieder rückwärts herauskommen.“
+„Keine Sorge! Zuerst nehmen wir dir den Rucksack ab. Dann stützt du dich auf deinen Wanderstock und kommst vorsichtig rückwärts heraus.“
 
 ### Schluss
 
@@ -104,7 +104,7 @@ Frau Dachs und Pinsel lösen den Rucksack von den Zweigen. Opa bekommt seinen St
 
 Die Sonne steht schon tief. Auf der Lichtung glitzern die Gräser im Abendlicht. „Hier muss es sein“, murmelt Opa und sieht sich suchend um. Pinsel entdeckt zwischen den Grashalmen einen flachen grauen Stein.
 
-„Da habe ich damals ein Zeichen auf den Stein gemalt, damit ich die Stelle wiederfinde“, sagt Opa aufgeregt. Was siehst du darauf?
+„Ich habe damals ein Zeichen daraufgemalt, damit ich die Stelle wiederfinde“, sagt Opa aufgeregt. Was siehst du darauf?
 
 ### Hinweis
 
@@ -154,7 +154,7 @@ Die Tiere auf der Festlinde staunen nicht schlecht, als die vier ankommen. Baldu
 
 Pinsel fängt ihre vier Schwebenüsse wieder im Rucksack auf und schließt ihn. Dann setzt er sich ganz dicht neben Opa. Die beiden teilen sich ein großes Stück Kuchen und sehen den goldenen Lichtern zu.
 
-„Woher die Lichter wohl kommen?“, fragt eine kleine Maus. Pinsel lächelt. „Von Opas Schatzbaum!“ Er erzählt ihr von ihrer Reise. Opa legt den Arm um Pinsel. „Danke, dass du mich mitgenommen hast.“
+„Woher die Lichter wohl kommen?“, fragt eine kleine Maus. Pinsel lächelt. „Von Opas Schatzbaum!“ Er erzählt ihr von der Schatzsuche. Opa legt den Arm um Pinsel. „Danke, dass du mich mitgenommen hast.“
 
 „Ohne dich wäre es doch kein richtiges Wipfelfest“, flüstert Pinsel.
 

@@ -90,3 +90,15 @@ console.log('PASS: V0.2 – keine verräterischen Überschriften/Symbole, Magier
 assert.match(run('PROLOG'),/Decke aus dem alten Rucksack holt.*Decke auf die Bank.*fernen Wald mitgebracht/s);
 assert.match(run('STATIONS[5].success'),/Kurz darauf reifen immer mehr Nüsse/);
 console.log('PASS: V0.2.1 – Vorgeschichte, Decke und Reife-Übergang.');
+
+// V0.2.2: final language polish and updated cover reference for all screens.
+assert.match(run('STATIONS[0].success'),/wie eine kleine Hängematte, und darin schläft eine Meise/);
+assert.match(run('STATIONS[3].storyHint'),/Wanderstock und kommst vorsichtig rückwärts heraus/);
+assert.match(run('STATIONS[4].intro'),/ein Zeichen daraufgemalt/);
+assert.match(run('END_STORY'),/Er erzählt ihr von der Schatzsuche/);
+const newCover='assets/zauberwald-cover-v022.webp';
+run('navigate(null)');has(newCover);has('Testversion 0.2.2');
+for(const role of ['kind','oma']){run(`navigate('${role}',0)`);has(newCover);run(`navigate('${role}',7)`);has(newCover);}
+assert.ok(fs.existsSync(require('node:path').join(__dirname,'..',newCover)));
+assert.match(fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8'),/spiel\.js\?v=022/);
+console.log('PASS: V0.2.2 – vier Vorlesekorrekturen und korrigiertes Titelbild.');
