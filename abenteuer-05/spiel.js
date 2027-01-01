@@ -1,7 +1,7 @@
 'use strict';
 // Original cooperative adventure – no accounts, tracking or live sync.
 const PROLOG = "Der Mond ist nicht aus Käse. Oma Käthe hat nachgesehen. Sie ist Kapitänin einer Mondstation, in der ihr Enkel Juri seine Ferien verbringt. Unter der großen Glaskuppel kann er viel höher hüpfen als zu Hause auf der Erde.\n\nDoch heute hat Juri keine Lust zu hüpfen. Er wartet auf seinen Freund Knut, den großen Mondroboter. Gestern hat Knut ihn noch so behutsam auf seiner großen Hand hochgehoben, dass Juri durch ein hohes Fenster die blaue Erde sehen konnte. Heute ist Knut nicht nach Hause gekommen. Normalerweise meldet er sich pünktlich, aber seit dem Mittag hört man von ihm keinen einzigen Piep. Auch sein kleiner Roboterfreund Floh fehlt an der Ladestation. Die beiden sind fast immer zusammen unterwegs.\n\n„Knut steckt bestimmt irgendwo fest“, sagt Oma Käthe. „Sein Rücken ist voller Sonnenplatten. Damit sammelt er Strom. Doch wenn er lange im Schatten bleibt, wird er müde und schläft schließlich ein. Wir sollten ihn suchen.“\n\nJuri ist sofort bereit. Seinen Helm hat er auch schon aufgesetzt. Er sitzt verkehrt herum.";
-const END_STORY = "Auf dem Rückweg fährt Knut wieder aus eigener Kraft. Floh sitzt auf seiner Schulter und erzählt von dem Krater, der mit jedem Mal ein bisschen tiefer wird. Über ihnen hängt die Erde am dunklen Himmel, blau und wunderschön. Juri winkt hinauf, falls dort gerade jemand herüberschaut.\n\nIn der Mondstation muss Oma Käthe noch ihren Bericht schreiben. „Roboter Knut steckte fest“, liest sie vor. Juri räuspert sich. Da streicht sie die letzten beiden Wörter durch und schreibt stattdessen: „Roboter Knut hielt fest.“\n\n„Und wir haben zusammen beide nach Hause gebracht“, sagt Juri stolz. Oma Käthe lächelt. „Ohne deine Augen hätte ich das nicht geschafft.“\n\nSpäter ist es ganz ruhig unter der Glaskuppel. Juri schaut noch einmal bei der Ladestation vorbei. Knut und Floh stehen nebeneinander und tanken Strom. Beide sind eingeschlafen. Aber Knuts Greifer ist noch geschlossen, und darin liegt ein Ende von Flohs blauem Seil.\n\nDas andere Ende hat Floh.\n\nNur zur Sicherheit.";
+const END_STORY = "Auf dem Rückweg fährt Knut wieder aus eigener Kraft. Floh sitzt auf seiner Schulter und erzählt von dem Krater, der mit jedem Mal ein bisschen tiefer wird. Über ihnen hängt die Erde am dunklen Himmel, blau und wunderschön. Juri winkt hinauf, falls dort gerade jemand herüberschaut.\n\nIn der Mondstation muss Oma Käthe noch ihren Bericht schreiben. „Roboter Knut steckte fest“, liest sie vor. Juri räuspert sich. Da streicht sie die letzten beiden Wörter durch und schreibt stattdessen: „Roboter Knut hielt fest.“\n\n„Und wir haben zusammen beide nach Hause gebracht“, sagt Juri stolz. Oma Käthe lächelt. „Ohne deine Augen hätte ich das nicht geschafft.“\n\nSpäter ist es ganz ruhig unter der Glaskuppel. Juri schaut noch einmal bei der Ladestation vorbei. Knut und Floh stehen nebeneinander und tanken Strom. Beide sind eingeschlafen. Aber Knuts Hand ist noch geschlossen, und darin liegt ein Ende von Flohs blauem Seil.\n\nDas andere Ende hat Floh.\n\nNur zur Sicherheit.";
 const STATIONS = [
   {
     "name": "Das letzte Bild",
@@ -168,7 +168,7 @@ const STATIONS = [
     "place": "Knut am Rand eines Kraters",
     "hintIcons": "🛞",
     "hint": "Alle Räder stehen frei auf festem Fels.",
-    "intro": "„Knut!“, ruft Juri. Der große Roboter steht ganz allein am Rand eines gewaltigen Mondkraters. Er bewegt sich nicht, und sein rotes Licht blinkt. Oma Käthe hält mit dem Mondkäfer auf festem Untergrund in sicherem Abstand an.\n\n„Na also, tief im Staub versunken, stimmt’s?“, fragt sie von ihrem Platz am Steuer.\n\nJuri betrachtet Knuts Räder. Dann schaut er genauer hin. Wie stehen sie da?",
+    "intro": "„Knut!“, ruft Juri. Der große Roboter steht ganz allein am Rand eines gewaltigen Mondkraters. Er bewegt sich nicht, und sein rotes Licht blinkt. Oma Käthe hält mit dem Mondkäfer auf festem Untergrund in sicherem Abstand an.\n\n„Na also, tief im Staub versunken, stimmt’s?“, fragt sie, ohne von ihren Anzeigen aufzuschauen.\n\nJuri betrachtet Knuts Räder. Dann schaut er genauer hin. Wie stehen sie da?",
     "childPrompt": "Wie stehen Knuts Räder?",
     "adultPrompt": "Wie stehen Knuts Räder?",
     "adultOptions": [
@@ -216,7 +216,7 @@ const STATIONS = [
   {
     "name": "Die andere Seite",
     "emblem": "🪢",
-    "place": "Knuts Greifer über dem Kraterrand",
+    "place": "Knuts Hand über dem Kraterrand",
     "hintIcons": "🔵",
     "hint": "Knut hält ein straffes blaues Seil.",
     "intro": "Jetzt steht der Mondkäfer so, dass Juri Knuts anderen Arm sehen kann. Knut streckt ihn über den Kraterrand und hält etwas in seiner Roboterhand fest. Es führt hinunter in die Tiefe. Knut bewegt seinen Arm nicht, nicht einmal ein winziges Stück.\n\nWas hält er da fest?",
@@ -319,7 +319,7 @@ const ADULT_HELP = [
   "Welche zweite Spur entdeckst du direkt neben der breiten?",
   "Welche Farbe hat der Streifen vor dem Mondkäfer?",
   "Siehst du alle Räder auf dem Fels?",
-  "Welche Farbe hat das Seil in Knuts Greifer?",
+  "Welche Farbe hat das Seil in Knuts Hand?",
   "Schau auf den Gegenstand mit der roten Kugel."
 ];
 const LISTEN_HELP = [
@@ -373,7 +373,7 @@ function homeView(){
  return `<section class="home">
    <div class="home-art"><img alt="Juri und Oma Käthe im Mondkäfer, ein großer Mondroboter auf der Mondoberfläche" src="assets/mond-cover.webp"><div class="art-caption">Gemeinsam durch das Mondabenteuer.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Kollektion 1 · Abenteuer 03 · Testversion 0.2</div>
+    <div class="eyebrow">Kollektion 1 · Abenteuer 03 · Testversion 0.3</div>
     <h1>Rettungsmission auf dem Mond</h1>
     <p class="lead">Knut meldet sich nicht mehr! Findet gemeinsam heraus, was auf dem Mond passiert ist, und helft ihm sicher nach Hause.</p>
     <div class="chips"><span>2 Spieler</span><span>6–7 Jahre + Erwachsene</span><span>ca. 20–35 Min.</span></div>

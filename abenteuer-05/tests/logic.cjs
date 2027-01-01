@@ -47,7 +47,7 @@ for(let i=0;i<6;i++){
 for(const role of ["kind","oma"]){run(`navigate('${role}',7)`);has('Die Rettungsmission ist gelungen!');has('Euer Mond-Gruß');has('Wenn ihr Lust habt');}
 run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(const role of ["kind","oma"]){run(`navigate('${role}',0)`);has('id="begin"');has('Die Geschichte beginnt');}run('navigate(null)');has('Ich bin das Kind');
 
-const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v02.md"),"utf8");
+const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v03.md"),"utf8");
 const sections=md.split(/^#{2,3} .*\n\n/gm).slice(1).map(s=>s.trim()).filter(Boolean);
 assert.deepEqual(sections,Array.from(run("[PROLOG,...STATIONS.flatMap(s=>[s.intro,s.storyHint,s.success]),END_STORY]")));
 assert.equal(sections.length,20);
@@ -78,3 +78,8 @@ run("navigate('kind',5);heard=true;render()");has("sequence-options");has("Kranh
 run("choose(0,{classList:{add(){}},setAttribute(){}})");assert.equal(run("picked.length"),1);assert.equal(run("solved"),false);
 run("choose(2,{})");lacks('id="next"');run("choose(0,{})");has('id="next"');
 console.log("PASS: Muster, falsche Reihenfolge, dreiteilige Hörlösung, Logik und Mond-Assets.");
+
+assert.match(run("STATIONS[3].intro"),/ohne von ihren Anzeigen aufzuschauen/);
+assert.match(run("END_STORY"),/Knuts Hand ist noch geschlossen/);
+assert.doesNotMatch(html,/Knuts Greifer/);
+console.log("PASS: letzte Anschluss- und Sprachkorrekturen V0.3");
