@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f1e9">
+  <meta name="description" content="Nochmal, Oma! Ein gemeinsames, liebevoll gestaltetes Browser-Abenteuer für Großeltern und Enkelkind.">
+  <title>Nochmal, Oma! – Der kleine Dino sucht seine Mama</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%234b795b'/%3E%3Ctext x='32' y='45' font-size='42' text-anchor='middle'%3E%F0%9F%90%89%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/dino-cover.webp" as="image">
+  <link rel="stylesheet" href="style.css?v=010">
+  <script defer src="spiel.js?v=010"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Nochmal, Oma! Startseite">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>Nochmal, <em>Oma!</em></span>
+    </a>
+    <div class="header-right">
+      <span class="preview-label">Testversion 0.1</span>
+      <button class="plain-button" id="home-button" hidden>Startseite</button>
+    </div>
+  </header>
+  <main id="app" class="app"></main>
+  <footer class="footer">
+    <span>Nochmal, Oma! · Gemeinsam ist es magisch.</span>
+    <button class="footer-link" id="about-button">Über die Testversion</button>
+  </footer>
+  <dialog id="about-dialog">
+    <div class="dialog-body">
+      <h2>Über diese Testversion</h2>
+      <p>Dieses für die Entwicklungsphase kostenlos zugängliche Abenteuer (Version 0.1) ist für ein Kind und eine vertraute erwachsene Person gedacht. Es ist noch nicht mit Familien erprobt. Es benötigt kein Konto und keinen Zugriff auf Kamera oder Mikrofon.</p>
+      <p>Das Spiel selbst speichert keine persönlichen Angaben oder Aufnahmen und verwendet kein Tracking. Der Webhost erhält beim Aufruf übliche technische Verbindungsdaten. Eure Telefon- oder Videotelefonie läuft außerhalb dieser Seite und unterliegt dem jeweiligen Anbieter.</p>
+      <p>Diese Testfassung ist ohne Spielstand-Synchronisierung. Auf beiden Geräten seht ihr die gleiche Stationsnummer. Sprecht euch ab, bevor ihr weitergeht.</p>
+      <form method="dialog"><button class="primary" type="submit">Verstanden</button></form>
+    </div>
+  </dialog>
+  <noscript><p>Für dieses Abenteuer muss JavaScript im Browser eingeschaltet sein.</p></noscript>
+</body>
+</html>
