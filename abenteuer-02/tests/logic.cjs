@@ -67,3 +67,14 @@ assert.match(run('PROLOG'),/Bong, bong, bong!/);
 assert.match(run('STATIONS[1].success'),/Lass den Keil stecken, bis du dreimal das Pfannkuchen-Klopfen hörst/);
 assert.match(run('END_STORY'),/Bong, bong, bong!.*zieht den Holzkeil unter dem Rad hervor.*kurbelt/s);
 console.log('PASS: Schalhindernis und Licht-Rückkehr, vorbereiteter Signalruf und gelöster Holzkeil.');
+// V0.3.1: exactly the three jointly agreed story fixes, and markdown/playable text parity.
+assert.match(run('STATIONS[0].storyHint'),/Ich dachte, Ole wäre längst zu Hause und ich hätte das Klopfen überhört\./);
+assert.match(run('STATIONS[2].storyHint'),/Sie lächelt und zeigt auf ihren Schal\./);
+assert.doesNotMatch(run('STATIONS[2].storyHint'),/hält den Schal.*hoch/);
+assert.match(run('STATIONS[5].storyHint'),/Das Licht war rund und hell, genau wie der Ring um Mamas Auge\. Du hast gedacht, das wäre deine Mama!/);
+const md=fs.readFileSync(require('node:path').join(__dirname,'../geschichte-v031.md'),'utf8');
+const readAloud=md.split(/^#{2,3} .*\n\n/gm).slice(1).map(s=>s.trim()).filter(Boolean);
+const inGame=run('[PROLOG,...STATIONS.flatMap(s=>[s.intro,s.storyHint,s.success]),END_STORY]');
+assert.equal(readAloud.length,20);
+assert.deepEqual(readAloud,Array.from(inGame));
+console.log('PASS: alle drei Feinschliff-Korrekturen und vollständige Übereinstimmung von Spiel- und Vorlesetext.');
