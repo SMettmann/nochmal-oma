@@ -60,3 +60,10 @@ assert.match(run('STATIONS[1].storyHint'),/Mmmh\?/);
 assert.match(run('STATIONS[2].success'),/Mmmmh/);
 assert.match(run('STATIONS[5].success'),/blinzelt/);
 console.log('PASS: natürliche Lösungshinweise, vorbereitetes Walruf-Motiv und nicht vorweggenommene Auflösung.');
+// V0.3: Ursache und Auflösung des Schalhindernisses; vorher eingeführtes Heimkehrsignal.
+assert.match(run('STATIONS[2].intro'),/hält das Licht auf/);
+assert.match(run('STATIONS[2].success'),/Da ist sie wieder, die goldene Straße/);
+assert.match(run('PROLOG'),/Bong, bong, bong!/);
+assert.match(run('STATIONS[1].success'),/Lass den Keil stecken, bis du dreimal das Pfannkuchen-Klopfen hörst/);
+assert.match(run('END_STORY'),/Bong, bong, bong!.*zieht den Holzkeil unter dem Rad hervor.*kurbelt/s);
+console.log('PASS: Schalhindernis und Licht-Rückkehr, vorbereiteter Signalruf und gelöster Holzkeil.');
