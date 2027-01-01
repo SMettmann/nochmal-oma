@@ -194,7 +194,6 @@ dialog::backdrop { background:#27382c90; }
 .prolog, .role-guide { display:grid; gap:9px; padding:16px; border-radius:17px; background:#f6eed9; }
 .prolog>span { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.09em; color:#90703f; }
 .prolog p,.role-guide p {font-size:15px;line-height:1.55;}
-.prolog .secondary {justify-self:start;}
 .role-guide {background:#e8efe2;}
 .role-guide ol {margin:0;padding-left:23px;display:grid;gap:8px;font-size:15px;}
 .role-guide li b {color:#315c41;}
@@ -218,7 +217,6 @@ dialog::backdrop { background:#27382c90; }
 .mumpf-reveal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease;}
 .swirl{position:relative;z-index:1;transition:opacity .5s ease;}
 .end-story{display:grid;gap:16px;max-width:620px;text-align:left;background:#f6eed9;border-radius:19px;padding:18px 22px;line-height:1.65;font-size:17px;}
-.end-story .secondary{justify-self:center;}
 .end-quote{font-family:Georgia,serif;font-size:24px;color:var(--forest-dark);font-weight:700;}
 @media (max-width:740px) {
   .child-stage .story-panel {grid-template-columns:1fr; overflow:hidden;}
@@ -239,8 +237,6 @@ dialog::backdrop { background:#27382c90; }
 .reading-heading {display:flex;align-items:center;gap:8px;color:#8f6935;font-size:13px;font-weight:800;}
 .reading-heading span {font-size:20px;}
 .reading-text {font-family:Georgia,'Times New Roman',serif;font-size:clamp(19px,2.2vw,24px);line-height:1.55;color:#302d22;margin:0;}
-.read-inline {justify-self:start;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:#856337;font-weight:650;font-size:13px;padding:8px 0;}
-.read-inline:hover {text-decoration:underline;}
 .reader-controls,.private-solution {display:grid;gap:10px;padding:15px;background:#edf3e6;border:1px solid #c9dbc6;border-radius:15px;color:#284f38;min-width:0;}
 .reader-label {font-size:12px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;color:#315d3d;}
 .reader-controls p,.private-solution p {font-size:14px;line-height:1.5;margin:0;}

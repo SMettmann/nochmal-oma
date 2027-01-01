@@ -87,7 +87,6 @@ const about=document.querySelector('#about-dialog');
 let role=null, step=0;
 let picked=[], errors=0, hint=0, solved=false, busy=false, heard=false, confirmed=false;
 let feedback='';
-let speechMsg=null;
 let page='home';
 let copyReset=0;
 const e=(v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -110,16 +109,9 @@ function url(r, s){
 }
 function resetLogic(){picked=[];errors=0;hint=0;solved=false;busy=false;heard=false;confirmed=false;feedback='';}
 function navigate(r,s=0,replace=false){
- if(window.speechSynthesis) window.speechSynthesis.cancel();
  const dest=url(r,s);
  (replace?history.replaceState:history.pushState).call(history,{},'',dest);
  params();resetLogic();render(true);
-}
-function speak(text){
- if(!('speechSynthesis' in window)) {feedback='Vorlesen ist in diesem Browser nicht verfügbar. Dein Mitspieler kann dir den Text vorlesen.';render();return;}
- speechSynthesis.cancel();
- speechMsg=new SpeechSynthesisUtterance(text);speechMsg.lang='de-DE';speechMsg.rate=.9;
- speechSynthesis.speak(speechMsg);
 }
 function copyLink(button,r){
  const v=url(r,0);
@@ -131,7 +123,7 @@ function homeView(){
  return `<section class="home">
    <div class="home-art"><img alt="Mumpf, ein freundlicher kleiner grüner Drache, in einer sonnigen Märchenhöhle" src="assets/mumpf-cover.webp"><div class="art-caption">Ein Abenteuer. Zwei Menschen. Ein Familiengruß.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Abenteuer 01 · Testversion 0.3</div>
+    <div class="eyebrow">Abenteuer 01 · Testversion 0.3.1</div>
     <h1>Der verschwundene Drache</h1>
     <p class="lead">Ein kleiner Drache ist verschwunden. Folgt seiner Spur durch den Zauberwald und findet heraus, was ihm passiert ist!</p>
     <div class="chips"><span>2 Spieler</span><span>4–7 Jahre + Erwachsene</span><span>ca. 15–25 Min.</span></div>
@@ -155,7 +147,7 @@ function introView(){
    <div class="intro-body">
     <span class="role-pill">${adult?'📖 Drachenbuch':'🧭 Entdecker'}</span>
     <h1>${adult?'Du hast das Drachenbuch!':'Du bist Mumpfs Entdecker!'}</h1>
-    <div class="prolog reading-card"><span class="reading-heading">${adult?'📖 Laut vorlesen · Die Geschichte beginnt':'📖 Die Geschichte beginnt'}</span><p class="reading-text">${e(PROLOG)}</p><button class="secondary" id="read-intro">🔊 Geschichte vorlesen</button></div>
+    <div class="prolog reading-card"><span class="reading-heading">${adult?'📖 Laut vorlesen · Die Geschichte beginnt':'📖 Die Geschichte beginnt'}</span><p class="reading-text">${e(PROLOG)}</p></div>
     <div class="role-guide"><strong>${adult?'Deine Rolle: Erzählerin oder Erzähler':'Deine Rolle: Entdeckerin oder Entdecker'}</strong><ol><li>📖 <b>Vorlesen:</b> Oma oder Opa liest die Geschichte vor. Das Kind beschreibt, was es sieht.</li><li>👂 <b>Zuhören:</b> Oma oder Opa wählt im Drachenbuch das passende Bild und liest weiter. Die Lösung steckt in der Geschichte.</li><li>✨ <b>Entdecken:</b> Das Kind öffnet die Auswahlbilder und löst die Aufgabe. Danach geht die Geschichte weiter.</li></ol>${adult?'<p><b>Merke:</b> Lies nur die cremefarbenen Geschichtentexte laut. Die grünen Hinweise und die Knöpfe sind nur für dich.</p>':'<p>Hör gut zu – die Geschichte verrät dir, welches Bild du auswählen musst!</p>'}</div>
     <div class="invite"><strong>${adult?'Link für das Kind':'Link für Oma oder Opa'}</strong><p>Schickt diesen Link an den Mitspieler, wenn er noch nicht dabei ist. Ein Telefonanruf mit Lautsprecher reicht – Video ist nicht nötig.</p><button class="secondary copy-link" data-copy="${adult?'kind':'oma'}">Link kopieren</button></div>
     <p class="dialogue">Ihr startet auf beiden Geräten bei Station 1. Sprecht euch vor „Weiter“ ab – die Geräte synchronisieren sich nicht automatisch.</p>
@@ -172,18 +164,12 @@ function renderOption(opt,i){
  return `<button class="option${isPicked?' picked':''}${highlight?' hint':''}" data-choice="${i}" ${solved||isPicked?'disabled':''} aria-label="${e(opt.label)}"><span class="symbol" aria-hidden="true">${e(opt.symbol)}</span><span class="opt-text">${e(opt.label)}</span></button>`;
 }
 function taleCard(text, part, adult){
- return `<article class="reading-card" aria-label="Geschichte"><div class="reading-heading"><span aria-hidden="true">📖</span><strong>${adult?'Laut vorlesen':'Die Geschichte'} · ${part}</strong></div><p class="reading-text">${e(text)}</p><button class="read-inline" id="read" type="button">🔊 Diesen Abschnitt anhören</button></article>`;
+ return `<article class="reading-card" aria-label="Geschichte"><div class="reading-heading"><span aria-hidden="true">📖</span><strong>${adult?'Laut vorlesen':'Die Geschichte'} · ${part}</strong></div><p class="reading-text">${e(text)}</p></article>`;
 }
 function pastStory(s, hasHint){
  return `<details class="past-story"><summary>Den bisherigen Kapiteltext noch einmal lesen</summary><p>${e(s.intro)}</p>${hasHint?`<p>${e(s.storyHint)}</p>`:''}</details>`;
 }
 function chapterDone(){return role==='oma'?confirmed:solved;}
-function currentStory(){
- const s=STATIONS[step-1];
- if(chapterDone())return s.success;
- if(role==='oma'&&solved)return s.storyHint;
- return s.intro;
-}
 function gameView(){
  const s=STATIONS[step-1], adult=role==='oma', options=adult?s.adultOptions:s.childOptions, done=chapterDone();
  const progress=STATIONS.map((_,i)=>`<span class="dot ${i+1<step?'done':i+1===step?'active':''}"></span>`).join('');
@@ -195,7 +181,7 @@ function gameView(){
  const seq=!adult&&s.childCorrect.length>1?`<div class="sequence" aria-label="${picked.length} von ${s.childCorrect.length} gewählt">Reihenfolge ${s.childCorrect.map((_,i)=>`<span class="seq-slot ${picked[i]!==undefined?'filled':''}">${picked[i]!==undefined?e(options[picked[i]].symbol):i+1}</span>`).join('')}</div>`:'';
  let body='';
  if(done){
-   body=`${pastStory(s,true)}${taleCard(s.success,'3 · Weiter geht’s',adult)}<div class="reader-controls"><span class="reader-label">${adult?'Nur für dich · Nicht vorlesen':'Gemeinsam weiter'}</span><p>${adult?'Lies den letzten Absatz vor. Geht erst weiter, wenn ihr beide bereit seid.':'Hör dir das Ende des Kapitels an. Sprecht euch ab, bevor ihr weitergeht.'}</p>${s.token?`<div class="earned-token">${e(s.token)} ${e(s.tokenName)}</div>`:''}<button class="primary" id="next">${step===6?'Gemeinsam zum Finale':'Beide bereit? Weiter →'}</button></div>`;
+   body=`${pastStory(s,true)}${taleCard(s.success,'3 · Weiter geht’s',adult)}<div class="reader-controls"><span class="reader-label">${adult?'Nur für dich · Nicht vorlesen':'Gemeinsam weiter'}</span><p>${adult?'Lies den letzten Absatz vor. Geht erst weiter, wenn ihr beide bereit seid.':'Hör zu, während Oma oder Opa das Kapitel zu Ende erzählt. Sprecht euch ab, bevor ihr weitergeht.'}</p>${s.token?`<div class="earned-token">${e(s.token)} ${e(s.tokenName)}</div>`:''}<button class="primary" id="next">${step===6?'Gemeinsam zum Finale':'Beide bereit? Weiter →'}</button></div>`;
  }else if(adult&&solved){
    const answer=s.childCorrect.map(i=>s.childOptions[i]);
    body=`${pastStory(s,false)}${taleCard(s.storyHint,'2 · Die Spur',true)}
@@ -220,7 +206,7 @@ function gameView(){
  </div></section>`;
 }
 function endView(){
- return `<section class="end"><img src="assets/mumpf-cover.webp" alt="Mumpf ist wieder sichtbar"><div class="end-body"><div class="eyebrow">Alles ist wieder gut</div><h1>Mumpf ist wieder da!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p><button class="secondary" id="read-end">🔊 Ende vorlesen</button></div><div class="family-emblems" aria-label="Bewegung, Geräusch, Quatschwort">✋ 👂 💬</div><p>Macht noch einmal euren eigenen Familiengruß. Auch aus der Ferne gehört dieser Moment euch.</p><p class="end-quote">Wer gegrüßt wird, ist nie ganz allein.</p><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button></div><p class="lead" style="font-size:14px">Danke, dass ihr unser erstes Abenteuer testet!</p></div></section>`;
+ return `<section class="end"><img src="assets/mumpf-cover.webp" alt="Mumpf ist wieder sichtbar"><div class="end-body"><div class="eyebrow">Alles ist wieder gut</div><h1>Mumpf ist wieder da!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="family-emblems" aria-label="Bewegung, Geräusch, Quatschwort">✋ 👂 💬</div><p>Macht noch einmal euren eigenen Familiengruß. Auch aus der Ferne gehört dieser Moment euch.</p><p class="end-quote">Wer gegrüßt wird, ist nie ganz allein.</p><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button></div><p class="lead" style="font-size:14px">Danke, dass ihr unser erstes Abenteuer testet!</p></div></section>`;
 }
 function render(scroll=false){
  home.hidden=page==='home';
@@ -229,7 +215,6 @@ function render(scroll=false){
  app.querySelectorAll('a[data-role]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();navigate(a.dataset.role,0);}));
  app.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyLink(b,b.dataset.copy)));
  const on=(id,fn)=>{const a=document.querySelector('#'+id);if(a)a.addEventListener('click',fn)};
- on('read-intro',()=>speak(PROLOG));on('read-end',()=>speak(END_STORY));
  on('heard',()=>{heard=true;hint=0;feedback='';render();app.querySelector('.child-challenge')?.scrollIntoView({block:'nearest',behavior:'smooth'});app.querySelector('[data-choice]')?.focus();});
  on('confirm-child',()=>{if(role==='oma'&&solved&&!confirmed){confirmed=true;feedback='';render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});}});
  on('begin',()=>navigate(role,1));on('back-home',()=>navigate(null));on('return',()=>navigate(null));on('again',()=>navigate(role,1));
@@ -239,7 +224,6 @@ function render(scroll=false){
    feedback=role==='kind'&&!heard?'Schaut gemeinsam auf das Bild und hört der Geschichte zu.':hint===1?(role==='oma'?'Bitte dein Kind, das Bild noch einmal zu beschreiben.':'Bitte Oma oder Opa, den Abschnitt noch einmal vorzulesen.'):'Schau auf die goldene Markierung. Gemeinsam schafft ihr das!';
    render();
  });
- on('read',()=>speak(currentStory()));
  app.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.choice),b)));
 }
 function choose(index,button){

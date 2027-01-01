@@ -7,7 +7,12 @@ let location={href:'https://example.test/nochmal-oma/',search:''};
 function goto(u){location.href=u;location.search=new URL(u).search;}
 let ctx=vm.createContext({document:{querySelector:pick},window:{addEventListener(){},scrollTo(){}},history:{pushState(_,__,u){goto(u)},replaceState(_,__,u){goto(u)}},location,URL,URLSearchParams,setTimeout:f=>f(),clearTimeout(){},navigator:{},console});
 vm.runInContext(html,ctx);const run=code=>vm.runInContext(code,ctx);
-const view=()=>pick('#app').innerHTML;
+const view=()=>{
+ const body=pick('#app').innerHTML;
+ assert.doesNotMatch(body,/id="(?:read|read-intro|read-end)"|🔊|Diesen Abschnitt anhören/);
+ return body;
+};
+assert.doesNotMatch(html,/speechSynthesis|SpeechSynthesisUtterance|function speak\(/);
 const has=(t)=>assert.ok(view().includes(t),'Expected '+t);
 const lacks=(t)=>assert.ok(!view().includes(t),'Unexpected '+t);
 assert.match(view(),/Der verschwundene Drache/);
@@ -17,7 +22,7 @@ for(let i=0;i<6;i++){
  for(const [role,answer] of [['kind',child[i]],['oma',[adult[i]]]]){
   run(`navigate('${role}',${i+1})`);assert.equal(run('solved'),false);assert.equal(run('confirmed'),false);assert.equal(run('chapterDone()'),false);
   lacks('id="next"');has(intro);lacks(clue);lacks(ending);lacks('class="private-solution"');
-  assert.equal(run('e(currentStory())'),intro);
+  has('<p class="reading-text">'+intro+'</p>');
   if(role==='kind'){
     has('Jetzt lösen');lacks('data-choice=');
     run(`choose(${answer[0]}, {})`);assert.equal(run('picked.length'),0);
@@ -30,13 +35,13 @@ for(let i=0;i<6;i++){
   if(role==='oma'){
     assert.equal(run('chapterDone()'),false);has('id="confirm-child"');has('class="private-solution"');has(clue);lacks(ending);lacks('id="next"');
     for(const a of child[i])has(run(`e(STATIONS[${i}].childOptions[${a}].label)`));
-    assert.equal(run('e(currentStory())'),clue);
+    has('<p class="reading-text">'+clue+'</p>');
     run('confirmed=true;render()');lacks('id="confirm-child"');lacks('class="private-solution"');
   } else {lacks('class="private-solution"');lacks('id="confirm-child"');}
-  assert.equal(run('chapterDone()'),true);has('id="next"');has(ending);has(clue);assert.equal(run('e(currentStory())'),ending);
+  assert.equal(run('chapterDone()'),true);has('id="next"');has(ending);has(clue);has('<p class="reading-text">'+ending+'</p>');
  }
  console.log('Kapitel '+(i+1)+': gemeinsamer Einstieg, Hinweis bleibt geheim, Lösung, Lesestufen, Fehlerhilfe & Weiter-Sperre OK');
 }
 run("navigate('kind',7)");has('Mumpf ist wieder da!');run("navigate('oma',7)");has('Mumpf ist wieder da!');
-run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);run("navigate('kind',0)");has('id="begin"');has('Die Geschichte beginnt');run('navigate(null)');has('Ich bin das Kind');
+run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(const role of ["kind","oma"]){run(`navigate('${role}',0)`);has('id="begin"');has('Die Geschichte beginnt');}run('navigate(null)');has('Ich bin das Kind');
 console.log('PASS: alle 6 Kapitel, 12 Rollen-Kapitel-Kombinationen und Finale. Browserlayout und reale Gespräche benötigen getrennte Praxistests.');

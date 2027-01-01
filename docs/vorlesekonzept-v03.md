@@ -17,3 +17,7 @@ Keine automatische Geräte-Synchronisierung: Beide müssen sich vor dem Weiterge
 `node tests/logic.cjs` prüft alle sechs Kapitel in beiden Rollen, denselben Einstieg, Hint-Vertraulichkeit im Interface vor der Lösung, falsche Eingaben und Hilfe, mehrteilige Reihenfolgen, manuelle Bestätigung, Weiter-Sperre und Finale.
 
 Reale Tests zu zweit (inkl. Verständlichkeit, Geräte-/Browserunterschiede und Vorlesen) bleiben offen.
+
+## V0.3.1 – Persönliches Vorlesen
+
+Nach Svens Test der V0.3 entfällt die automatische Sprachausgabe vollständig. In beiden Rollen und allen Kapiteln, einschließlich Prolog und Finale, werden nur die menschlich vorgelesenen Texte angezeigt. Kein Vorleseknopf, keine Sprachsynthese. Die persönliche Stimme ist Teil des gemeinsamen Erlebnisses. Der Logiktest prüft zusätzlich, dass die Sprachausgabe in keiner Ansicht angeboten wird.
