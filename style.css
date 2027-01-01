@@ -47,7 +47,8 @@ h3 { font-size:19px; line-height:1.3; }
 .home-art img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
 .home-art::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 58%,#253b2d8c); pointer-events:none; }
 .art-caption { position:absolute; bottom:22px; left:23px; right:22px; z-index:1; color:#fffce8; font-size:14px; font-weight:700; text-shadow:0 1px 5px #253b2d; }
-.home-content { padding:clamp(24px,4vw,46px); display:flex; flex-direction:column; gap:17px; }
+.home-content { padding:clamp(24px,4vw,46px); display:flex; flex-direction:column; gap:17px; min-width:0; container-type:inline-size; }
+.home-content h1 { font-size:clamp(28px,4vw,48px); font-size:clamp(24px,11.5cqi,54px); overflow-wrap:anywhere; text-wrap:balance; }
 .chips { display:flex; gap:8px; flex-wrap:wrap; }
 .chips span { font-size:13px; font-weight:700; background:#eee9da; border-radius:50px; padding:7px 11px; }
 .role-buttons { display:grid; gap:10px; }
@@ -152,7 +153,6 @@ dialog::backdrop { background:#27382c90; }
   .home {grid-template-columns:1fr; border-radius:23px;}
   .home-art { min-height:0; aspect-ratio:1.55; }
   .home-content { padding:22px;gap:13px; }
-  .home-content h1 {font-size:40px;}
   .home .lead { font-size:17px; }
   .how {padding:15px;}
   .how-steps {grid-template-columns:1fr;gap:9px;}
