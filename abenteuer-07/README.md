@@ -1,8 +1,10 @@
-# Das Geheimnis der Pirateninsel – V0.4
+# Das Geheimnis der Pirateninsel – V0.5
 
 Kollektion 1 · Abenteuer 05. Für Kinder 6–7 Jahre und eine vertraute erwachsene Person; geschätzte Spieldauer 25–35 Minuten. Sechs Kapitel, zwölf kooperative Aufgaben, Prolog und Finale.
 
-V0.4: Nach gemeinsamer Gegenprüfung mit Claude wurden das Piratengerücht, die Rolle der Rätselkarte, die sieben Sommer und Emils Hoffnung klarer gefasst. Die Auflösung ist gestrafft, Wilma zieht selbst, das Schlussbild zeigt ausschließlich Schiffsspielfiguren. Der Goldhinweis am Türschloss funktioniert auch bei einer falsch begonnenen Eingabe und erhält den richtig eingestellten Teil. Neustarts beginnen beim Prolog. Alle Antwortbilder werden vorab geladen und dekodiert.
+V0.5: Nach vollständiger Prüfung mit Claude wurden das Halstuch als Spur, Mats' Fernrohr-Geste, Emils Boot, die siebenjährige Trennung und Emils Reaktion auf Wilmas Rückkehr überarbeitet. Der Erzählfluss wurde geglättet und die drei Anlegewege auf der Karte verlaufen nun ohne Überdeckung. Alle Rollen-, Kapitel- und Einladungslinks tragen den Stand 050, damit Browser auch bei einem erneuten Aufruf die aktuelle Fassung abrufen.
+
+V0.4: Wilma gewinnt selbst; die Auflösung und das Schlussbild wurden verbessert. Der Goldhinweis am Türschloss erhält bei Teilfehlern den richtigen Beginn. Neustarts beginnen beim Prolog. Alle Antwortbilder werden vorab geladen und dekodiert.
 
 Keine KI-Stimme, keine Accounts, kein Mikrofon, keine Live-Synchronisation. Auf beiden Geräten dieselbe Kapitelnummer absprechen. Die Testversion ist kostenlos; kein Bezahlvorgang. Familienfeedback steht noch aus.
 

@@ -62,7 +62,7 @@ for(let i=0;i<6;i++){
 for(const role of ["kind","oma"]){run(`navigate('${role}',7)`);has('Das Geheimnis ist gelüftet!');has('Euer Piratengruß');has('Wenn ihr Lust habt');}
 run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(const role of ["kind","oma"]){run(`navigate('${role}',0)`);has('id="begin"');has('Die Geschichte beginnt');}run('navigate(null)');has('Ich bin das Kind');
 
-const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v04.md"),"utf8");
+const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v05.md"),"utf8");
 const sections=md.split(/^#{2,3} .*\n\n/gm).slice(1).map(s=>s.trim()).filter(Boolean);
 assert.deepEqual(sections,Array.from(run("[PROLOG,...STATIONS.flatMap(s=>[s.intro,s.storyHint,s.success]),END_STORY]")));
 assert.equal(sections.length,20);
@@ -122,3 +122,13 @@ for(const prefix of [[],[0],[1],[2],[1,0],[1,2],[0,2],[2,1],[1,2,0],[1,0,2],[0,1
 }
 run("navigate('kind',7)");pick('#again').listeners.click();assert.equal(run('step'),0);has('Die Geschichte beginnt');
 console.log('PASS: Hilfe bei allen möglichen Code-Teileingaben; Neustart beginnt im Prolog.');
+
+// The current release stays in role, chapter, restart and invitation URLs.
+for(const role of ["kind","oma"]){for(const chapter of [0,1,6,7]){run(`navigate('${role}',${chapter})`);assert.equal(new URL(location.href).searchParams.get('v'),'050');assert.equal(new URL(run(`url('${role}',0)`)).searchParams.get('v'),'050');}}
+run('navigate(null)');assert.equal(new URL(location.href).searchParams.get('v'),'050');assert.match(view(),/Testversion 0\.5/);
+assert.match(run('STATIONS[0].storyHint'),/Woher kennt Uroma denn die Zeichen der Piraten/);
+assert.match(run('STATIONS[0].success'),/kleines blaues Boot/);
+assert.match(run('STATIONS[5].success'),/Farbeimer ab.*Wilma ist hier/s);
+assert.match(run('END_STORY'),/in seinem blauen Boot/);
+assert.match(run('PROLOG'),/Fernrohr/);
+console.log('PASS: V0.5 Versionslinks, Halstuch, Emils Boot und Wiedersehensmoment.');

@@ -1,7 +1,7 @@
 'use strict';
 // Original cooperative adventure – no accounts, tracking or live sync.
-const PROLOG = "Vor dem Hafen liegt eine kleine Insel. Dort sollen früher zwei Piraten einen Schatz versteckt haben: Käpt'n Donnerbart und die Rote Welle. Die beiden konnten sich überhaupt nicht leiden, erzählen die Leute im Hafen. Immer wenn ihre Boote vor der Insel lagen, hörte man ein gewaltiges Donnern. „Jetzt streiten sie schon wieder!“ Seit sieben Sommern aber ist es still. Und den Schatz hat noch nie jemand gesehen.\n\nMats ist sieben. Er macht mit seiner Tante Jette Ferien bei Uroma Wilma. Die beiden haben Wilma überredet, endlich wieder in ihr altes Sommerhaus am Meer zu fahren. Am liebsten sitzt Wilma am Fenster und spielt mit Muscheln auf einem selbst gezeichneten Spielfeld. Um den Hals trägt sie ein kleines rotes Holzschiff an einer Schnur. Früher ist sie oft zum Angeln hinausgefahren. Einen Fisch hat sie nie mitgebracht.\n\n„Meinst du, auf der Pirateninsel liegt noch ein Schatz?“, fragt Mats eines Morgens.\n\nWilma dreht ihr Schiffchen zwischen den Fingern und lächelt. „Wer weiß?“\n\nIn der Nacht hat ein Sturm die Wellen bis hoch an den Strand geworfen. Jetzt ist das Meer wieder ruhig. Beim Spaziergang entdeckt Mats eine grüne Flasche mit Korken. Am Glas kleben Algen und festgewachsene Muschelschalen. Darin steckt ein zusammengerolltes Papier.\n\n„Eine echte Flaschenpost!“, ruft Mats. „Vielleicht ist das eine Schatzkarte!“";
-const END_STORY = "Emil fährt mit Mats und Jette zurück zum Hafen. Er hält das Brettspiel fest, damit die Schiffe nicht verrutschen.\n\nWilma steht am Fenster. „Ich habe vorhin den Gong gehört“, sagt sie leise. Dann erblickt sie Emil.\n\n„Du hast dir aber Zeit gelassen!“\n\n„Ich?“, lacht Emil. „Du warst doch dran!“\n\n„Ich habe bis zur Abreise auf deine Flasche gewartet! Danach wollte ich ohne unser Spiel nicht mehr herkommen.“\n\nMats stellt die alte Flasche auf den Tisch. „Der Sturm muss die Flasche zwischen den Felsen losgerissen haben.“\n\nWilma und Emil schauen einander an. Erst schüttelt Wilma den Kopf. Dann müssen die beiden lachen.\n\n„Sieben Jahre!“, ruft Emil. „Wegen einer Flasche!“\n\nWilma löst die Schnur von ihrem roten Schiffchen und setzt es neben den goldenen Anker. „Das habe ich immer mitgenommen, damit du nicht schummelst.“\n\n„Ich doch nicht!“, protestiert Emil.\n\nWilma schiebt ihr Schiff genau ein Feld weiter auf den Anker. „Gewonnen!“\n\nEmil starrt auf das Brett. „Du hättest schon vor sieben Jahren gewonnen!“\n\nMats und Jette prusten los. „Noch mal! Aber diesmal spielen wir alle mit“, ruft Mats.\n\n„Zwei gegen zwei!“, sagt Wilma und rückt die Stühle zurecht. „Und in Zukunft rufen wir an.“\n\nSeitdem hört man manchmal wieder ein lautes Wummmm von der Insel. „Jetzt streiten sie wieder!“, sagen die Leute im Hafen. Mats grinst. Er weiß genau, was das Donnern bedeutet: Das Spiel hat begonnen.";
+const PROLOG = "Vor dem Hafen liegt eine kleine Insel. Dort sollen früher zwei Piraten einen Schatz versteckt haben: Käpt'n Donnerbart und die Rote Welle. Die beiden konnten sich überhaupt nicht leiden, erzählen die Leute im Hafen. Immer wenn ihre Boote vor der Insel lagen, hörte man ein gewaltiges Donnern. „Jetzt streiten sie schon wieder!“ Seit sieben Sommern aber ist es still. Und den Schatz hat noch nie jemand gesehen.\n\nMats ist sieben. Er macht mit seiner Tante Jette Ferien bei Uroma Wilma. Die beiden haben Wilma überredet, endlich wieder in ihr altes Sommerhaus am Meer zu fahren. Am liebsten sitzt Wilma am Fenster und spielt mit Muscheln auf einem selbst gezeichneten Spielfeld. Um den Hals trägt sie ein kleines rotes Holzschiff an einer Schnur. Früher ist sie oft zum Angeln hinausgefahren. Einen Fisch hat sie nie mitgebracht.\n\n„Meinst du, auf der Pirateninsel liegt noch ein Schatz?“, fragt Mats eines Morgens.\n\nWilma dreht ihr Schiffchen zwischen den Fingern und lächelt. „Wer weiß?“\n\nIn der Nacht hat ein Sturm die Wellen bis hoch an den Strand geworfen. Jetzt ist das Meer wieder ruhig. Beim Spaziergang entdeckt Mats eine grüne Flasche mit Korken. Am Glas kleben Algen und festgewachsene Muschelschalen. Darin steckt ein zusammengerolltes Papier.\n\nMats formt mit der Hand ein Fernrohr. Das macht er immer, wenn etwas geheimnisvoll wird.\n\n„Eine echte Flaschenpost!“, ruft er. „Vielleicht ist das eine Schatzkarte!“";
+const END_STORY = "Emil fährt in seinem blauen Boot hinter Mats und Jette zurück zum Hafen. Dort trägt er das Brettspiel vorsichtig zum Sommerhaus, damit die Schiffe nicht verrutschen.\n\nWilma steht am Fenster. „Ich habe vorhin den Gong gehört“, sagt sie leise. Dann erblickt sie Emil.\n\n„Du hast dir aber Zeit gelassen!“\n\n„Ich?“, lacht Emil. „Du warst doch dran!“\n\n„Ich habe bis zur Abreise auf deine Flasche gewartet! Ich dachte, du wolltest nicht mehr mit mir spielen. Danach wollte ich nicht mehr herkommen.“\n\nMats stellt die alte Flasche auf den Tisch. „Bestimmt hat sie zwischen den Felsen festgesteckt, bis der Sturm kam.“\n\nWilma und Emil schauen einander an. Erst schüttelt Wilma den Kopf. Dann müssen die beiden lachen.\n\n„Sieben Jahre!“, ruft Emil. „Wegen einer Flasche!“\n\nWilma löst die Schnur von ihrem roten Schiffchen und setzt es neben den goldenen Anker. „Das habe ich immer mitgenommen, damit du nicht schummelst.“\n\n„Ich doch nicht!“, protestiert Emil.\n\nWilma schiebt ihr Schiff genau ein Feld weiter auf den Anker. „Gewonnen!“\n\nEmil starrt auf das Brett. „Du hättest schon vor sieben Jahren gewonnen!“\n\nMats und Jette prusten los. „Noch mal! Aber diesmal spielen wir alle mit“, ruft Mats.\n\n„Zwei gegen zwei!“, sagt Wilma und rückt die Stühle zurecht. „Und in Zukunft rufen wir an.“\n\nSeitdem hört man manchmal wieder ein lautes Wummmm von der Insel. „Jetzt streiten sie wieder!“, sagen die Leute im Hafen. Mats grinst. Er weiß genau, was das Donnern bedeutet: Das Spiel hat begonnen.";
 const STATIONS = [
   {
     "name": "Die Flaschenpost",
@@ -30,7 +30,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 1,
-    "storyHint": "„Wie ein Stiefel!“, ruft Mats.\n\n„Genau deshalb heißt sie Stiefelinsel“, sagt Jette. „Das ist die Insel aus den Piratengeschichten.“\n\nMats klappt den restlichen Teil der Karte auf. Drei Wege zur Küste sind darauf eingezeichnet, aber jeder führt zu einem anderen Zeichen.\n\nJette entdeckt die gleichen Zeichen auf ihrem Halstuch. „Das hat Wilma mir vor sieben Sommern geschenkt, als sie ihr Sommerhaus zum letzten Mal verlassen hat. Sie sagte, ich solle gut darauf aufpassen.“ Neben den Zeichen sind kleine Bilder gestickt. „Hier, die spitzen Felsen bedeuten, dass dort Steine aus dem Wasser ragen. Die große Welle warnt vor unruhigem Wasser. Und ein Anker gehört zu einem Platz, an dem Boote sicher anlegen können.“\n\nMats folgt mit dem Finger den drei Wegen auf seiner Karte. „Dann müssen wir nur den richtigen Weg finden!“",
+    "storyHint": "„Wie ein Stiefel!“, ruft Mats.\n\n„Genau deshalb heißt sie Stiefelinsel“, sagt Jette. „Das ist die Insel aus den Piratengeschichten.“\n\nMats klappt den restlichen Teil der Karte auf. Drei Wege zur Küste sind darauf eingezeichnet, aber jeder führt zu einem anderen Zeichen.\n\nJette entdeckt die gleichen Zeichen auf ihrem Halstuch. „Das hat Wilma mir vor sieben Sommern geschenkt, als sie ihr Sommerhaus zum letzten Mal verlassen hat. Sie sagte, ich solle gut darauf aufpassen.“\n\n„Woher kennt Uroma denn die Zeichen der Piraten?“, fragt Mats.\n\n„Das wüsste ich auch gern“, sagt Jette. Neben den Zeichen sind kleine Bilder gestickt. „Schau, die spitzen Felsen bedeuten, dass dort Steine aus dem Wasser ragen. Die große Welle warnt vor unruhigem Wasser. Und ein Anker gehört zu einem Platz, an dem Boote sicher anlegen können.“\n\nMats folgt mit dem Finger den drei Wegen auf seiner Karte. „Dann müssen wir nur den richtigen Weg finden!“",
     "childOptions": [
       {
         "symbol": "",
@@ -52,7 +52,7 @@ const STATIONS = [
       2
     ],
     "wrong": "Welches Zeichen verrät, wo Jette mit dem Boot sicher anlegen kann?",
-    "success": "„Zum Anker!“, freut sich Mats.\n\nJette faltet das Halstuch zusammen. „Mal sehen, welche Geheimzeichen wir noch entdecken!“\n\nJette kennt sich mit Booten aus. Weil das Meer wieder ruhig ist, beschließen sie, zur Insel zu fahren. „Die Flaschenpost zeigen wir Uroma nachher“, flüstert Mats. „Vielleicht finden wir einen Schatz!“\n\nZu Hause erzählen sie Wilma von ihrem geplanten Ausflug.\n\nWilma blickt lange zur Insel hinüber. „Wenn ihr am kleinen Steg anlegt, grüßt mir die Insel“, sagt sie leise. Mats wundert sich. Warum klingt Uroma auf einmal so traurig?\n\nJette steckt die Karte und die Flasche in ihre Tasche. Mit Schwimmwesten fahren sie zum kleinen Steg an der Ankerbucht. Dort macht Jette das Boot fest. Als sie gemeinsam an Land gehen, fragt sich Mats, was die Piraten wohl versteckt haben.",
+    "success": "„Zum Anker!“, freut sich Mats.\n\nJette faltet das Halstuch zusammen. „Mal sehen, welche Geheimzeichen wir noch entdecken!“\n\nJette kennt sich mit Booten aus. Weil das Meer wieder ruhig ist, beschließen sie, zur Insel zu fahren. „Die Flaschenpost zeigen wir Uroma nachher“, flüstert Mats. „Vielleicht finden wir einen Schatz!“\n\nZu Hause erzählen sie Wilma von ihrem geplanten Ausflug.\n\nWilma blickt lange zur Insel hinüber. „Wenn ihr am kleinen Steg anlegt, grüßt mir die Insel“, sagt sie leise. Mats wundert sich. Warum klingt Uroma auf einmal so traurig?\n\nJette steckt die Karte und die Flasche in ihre Tasche. Mit Schwimmwesten fahren sie zum kleinen Steg an der Ankerbucht. Dort macht Jette das Boot fest. Ein kleines blaues Boot schaukelt ein Stück weiter in der Bucht. Mats hält sein Hand-Fernrohr vors Auge. „Mal sehen, was die Piraten versteckt haben!“",
     "visualClue": "landing",
     "childTask": "Welcher Weg führt zum sicheren Anlegeplatz?"
   },
@@ -83,7 +83,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 0,
-    "storyHint": "„Aus Holz und alten Töpfen!“, ruft Mats. „Da hat sich jemand einen Scherz erlaubt.“\n\nDas Ungeheuer ist auch auf der Karte eingezeichnet. Von dort führen drei Wege weiter: einer zu den Palmen, einer zwischen hohen Schilfhalmen hindurch und einer geradeaus über den Sand. Ein Pfeil zeigt zu einem der Wege.\n\n„Warte mal“, sagt Jette, als Mats den Pfeil entdeckt. Direkt darunter sitzt auf der Karte ein winziger Krebs. Auf dem Halstuch finden die beiden das gleiche Zeichen.\n\nNeben dem gestickten Krebs zeigen zwei Pfeile in entgegengesetzte Richtungen. „Beim Krebs ist alles andersherum“, erklärt Jette. „Sitzt ein Krebs unter dem Pfeil, musst du auf die andere Seite.“\n\nMats schaut wieder auf den Pfeil. Welchen Weg meint die Karte wohl wirklich?",
+    "storyHint": "„Aus Holz und alten Töpfen!“, ruft Mats. „Da hat sich jemand einen Scherz erlaubt.“\n\nDas Ungeheuer ist auch auf der Karte eingezeichnet. Von dort führen drei Wege weiter: einer zu den Palmen, einer zwischen hohen Schilfhalmen hindurch und einer geradeaus über den Sand. Ein Pfeil zeigt zu einem der Wege.\n\n„Warte mal“, sagt Jette, als Mats auf den Pfeil zeigt. Direkt darunter sitzt auf der Karte ein winziger Krebs. Auf dem Halstuch finden die beiden das gleiche Zeichen.\n\nNeben dem gestickten Krebs zeigen zwei Pfeile in entgegengesetzte Richtungen. „Beim Krebs ist alles andersherum“, erklärt Jette. „Sitzt ein Krebs unter dem Pfeil, musst du auf die andere Seite.“\n\nMats schaut wieder auf den Pfeil. Welchen Weg meint die Karte wohl wirklich?",
     "childOptions": [
       {
         "symbol": "",
@@ -105,7 +105,7 @@ const STATIONS = [
       2
     ],
     "wrong": "Schau, wohin der Pfeil zeigt. Beim Krebs gilt die andere Seite.",
-    "success": "Mats zeigt zu den Schilfhalmen. Zwischen ihnen entdecken sie tatsächlich einen schmalen Pfad, der vorher kaum zu erkennen war.\n\n„Ohne das Halstuch wären wir zu den Palmen gegangen“, sagt Jette.\n\n„Ganz schön trickreich, diese Piraten!“, lacht Mats.\n\nSie folgen dem Pfad durch das Schilf, bis sich die Pflanzen lichten und die Sonne wieder auf den Boden scheint.",
+    "success": "Mats zeigt zu den Schilfhalmen. Zwischen ihnen schlängelt sich ein schmaler Pfad, der vorher kaum zu sehen war.\n\n„Ohne das Halstuch wären wir zu den Palmen gegangen“, sagt Jette.\n\n„Ganz schön trickreich, diese Piraten!“, lacht Mats.\n\nSie folgen dem Pfad durch das Schilf, bis sich die Pflanzen lichten und die Sonne wieder auf den Boden scheint.",
     "visualClue": "reverse",
     "childTask": "Schau dir Pfeil und Krebs an. Welcher Weg ist gemeint?"
   },
@@ -136,7 +136,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 2,
-    "storyHint": "„Das ist ein Gong“, erklärt Jette. Sie hebt den Schlägel auf und klopft einmal vorsichtig dagegen.\n\nWummmm!\n\nMats reißt die Augen auf. „Glaubst du, dass die Leute im Hafen dieses Donnern gehört haben?“\n\nJette lauscht, bis der letzte Ton verklungen ist. „Bestimmt. Der Ton trägt weit übers Wasser.“\n\nAuf der Karte führt der Weg weiter zu einem neuen Zeichen. Es besteht aus einer kleinen Wellenlinie mit einem Bogen darüber. Jette findet beide Formen auch auf dem Halstuch.\n\n„Die große Welle am Meer hat vor hohen Wellen gewarnt. Diese kleine Linie hier bedeutet einfach Wasser. Und der Bogen verrät, dass unser Weg oben darüber führt.“\n\nMats betrachtet das Zeichen und überlegt, wie es wohl draußen im Wald aussehen könnte.",
+    "storyHint": "„Das ist ein Gong“, erklärt Jette. Sie hebt den Schlägel auf und klopft einmal vorsichtig dagegen.\n\nWummmm!\n\nMats reißt die Augen auf. „Glaubst du, dass die Leute im Hafen dieses Donnern gehört haben?“\n\nJette lauscht, bis der letzte Ton verklungen ist. „Bestimmt. Der Ton trägt weit übers Wasser.“\n\nAuf der Karte führt der Weg weiter zu einem neuen Zeichen. Es besteht aus einer kleinen Wellenlinie mit einem Bogen darüber. Jette findet beide Formen auch auf dem Halstuch.\n\n„Die große Welle hieß: Vorsicht, hohe Wellen! Diese kleine Linie hier bedeutet einfach Wasser. Und der Bogen verrät, dass unser Weg oben darüber führt.“\n\nMats betrachtet das Zeichen und überlegt, wie es wohl draußen im Wald aussehen könnte.",
     "childOptions": [
       {
         "symbol": "",
@@ -156,7 +156,7 @@ const STATIONS = [
       0
     ],
     "wrong": "Was führt über das Wasser, ohne dass ihr hineingehen müsst?",
-    "success": "Hinter den Bäumen plätschert tatsächlich ein Bach. Darüber führt eine stabile kleine Holzbrücke mit Geländer.\n\nJette schaut auf die frisch gestrichenen Bretter. „Obwohl die Flasche schon so alt ist, kümmert sich hier jemand um den Weg.“\n\n„Vielleicht jemand, der das Geheimnis kennt“, flüstert Mats.\n\nAuf der anderen Seite steht eine kleine hölzerne Hütte mit offener Tür. Jette bleibt am Eingang stehen. Mats schaut neugierig hinein.",
+    "success": "Hinter den Bäumen plätschert ein Bach. Darüber führt eine stabile kleine Holzbrücke mit Geländer.\n\nJette schaut auf die frisch gestrichenen Bretter. „Obwohl die Flasche schon so alt ist, kümmert sich hier jemand um den Weg.“\n\nMats formt wieder sein Fernrohr. „Vielleicht jemand, der das Geheimnis kennt“, flüstert er.\n\nAuf der anderen Seite steht eine kleine hölzerne Hütte mit offener Tür. Jette bleibt am Eingang stehen. Mats schaut neugierig hinein.",
     "visualClue": "water",
     "childTask": "Welcher Weg passt zu dem Zeichen?"
   },
@@ -166,7 +166,7 @@ const STATIONS = [
     "place": "Die offene Hütte",
     "hintIcons": "🎩",
     "hint": "Zwei Piratenhüte hängen nebeneinander.",
-    "intro": "„Hallo?“, ruft Jette von draußen. Niemand antwortet. Auf der Bank liegt ein sauber gefalteter Lappen. An einem Haken hängen zwei Dinge ordentlich nebeneinander, als hätten ihre Besitzer sie gemeinsam dort aufgehängt.\n\nMats entdeckt darauf zwei auffällige Zeichen, die ihn an die Piratengeschichten erinnern.",
+    "intro": "„Hallo?“, ruft Jette von draußen. Niemand antwortet. Auf der Bank liegt ein sauber gefalteter Lappen. An einem Haken hängen zwei Dinge ordentlich nebeneinander, als hätten ihre Besitzer sie gemeinsam dort aufgehängt.\n\nMats erkennt darauf zwei auffällige Zeichen, die ihn an die Piratengeschichten erinnern.",
     "childPrompt": "Was hängt an der Wand in der Hütte?",
     "adultPrompt": "Was hängt an der Wand in der Hütte?",
     "adultOptions": [
@@ -187,7 +187,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 1,
-    "storyHint": "„Ein schwarzer Hut mit einem Blitz und ein roter mit einer Welle!“, sagt Mats. „Das sind bestimmt Donnerbart und die Rote Welle!“\n\nEr runzelt die Stirn. „Wer sich nicht leiden kann, hängt seine Hüte doch nicht zusammen an einen Haken!“\n\nJette lächelt. „Vielleicht wissen die Leute im Hafen weniger, als sie denken.“\n\nAn der Hütte endet der gezeichnete Weg. Mats entdeckt am linken Papierrand die vordere Hälfte eines Tieres. Am anderen Rand befinden sich drei kleine Bildstücke.\n\nAuf Wilmas Tuch entdeckt Jette zwei Papierhälften, deren Ränder sich berühren. „Falte die Karte so, dass die beiden passenden Bildstücke zusammenkommen. Nur eines der drei Stücke passt. Schau genau auf die Linien am Rand!“ Mats sucht das Gegenstück.",
+    "storyHint": "„Ein schwarzer Hut mit einem Blitz und ein roter mit einer Welle!“, sagt Mats. „Das sind bestimmt Donnerbart und die Rote Welle!“\n\nEr runzelt die Stirn. „Wenn die beiden sich nicht leiden konnten, warum hängen ihre Hüte dann zusammen an einem Haken?“\n\nJette lächelt. „Vielleicht wissen die Leute im Hafen weniger, als sie denken.“\n\nAn der Hütte endet der gezeichnete Weg. Am linken Papierrand sieht Mats die vordere Hälfte eines Tieres. Am anderen Rand befinden sich drei kleine Bildstücke.\n\nAuf Wilmas Tuch findet Jette das Bild von zwei Papierhälften, deren Ränder sich berühren. „Falte die Karte so, dass die beiden passenden Bildstücke zusammenkommen. Nur eines der drei Stücke passt. Schau genau auf die Linien am Rand!“ Mats sucht das Gegenstück.",
     "childOptions": [
       {
         "symbol": "",
@@ -209,7 +209,7 @@ const STATIONS = [
       2
     ],
     "wrong": "Schau auf die Linien am Rand. Welche der drei Hälften ergibt mit dem ersten Stück ein ganzes Tier?",
-    "success": "Mats hält die passende Hälfte an das Bild. „Eine Schildkröte!“\n\nEr und Jette gehen wieder vor die Hütte und sehen sich um. Ein gut begehbarer Weg führt zu einem großen grauen Felsen. Sein runder Rücken und der längliche Stein davor sehen tatsächlich aus wie eine Schildkröte.\n\nAls sie den Felsen erreichen, entdecken sie an seinem Fuß ein kleines Holzhaus mit einer besonderen Tür.",
+    "success": "Mats hält die passende Hälfte an das Bild. „Eine Schildkröte!“\n\nEr und Jette gehen wieder vor die Hütte und sehen sich um. Ein gut begehbarer Weg führt zu einem großen grauen Felsen. Sein runder Rücken und der längliche Stein davor sehen aus wie der Panzer und der Kopf einer Schildkröte.\n\nAm Fuß des Felsens steht ein kleines Holzhaus mit einer besonderen Tür.",
     "visualClue": "fold",
     "childTask": "Welche Hälfte passt an das Bildstück?"
   },
@@ -242,7 +242,7 @@ const STATIONS = [
       }
     ],
     "adultCorrect": 2,
-    "storyHint": "„Drei runde Drehscheiben!“, ruft Mats. Beim Drehen erscheinen in der Mitte immer wieder andere kleine Zeichen. Mats erkennt Schiffe, Blitze und Wellen, aber er weiß nicht, in welcher Reihenfolge er sie einstellen soll.\n\nJette entdeckt am Rand des Halstuchs zwei kleine Bilder. „Auf dem einen saust der Blitz vor der Welle her. Auf dem anderen fährt das Schiff direkt hinter der Welle.“\n\n„Blitz und Welle sind die Zeichen auf den Piratenhüten“, sagt Mats. „Und jedes der drei Zeichen darf nur einmal vorkommen.“\n\nJette versucht die Tür zu öffnen. „Sie geht erst auf, wenn alle drei Zeichen stimmen.“",
+    "storyHint": "„Drei runde Drehscheiben!“, ruft Mats. Beim Drehen erscheinen in der Mitte immer wieder andere kleine Zeichen. Mats erkennt Schiffe, Blitze und Wellen, aber er weiß nicht, in welcher Reihenfolge er sie einstellen soll.\n\nJette findet am Rand des Halstuchs zwei kleine Bilder. „Auf dem einen saust der Blitz vor der Welle her. Auf dem anderen fährt das Schiff direkt hinter der Welle.“\n\n„Blitz und Welle sind die Zeichen auf den Piratenhüten“, sagt Mats. „Und jedes der drei Zeichen darf nur einmal vorkommen.“\n\nJette versucht die Tür zu öffnen. „Sie geht erst auf, wenn alle drei Zeichen stimmen.“",
     "childOptions": [
       {
         "symbol": "⛵",
@@ -315,7 +315,7 @@ const STATIONS = [
       2
     ],
     "wrong": "Denk an Uroma Wilma. Welche Figur würde zu den beiden roten Schiffen passen?",
-    "success": "„Uromas rotes Schiff!“, ruft Mats.\n\nDa hört Mats Schritte. Ein alter Mann mit weißem Bart steht in der Tür, einen Farbeimer in der Hand. „Ich habe den Gong gehört! Wilma?“\n\nDer Mann schaut überrascht. „Ach, ihr wart das! Den Gong schlagen wir sonst nur, wenn wir beide da sind und das Spiel beginnt.“\n\n„Dann bist du Donnerbart!“, ruft Mats. „Und Uroma ist die Rote Welle. Ihr habt hier gar nicht gestritten, sondern gespielt!“\n\n„Ganz genau“, lacht der Mann. „Ich heiße Emil. Seit wir Kinder waren, spielten wir jeden Sommer hier. Wer dran war, bekam immer erst ein Rätsel. Das gehörte zu unserem Piratenspiel.“\n\nEr zeigt auf den goldenen Anker. „Wer zuerst eines seiner Schiffe dorthin zieht, gewinnt. Bei jedem Zug darf ein Schiff genau ein Feld weiterfahren.“ Er tippt auf das leere Feld rechts daneben. „Hier stand Wilmas Schiff. Sie war am Zug.“\n\n„Und warum hat sie aufgehört?“, fragt Mats.\n\n„Vor sieben Sommern warf ich nach meinem Zug eine Flasche mit einer Karte vom Inselsteg ins Meer. Ich wohne auf der anderen Seite der Bucht. Die Strömung brachte meine Flaschen sonst immer zu Wilmas Strand. Aber Wilma kam nicht.“\n\nMats holt die grüne Flasche aus Jettes Tasche. „Diese hier?“\n\nEmil starrt sie an. „Meine letzte Flaschenpost!“\n\n„Die haben wir erst heute gefunden“, sagt Mats.\n\nEmil seufzt. „Wilmas Sommerhaus war danach jedes Jahr leer. Trotzdem habe ich die Brücke gestrichen. Falls sie doch noch kommt.“\n\nMats strahlt. „Uroma ist wieder da! Komm, Emil. Sie wartet bestimmt auf dich.“"
+    "success": "„Uromas rotes Schiff!“, ruft Mats.\n\nDa hört Mats Schritte. Ein alter Mann mit weißem Bart steht in der Tür, einen Farbeimer in der Hand. „Ich habe den Gong gehört! Wilma?“\n\nDer Mann schaut überrascht. „Ach, ihr wart das! Den Gong schlagen wir sonst nur, wenn wir beide da sind und das Spiel beginnt.“\n\n„Dann bist du Donnerbart!“, ruft Mats. „Und Uroma ist die Rote Welle. Ihr habt hier gar nicht gestritten, sondern gespielt!“\n\n„Ganz genau“, lacht der Mann. „Ich heiße Emil. Schon als Kinder haben wir jeden Sommer hier gespielt. Wer dran war, bekam immer erst ein Rätsel. Das gehörte zu unserem Piratenspiel.“\n\nEr zeigt auf den goldenen Anker. „Wer zuerst eines seiner Schiffe dorthin zieht, gewinnt. Bei jedem Zug darf ein Schiff genau ein Feld weiterfahren.“ Er tippt auf das leere Feld rechts daneben. „Hier stand Wilmas Schiff. Sie war am Zug.“\n\n„Und warum hat sie aufgehört?“, fragt Mats.\n\n„Vor sieben Sommern warf ich nach meinem Zug eine Flasche mit einer Karte vom Inselsteg ins Meer. Ich wohne auf der anderen Seite der Bucht. Die Strömung brachte meine Flaschen sonst immer zu Wilmas Strand. Aber Wilma kam nicht.“\n\nMats holt die grüne Flasche aus Jettes Tasche. „Diese hier?“\n\nEmil starrt sie an. „Meine letzte Flaschenpost!“\n\n„Die haben wir erst heute gefunden“, sagt Mats.\n\nEmil seufzt. „Ich wusste nicht, wo Wilma außerhalb der Ferien wohnte. Ihr Sommerhaus war danach jedes Jahr leer. Trotzdem habe ich die Brücke gestrichen. Falls sie doch noch kommt.“\n\nMats strahlt. „Uroma ist wieder da!“\n\nEmil stellt langsam seinen Farbeimer ab. „Wilma ist hier?“ Seine Augen leuchten.\n\n„Komm, Emil!“, sagt Mats. „Sie wartet bestimmt auf dich.“"
   }
 ];
 const ADULT_HELP = [
@@ -419,6 +419,7 @@ function url(r, s){
  const u=new URL(location.href);
  u.search='';u.hash='';
  if(r){u.searchParams.set('rolle',r); if(s)u.searchParams.set('s',s===7?'ende':s);}
+ u.searchParams.set('v','050');
  return u.href;
 }
 function resetLogic(){revision++;picked=[];errors=0;hint=0;solved=false;busy=false;heard=false;confirmed=false;feedback='';}
@@ -438,7 +439,7 @@ function homeView(){
  return `<section class="home">
    <div class="home-art"><img alt="Flaschenpost am Strand einer geheimnisvollen Pirateninsel" src="assets/piraten-cover.webp"><div class="art-caption">Eine Flaschenpost, eine Insel und ein großes Geheimnis.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Kollektion 1 · Abenteuer 05 · Testversion 0.4</div>
+    <div class="eyebrow">Kollektion 1 · Abenteuer 05 · Testversion 0.5</div>
     <h1>Das Geheimnis der Pirateninsel</h1>
     <p class="lead">Eine Flaschenpost führt euch auf eine geheimnisvolle Insel. Entschlüsselt Zeichen und folgt der Karte – nur gemeinsam entdeckt ihr, was die Piraten dort verborgen haben.</p>
     <div class="chips"><span>2 Spieler</span><span>6–7 Jahre + Erwachsene</span><span>ca. 25–35 Min.</span></div>
@@ -487,7 +488,7 @@ function fleetVisual(kind){
 function childClue(s){
  // Show the map/pieces only when every required picture has been decoded.
  if(choiceImageState(s.childOptions)!=='ready')return '';
- if(s.visualClue==='landing')return `<div class="visual-clue landing-map" role="img" aria-label="Karte der Insel mit drei möglichen Wegen: links zu Felsen, oben zur großen Welle, rechts zum Anker.">
+ if(s.visualClue==='landing')return `<div class="visual-clue landing-map" role="img" aria-label="Karte der Insel mit drei möglichen Wegen: links zu Felsen, in der Mitte zur großen Welle, rechts zum Anker. Die Wege beginnen alle beim Boot.">
  <span class="piraten-picto boot-island landing-island" aria-hidden="true"></span>
  <span class="landing-path path-reef" aria-hidden="true"></span><span class="landing-path path-wave" aria-hidden="true"></span><span class="landing-path path-anchor" aria-hidden="true"></span>
  ${mapIcon('reef','mark-reef')}${mapIcon('wave','mark-wave')}${mapIcon('anchor','mark-anchor')}${mapIcon('boat','mark-boat')}
@@ -560,7 +561,7 @@ function gameView(){
  </div></section>`;
 }
 function endView(){
- return `<section class="end"><img src="assets/piraten-finale-v04.webp" alt="Das Geheimnis der Pirateninsel ist gelüftet."><div class="end-body"><div class="eyebrow">Gemeinsam geschafft</div><h1>Das Geheimnis ist gelüftet!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Piratengruß</b><p>Wenn ihr Lust habt, formt mit eurer Hand ein Fernrohr, schaut euch an und winkt. Vielleicht wird das euer eigener Piratengruß für den nächsten Anruf.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
+ return `<section class="end"><img src="assets/piraten-finale-v04.webp" alt="Das Geheimnis der Pirateninsel ist gelüftet."><div class="end-body"><div class="eyebrow">Gemeinsam geschafft</div><h1>Das Geheimnis ist gelüftet!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Piratengruß</b><p>Wenn ihr Lust habt, formt wie Mats mit eurer Hand ein Fernrohr, schaut euch an und winkt. Vielleicht wird das euer eigener Piratengruß für den nächsten Anruf.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
 }
 function render(scroll=false){
  // Start loading during the prologue or initial spoken section, before choices appear.

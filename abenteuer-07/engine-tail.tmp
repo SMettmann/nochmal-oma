@@ -83,6 +83,7 @@ function url(r, s){
  const u=new URL(location.href);
  u.search='';u.hash='';
  if(r){u.searchParams.set('rolle',r); if(s)u.searchParams.set('s',s===7?'ende':s);}
+ u.searchParams.set('v','050');
  return u.href;
 }
 function resetLogic(){revision++;picked=[];errors=0;hint=0;solved=false;busy=false;heard=false;confirmed=false;feedback='';}
@@ -102,7 +103,7 @@ function homeView(){
  return `<section class="home">
    <div class="home-art"><img alt="Flaschenpost am Strand einer geheimnisvollen Pirateninsel" src="assets/piraten-cover.webp"><div class="art-caption">Eine Flaschenpost, eine Insel und ein großes Geheimnis.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Kollektion 1 · Abenteuer 05 · Testversion 0.4</div>
+    <div class="eyebrow">Kollektion 1 · Abenteuer 05 · Testversion 0.5</div>
     <h1>Das Geheimnis der Pirateninsel</h1>
     <p class="lead">Eine Flaschenpost führt euch auf eine geheimnisvolle Insel. Entschlüsselt Zeichen und folgt der Karte – nur gemeinsam entdeckt ihr, was die Piraten dort verborgen haben.</p>
     <div class="chips"><span>2 Spieler</span><span>6–7 Jahre + Erwachsene</span><span>ca. 25–35 Min.</span></div>
@@ -151,7 +152,7 @@ function fleetVisual(kind){
 function childClue(s){
  // Show the map/pieces only when every required picture has been decoded.
  if(choiceImageState(s.childOptions)!=='ready')return '';
- if(s.visualClue==='landing')return `<div class="visual-clue landing-map" role="img" aria-label="Karte der Insel mit drei möglichen Wegen: links zu Felsen, oben zur großen Welle, rechts zum Anker.">
+ if(s.visualClue==='landing')return `<div class="visual-clue landing-map" role="img" aria-label="Karte der Insel mit drei möglichen Wegen: links zu Felsen, in der Mitte zur großen Welle, rechts zum Anker. Die Wege beginnen alle beim Boot.">
  <span class="piraten-picto boot-island landing-island" aria-hidden="true"></span>
  <span class="landing-path path-reef" aria-hidden="true"></span><span class="landing-path path-wave" aria-hidden="true"></span><span class="landing-path path-anchor" aria-hidden="true"></span>
  ${mapIcon('reef','mark-reef')}${mapIcon('wave','mark-wave')}${mapIcon('anchor','mark-anchor')}${mapIcon('boat','mark-boat')}
@@ -224,7 +225,7 @@ function gameView(){
  </div></section>`;
 }
 function endView(){
- return `<section class="end"><img src="assets/piraten-finale-v04.webp" alt="Das Geheimnis der Pirateninsel ist gelüftet."><div class="end-body"><div class="eyebrow">Gemeinsam geschafft</div><h1>Das Geheimnis ist gelüftet!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Piratengruß</b><p>Wenn ihr Lust habt, formt mit eurer Hand ein Fernrohr, schaut euch an und winkt. Vielleicht wird das euer eigener Piratengruß für den nächsten Anruf.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
+ return `<section class="end"><img src="assets/piraten-finale-v04.webp" alt="Das Geheimnis der Pirateninsel ist gelüftet."><div class="end-body"><div class="eyebrow">Gemeinsam geschafft</div><h1>Das Geheimnis ist gelüftet!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Piratengruß</b><p>Wenn ihr Lust habt, formt wie Mats mit eurer Hand ein Fernrohr, schaut euch an und winkt. Vielleicht wird das euer eigener Piratengruß für den nächsten Anruf.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
 }
 function render(scroll=false){
  // Start loading during the prologue or initial spoken section, before choices appear.
