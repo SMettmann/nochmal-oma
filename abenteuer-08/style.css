@@ -413,3 +413,51 @@ body{background:radial-gradient(ellipse at 87% 4%,#fff4d6 0%,transparent 52%),va
 .picto-pose-correct{background-position:0 66.667%}.picto-pose-arms{background-position:33.333% 66.667%}.picto-pose-feet{background-position:66.667% 66.667%}
 .red-flower{display:block;position:relative;line-height:0}
 .red-flower:after{content:"";position:absolute;inset:0;background-image:url('assets/schloss-symbole.webp');background-repeat:no-repeat;background-size:400% 400%;background-position:33.333% 100%;clip-path:inset(0 0 49% 0);filter:hue-rotate(-55deg) saturate(1.8);border-radius:5px}
+
+/* V0.2: Child actions stay near the illustration; the book remains optional. */
+.read-aloud-question{display:grid;gap:4px;padding:12px 15px;border:1px solid #d5bd85;border-radius:13px;background:#fff2d6;color:var(--ink)}
+.read-aloud-question strong{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8f6935}
+.read-aloud-question p{font-weight:750;font-size:17px}
+.child-first{gap:9px}
+.listen-action{display:flex;gap:12px;align-items:center}
+.listen-action .heard-button{width:100px;height:100px;min-height:100px;flex:none;border-radius:20px;margin-top:0}
+.listen-action .heard-button img{border-radius:16px}
+.listen-action>span{font-size:15px;line-height:1.45;color:#284f38;font-weight:650}
+.kid-start{border:1px solid var(--line);border-radius:14px;padding:13px;background:#f6eed9;display:grid;grid-template-columns:42px 1fr;gap:0 8px;align-items:center}
+.kid-start>span{grid-row:span 2;font-size:32px}
+.kid-start p{font-size:14px;color:var(--muted)}
+.child-success{justify-items:center;text-align:center;padding:17px}
+.achievement-mark{display:grid;place-items:center;width:58px;height:58px;background:#d6e5c7;border-radius:50%;font-size:38px;color:#3d6e4a;font-weight:800}
+.child-success b{font-size:20px}
+.solution-reveal{border:1px solid #b8cdb5;background:#f5faef;border-radius:12px;padding:10px;display:grid;gap:7px}
+.solution-reveal summary{font-weight:750;cursor:pointer}
+.solution-reveal .answer-chips{margin:8px 0}
+.listen-end{font-weight:700;color:var(--muted)}
+.room-view{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:7px}
+.memory-step{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.memory-step small{font-weight:800;font-size:11px;line-height:1.1;color:#745638}
+.memory-step .schloss-picto{width:100%;max-width:95px;flex:none}
+.room-options .option{padding:9px}
+.vine-line{height:8px;margin-top:-4px;border:0;box-shadow:0 0 0 1.5px #fff5e0bb;border-radius:12px}
+.vine-joint{width:8px;height:8px}
+.vine-blue{background:#3e778e}.vine-red{background:#b35e54}.vine-green{background:#427745}
+.vine-leaf{position:absolute;width:13px;height:7px;border-radius:80% 6% 80% 5%;z-index:2;box-shadow:0 0 0 1px #fff5e076}
+.leaf-blue{background:#3e778e}.leaf-red{background:#b35e54}.leaf-green{background:#427745}
+@media(max-width:740px){
+ .child-stage:not(.child-answer) .scene-art{max-width:min(100%,290px)}
+ .child-stage.child-answer .story-panel{order:2}
+ .child-stage.child-answer .story-panel .scene-art{max-width:230px}
+ .child-stage.child-answer .game-panel{order:1}
+ .child-stage .game-panel{gap:9px}
+ .child-stage .stage-head{gap:8px}
+ .child-stage .stage-head h1{font-size:26px}
+ .listen-action .heard-button{width:83px;height:83px;min-height:83px;border-radius:17px}
+ .listen-action .heard-button img{border-radius:12px}
+ .listen-action>span{font-size:13px}
+ .room-view{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px}
+ .memory-step .schloss-picto{width:min(100%,64px)}
+ .room-options .option{padding:6px;gap:2px}
+ .room-options .opt-text{font-size:13px}
+ .vine-line{height:7px;margin-top:-3.5px}
+ .vine-joint{width:7px;height:7px}
+}
