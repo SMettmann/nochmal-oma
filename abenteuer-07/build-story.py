@@ -24,7 +24,7 @@ Wilma steht am Fenster. „Ich habe vorhin den Gong gehört“, sagt sie leise. 
 
 „Ich habe bis zur Abreise auf deine Flasche gewartet! Danach wollte ich ohne unser Spiel nicht mehr herkommen.“
 
-Mats stellt die alte Flasche auf den Tisch. „Der Sturm muss sie zwischen den Felsen losgerissen haben.“
+Mats stellt die alte Flasche auf den Tisch. „Der Sturm muss die Flasche zwischen den Felsen losgerissen haben.“
 
 Wilma und Emil schauen einander an. Erst schüttelt Wilma den Kopf. Dann müssen die beiden lachen.
 
@@ -213,7 +213,7 @@ Er zeigt auf den goldenen Anker. „Wer zuerst eines seiner Schiffe dorthin zieh
 
 „Und warum hat sie aufgehört?“, fragt Mats.
 
-„Vor sieben Sommern warf ich nach meinem Zug eine Flasche mit einer Karte vom Inselsteg ins Meer. Ich wohne auf der anderen Seite der Bucht. Die Strömung brachte meine Flaschen sonst immer zu Wilmas Strand. Aber sie kam nicht.“
+„Vor sieben Sommern warf ich nach meinem Zug eine Flasche mit einer Karte vom Inselsteg ins Meer. Ich wohne auf der anderen Seite der Bucht. Die Strömung brachte meine Flaschen sonst immer zu Wilmas Strand. Aber Wilma kam nicht.“
 
 Mats holt die grüne Flasche aus Jettes Tasche. „Diese hier?“
 
