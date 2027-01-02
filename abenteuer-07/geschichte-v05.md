@@ -52,7 +52,7 @@ Zu Hause erzählen sie Wilma von ihrem geplanten Ausflug.
 
 Wilma blickt lange zur Insel hinüber. „Wenn ihr am kleinen Steg anlegt, grüßt mir die Insel“, sagt sie leise. Mats wundert sich. Warum klingt Uroma auf einmal so traurig?
 
-Jette steckt die Karte und die Flasche in ihre Tasche. Mit Schwimmwesten fahren sie zum kleinen Steg an der Ankerbucht. Dort macht Jette das Boot fest. Ein kleines blaues Boot schaukelt ein Stück weiter in der Bucht. Mats hält sein Hand-Fernrohr vors Auge. „Mal sehen, was die Piraten versteckt haben!“
+Jette steckt die Karte und die Flasche in ihre Tasche. Mit Schwimmwesten fahren sie zum kleinen Steg an der Ankerbucht. Dort macht Jette das Boot fest. Ein kleines blaues Boot schaukelt ein Stück weiter in der Bucht. Mats schaut durch sein Hand-Fernrohr. „Mal sehen, was die Piraten versteckt haben!“
 
 ### Kapitel 2: Das Ungeheuer am Strand · Der Einstieg
 
@@ -228,7 +228,7 @@ Wilma steht am Fenster. „Ich habe vorhin den Gong gehört“, sagt sie leise. 
 
 „Ich habe bis zur Abreise auf deine Flasche gewartet! Ich dachte, du wolltest nicht mehr mit mir spielen. Danach wollte ich nicht mehr herkommen.“
 
-Mats stellt die alte Flasche auf den Tisch. „Bestimmt hat sie zwischen den Felsen festgesteckt, bis der Sturm kam.“
+Mats stellt die alte Flasche auf den Tisch. „Die Flasche hat bestimmt zwischen den Felsen festgesteckt, bis der Sturm kam.“
 
 Wilma und Emil schauen einander an. Erst schüttelt Wilma den Kopf. Dann müssen die beiden lachen.
 
@@ -246,4 +246,4 @@ Mats und Jette prusten los. „Noch mal! Aber diesmal spielen wir alle mit“, r
 
 „Zwei gegen zwei!“, sagt Wilma und rückt die Stühle zurecht. „Und in Zukunft rufen wir an.“
 
-Seitdem hört man manchmal wieder ein lautes Wummmm von der Insel. „Jetzt streiten sie wieder!“, sagen die Leute im Hafen. Mats grinst. Er weiß genau, was das Donnern bedeutet: Das Spiel hat begonnen.
+Seitdem hört man manchmal wieder ein lautes Wummmm von der Insel. „Jetzt streiten sie wieder!“, sagen die Leute im Hafen. Mats grinst und formt mit der Hand ein Fernrohr. Er schaut zur Insel hinüber. Er weiß genau, was das Donnern bedeutet: Das Spiel hat begonnen.

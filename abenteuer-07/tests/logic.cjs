@@ -124,11 +124,13 @@ run("navigate('kind',7)");pick('#again').listeners.click();assert.equal(run('ste
 console.log('PASS: Hilfe bei allen möglichen Code-Teileingaben; Neustart beginnt im Prolog.');
 
 // The current release stays in role, chapter, restart and invitation URLs.
-for(const role of ["kind","oma"]){for(const chapter of [0,1,6,7]){run(`navigate('${role}',${chapter})`);assert.equal(new URL(location.href).searchParams.get('v'),'050');assert.equal(new URL(run(`url('${role}',0)`)).searchParams.get('v'),'050');}}
-run('navigate(null)');assert.equal(new URL(location.href).searchParams.get('v'),'050');assert.match(view(),/Testversion 0\.5/);
+for(const role of ["kind","oma"]){for(const chapter of [0,1,6,7]){run(`navigate('${role}',${chapter})`);assert.equal(new URL(location.href).searchParams.get('v'),'051');assert.equal(new URL(run(`url('${role}',0)`)).searchParams.get('v'),'051');}}
+run('navigate(null)');assert.equal(new URL(location.href).searchParams.get('v'),'051');assert.match(view(),/Testversion 0\.5/);
 assert.match(run('STATIONS[0].storyHint'),/Woher kennt Uroma denn die Zeichen der Piraten/);
 assert.match(run('STATIONS[0].success'),/kleines blaues Boot/);
 assert.match(run('STATIONS[5].success'),/Farbeimer ab.*Wilma ist hier/s);
 assert.match(run('END_STORY'),/in seinem blauen Boot/);
 assert.match(run('PROLOG'),/Fernrohr/);
 console.log('PASS: V0.5 Versionslinks, Halstuch, Emils Boot und Wiedersehensmoment.');
+
+assert.match(run('END_STORY'),/Fernrohr.*Das Spiel hat begonnen/);

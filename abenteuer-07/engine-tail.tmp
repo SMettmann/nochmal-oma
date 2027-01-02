@@ -83,7 +83,7 @@ function url(r, s){
  const u=new URL(location.href);
  u.search='';u.hash='';
  if(r){u.searchParams.set('rolle',r); if(s)u.searchParams.set('s',s===7?'ende':s);}
- u.searchParams.set('v','050');
+ u.searchParams.set('v','051');
  return u.href;
 }
 function resetLogic(){revision++;picked=[];errors=0;hint=0;solved=false;busy=false;heard=false;confirmed=false;feedback='';}
@@ -237,13 +237,13 @@ function render(scroll=false){
  app.querySelectorAll('a[data-role]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();navigate(a.dataset.role,0);}));
  app.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyLink(b,b.dataset.copy)));
  const on=(id,fn)=>{const a=document.querySelector('#'+id);if(a)a.addEventListener('click',fn)};
- on('heard',()=>{heard=true;hint=0;feedback='';render();app.querySelector('.child-challenge')?.scrollIntoView({block:'nearest',behavior:'smooth'});app.querySelector('[data-choice]')?.focus();});
+ on('heard',()=>{heard=true;hint=0;feedback='';render();app.querySelector('.child-challenge')?.scrollIntoView({block:'nearest',behavior:'auto'});app.querySelector('[data-choice]')?.focus();});
  on('retry-images',()=>{preloadChoiceImages(currentOptions(),true);render();});
  on('undo-code',()=>{if(isCodePuzzle()&&!solved&&heard&&picked.length){picked.pop();feedback='';render();}});
  on('check-code',checkCode);
- on('listen-again',()=>{returnToListening();render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});});
+ on('listen-again',()=>{returnToListening();render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});});
  app.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>navigate(role,Number(b.dataset.jump))));
- on('confirm-child',()=>{if(role==='oma'&&solved&&!confirmed){confirmed=true;feedback='';render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});}});
+ on('confirm-child',()=>{if(role==='oma'&&solved&&!confirmed){confirmed=true;feedback='';render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});}});
  on('begin',()=>navigate(role,1));on('back-home',()=>navigate(null));on('return',()=>navigate(null));on('again',()=>navigate(role,0));on('last-chapter',()=>navigate(role,6));
  on('prev',()=>navigate(role,step-1));on('next',()=>{if(chapterDone())navigate(role,step+1)});
  on('help',()=>{
@@ -275,7 +275,7 @@ function checkCode(){
  if(picked.length!==s.childCorrect.length)return;
  if(picked.every((v,i)=>v===s.childCorrect[i])){
    solved=true;errors=0;hint=0;feedback='Klick! Der Code stimmt. Die Tür geht auf!';render();
-   app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});
+   app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});
  }else{
    errors++;hint=errors>=2?2:0;picked=[];
    feedback=errors>=2?'Schaut gemeinsam auf die goldene Markierung.':s.wrong;
@@ -294,7 +294,7 @@ function choose(index,button){
    solved=picked.length===answer.length;
    feedback=solved?(adult?'Das Piratenbuch ist bereit.':'Wunderbar, das war richtig!'):'Genau! Jetzt kommt das nächste Bild.';
    render();
-   if(solved) app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});
+   if(solved) app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});
  } else {
    busy=true;errors+=1;hint=Math.max(hint,errors>=2?2:0);
    feedback=adult?(errors>=2?'Das goldene Bild hilft dir.':'Frag dein Kind noch einmal nach dem Bild.'):(errors>=2?'Das goldene Bild hilft dir. Versuch es noch einmal.':s.wrong);button.classList.add('wrong');button.setAttribute('aria-invalid','true');

@@ -1,7 +1,7 @@
 'use strict';
 // Original cooperative adventure – no accounts, tracking or live sync.
 const PROLOG = "Vor dem Hafen liegt eine kleine Insel. Dort sollen früher zwei Piraten einen Schatz versteckt haben: Käpt'n Donnerbart und die Rote Welle. Die beiden konnten sich überhaupt nicht leiden, erzählen die Leute im Hafen. Immer wenn ihre Boote vor der Insel lagen, hörte man ein gewaltiges Donnern. „Jetzt streiten sie schon wieder!“ Seit sieben Sommern aber ist es still. Und den Schatz hat noch nie jemand gesehen.\n\nMats ist sieben. Er macht mit seiner Tante Jette Ferien bei Uroma Wilma. Die beiden haben Wilma überredet, endlich wieder in ihr altes Sommerhaus am Meer zu fahren. Am liebsten sitzt Wilma am Fenster und spielt mit Muscheln auf einem selbst gezeichneten Spielfeld. Um den Hals trägt sie ein kleines rotes Holzschiff an einer Schnur. Früher ist sie oft zum Angeln hinausgefahren. Einen Fisch hat sie nie mitgebracht.\n\n„Meinst du, auf der Pirateninsel liegt noch ein Schatz?“, fragt Mats eines Morgens.\n\nWilma dreht ihr Schiffchen zwischen den Fingern und lächelt. „Wer weiß?“\n\nIn der Nacht hat ein Sturm die Wellen bis hoch an den Strand geworfen. Jetzt ist das Meer wieder ruhig. Beim Spaziergang entdeckt Mats eine grüne Flasche mit Korken. Am Glas kleben Algen und festgewachsene Muschelschalen. Darin steckt ein zusammengerolltes Papier.\n\nMats formt mit der Hand ein Fernrohr. Das macht er immer, wenn etwas geheimnisvoll wird.\n\n„Eine echte Flaschenpost!“, ruft er. „Vielleicht ist das eine Schatzkarte!“";
-const END_STORY = "Emil fährt in seinem blauen Boot hinter Mats und Jette zurück zum Hafen. Dort trägt er das Brettspiel vorsichtig zum Sommerhaus, damit die Schiffe nicht verrutschen.\n\nWilma steht am Fenster. „Ich habe vorhin den Gong gehört“, sagt sie leise. Dann erblickt sie Emil.\n\n„Du hast dir aber Zeit gelassen!“\n\n„Ich?“, lacht Emil. „Du warst doch dran!“\n\n„Ich habe bis zur Abreise auf deine Flasche gewartet! Ich dachte, du wolltest nicht mehr mit mir spielen. Danach wollte ich nicht mehr herkommen.“\n\nMats stellt die alte Flasche auf den Tisch. „Bestimmt hat sie zwischen den Felsen festgesteckt, bis der Sturm kam.“\n\nWilma und Emil schauen einander an. Erst schüttelt Wilma den Kopf. Dann müssen die beiden lachen.\n\n„Sieben Jahre!“, ruft Emil. „Wegen einer Flasche!“\n\nWilma löst die Schnur von ihrem roten Schiffchen und setzt es neben den goldenen Anker. „Das habe ich immer mitgenommen, damit du nicht schummelst.“\n\n„Ich doch nicht!“, protestiert Emil.\n\nWilma schiebt ihr Schiff genau ein Feld weiter auf den Anker. „Gewonnen!“\n\nEmil starrt auf das Brett. „Du hättest schon vor sieben Jahren gewonnen!“\n\nMats und Jette prusten los. „Noch mal! Aber diesmal spielen wir alle mit“, ruft Mats.\n\n„Zwei gegen zwei!“, sagt Wilma und rückt die Stühle zurecht. „Und in Zukunft rufen wir an.“\n\nSeitdem hört man manchmal wieder ein lautes Wummmm von der Insel. „Jetzt streiten sie wieder!“, sagen die Leute im Hafen. Mats grinst. Er weiß genau, was das Donnern bedeutet: Das Spiel hat begonnen.";
+const END_STORY = "Emil fährt in seinem blauen Boot hinter Mats und Jette zurück zum Hafen. Dort trägt er das Brettspiel vorsichtig zum Sommerhaus, damit die Schiffe nicht verrutschen.\n\nWilma steht am Fenster. „Ich habe vorhin den Gong gehört“, sagt sie leise. Dann erblickt sie Emil.\n\n„Du hast dir aber Zeit gelassen!“\n\n„Ich?“, lacht Emil. „Du warst doch dran!“\n\n„Ich habe bis zur Abreise auf deine Flasche gewartet! Ich dachte, du wolltest nicht mehr mit mir spielen. Danach wollte ich nicht mehr herkommen.“\n\nMats stellt die alte Flasche auf den Tisch. „Die Flasche hat bestimmt zwischen den Felsen festgesteckt, bis der Sturm kam.“\n\nWilma und Emil schauen einander an. Erst schüttelt Wilma den Kopf. Dann müssen die beiden lachen.\n\n„Sieben Jahre!“, ruft Emil. „Wegen einer Flasche!“\n\nWilma löst die Schnur von ihrem roten Schiffchen und setzt es neben den goldenen Anker. „Das habe ich immer mitgenommen, damit du nicht schummelst.“\n\n„Ich doch nicht!“, protestiert Emil.\n\nWilma schiebt ihr Schiff genau ein Feld weiter auf den Anker. „Gewonnen!“\n\nEmil starrt auf das Brett. „Du hättest schon vor sieben Jahren gewonnen!“\n\nMats und Jette prusten los. „Noch mal! Aber diesmal spielen wir alle mit“, ruft Mats.\n\n„Zwei gegen zwei!“, sagt Wilma und rückt die Stühle zurecht. „Und in Zukunft rufen wir an.“\n\nSeitdem hört man manchmal wieder ein lautes Wummmm von der Insel. „Jetzt streiten sie wieder!“, sagen die Leute im Hafen. Mats grinst und formt mit der Hand ein Fernrohr. Er schaut zur Insel hinüber. Er weiß genau, was das Donnern bedeutet: Das Spiel hat begonnen.";
 const STATIONS = [
   {
     "name": "Die Flaschenpost",
@@ -52,7 +52,7 @@ const STATIONS = [
       2
     ],
     "wrong": "Welches Zeichen verrät, wo Jette mit dem Boot sicher anlegen kann?",
-    "success": "„Zum Anker!“, freut sich Mats.\n\nJette faltet das Halstuch zusammen. „Mal sehen, welche Geheimzeichen wir noch entdecken!“\n\nJette kennt sich mit Booten aus. Weil das Meer wieder ruhig ist, beschließen sie, zur Insel zu fahren. „Die Flaschenpost zeigen wir Uroma nachher“, flüstert Mats. „Vielleicht finden wir einen Schatz!“\n\nZu Hause erzählen sie Wilma von ihrem geplanten Ausflug.\n\nWilma blickt lange zur Insel hinüber. „Wenn ihr am kleinen Steg anlegt, grüßt mir die Insel“, sagt sie leise. Mats wundert sich. Warum klingt Uroma auf einmal so traurig?\n\nJette steckt die Karte und die Flasche in ihre Tasche. Mit Schwimmwesten fahren sie zum kleinen Steg an der Ankerbucht. Dort macht Jette das Boot fest. Ein kleines blaues Boot schaukelt ein Stück weiter in der Bucht. Mats hält sein Hand-Fernrohr vors Auge. „Mal sehen, was die Piraten versteckt haben!“",
+    "success": "„Zum Anker!“, freut sich Mats.\n\nJette faltet das Halstuch zusammen. „Mal sehen, welche Geheimzeichen wir noch entdecken!“\n\nJette kennt sich mit Booten aus. Weil das Meer wieder ruhig ist, beschließen sie, zur Insel zu fahren. „Die Flaschenpost zeigen wir Uroma nachher“, flüstert Mats. „Vielleicht finden wir einen Schatz!“\n\nZu Hause erzählen sie Wilma von ihrem geplanten Ausflug.\n\nWilma blickt lange zur Insel hinüber. „Wenn ihr am kleinen Steg anlegt, grüßt mir die Insel“, sagt sie leise. Mats wundert sich. Warum klingt Uroma auf einmal so traurig?\n\nJette steckt die Karte und die Flasche in ihre Tasche. Mit Schwimmwesten fahren sie zum kleinen Steg an der Ankerbucht. Dort macht Jette das Boot fest. Ein kleines blaues Boot schaukelt ein Stück weiter in der Bucht. Mats schaut durch sein Hand-Fernrohr. „Mal sehen, was die Piraten versteckt haben!“",
     "visualClue": "landing",
     "childTask": "Welcher Weg führt zum sicheren Anlegeplatz?"
   },
@@ -419,7 +419,7 @@ function url(r, s){
  const u=new URL(location.href);
  u.search='';u.hash='';
  if(r){u.searchParams.set('rolle',r); if(s)u.searchParams.set('s',s===7?'ende':s);}
- u.searchParams.set('v','050');
+ u.searchParams.set('v','051');
  return u.href;
 }
 function resetLogic(){revision++;picked=[];errors=0;hint=0;solved=false;busy=false;heard=false;confirmed=false;feedback='';}
@@ -573,13 +573,13 @@ function render(scroll=false){
  app.querySelectorAll('a[data-role]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();navigate(a.dataset.role,0);}));
  app.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyLink(b,b.dataset.copy)));
  const on=(id,fn)=>{const a=document.querySelector('#'+id);if(a)a.addEventListener('click',fn)};
- on('heard',()=>{heard=true;hint=0;feedback='';render();app.querySelector('.child-challenge')?.scrollIntoView({block:'nearest',behavior:'smooth'});app.querySelector('[data-choice]')?.focus();});
+ on('heard',()=>{heard=true;hint=0;feedback='';render();app.querySelector('.child-challenge')?.scrollIntoView({block:'nearest',behavior:'auto'});app.querySelector('[data-choice]')?.focus();});
  on('retry-images',()=>{preloadChoiceImages(currentOptions(),true);render();});
  on('undo-code',()=>{if(isCodePuzzle()&&!solved&&heard&&picked.length){picked.pop();feedback='';render();}});
  on('check-code',checkCode);
- on('listen-again',()=>{returnToListening();render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});});
+ on('listen-again',()=>{returnToListening();render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});});
  app.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>navigate(role,Number(b.dataset.jump))));
- on('confirm-child',()=>{if(role==='oma'&&solved&&!confirmed){confirmed=true;feedback='';render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});}});
+ on('confirm-child',()=>{if(role==='oma'&&solved&&!confirmed){confirmed=true;feedback='';render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});}});
  on('begin',()=>navigate(role,1));on('back-home',()=>navigate(null));on('return',()=>navigate(null));on('again',()=>navigate(role,0));on('last-chapter',()=>navigate(role,6));
  on('prev',()=>navigate(role,step-1));on('next',()=>{if(chapterDone())navigate(role,step+1)});
  on('help',()=>{
@@ -611,7 +611,7 @@ function checkCode(){
  if(picked.length!==s.childCorrect.length)return;
  if(picked.every((v,i)=>v===s.childCorrect[i])){
    solved=true;errors=0;hint=0;feedback='Klick! Der Code stimmt. Die Tür geht auf!';render();
-   app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});
+   app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});
  }else{
    errors++;hint=errors>=2?2:0;picked=[];
    feedback=errors>=2?'Schaut gemeinsam auf die goldene Markierung.':s.wrong;
@@ -630,7 +630,7 @@ function choose(index,button){
    solved=picked.length===answer.length;
    feedback=solved?(adult?'Das Piratenbuch ist bereit.':'Wunderbar, das war richtig!'):'Genau! Jetzt kommt das nächste Bild.';
    render();
-   if(solved) app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});
+   if(solved) app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});
  } else {
    busy=true;errors+=1;hint=Math.max(hint,errors>=2?2:0);
    feedback=adult?(errors>=2?'Das goldene Bild hilft dir.':'Frag dein Kind noch einmal nach dem Bild.'):(errors>=2?'Das goldene Bild hilft dir. Versuch es noch einmal.':s.wrong);button.classList.add('wrong');button.setAttribute('aria-invalid','true');

@@ -26,7 +26,7 @@ Wilma steht am Fenster. „Ich habe vorhin den Gong gehört“, sagt sie leise. 
 
 „Ich habe bis zur Abreise auf deine Flasche gewartet! Ich dachte, du wolltest nicht mehr mit mir spielen. Danach wollte ich nicht mehr herkommen.“
 
-Mats stellt die alte Flasche auf den Tisch. „Bestimmt hat sie zwischen den Felsen festgesteckt, bis der Sturm kam.“
+Mats stellt die alte Flasche auf den Tisch. „Die Flasche hat bestimmt zwischen den Felsen festgesteckt, bis der Sturm kam.“
 
 Wilma und Emil schauen einander an. Erst schüttelt Wilma den Kopf. Dann müssen die beiden lachen.
 
@@ -44,7 +44,7 @@ Mats und Jette prusten los. „Noch mal! Aber diesmal spielen wir alle mit“, r
 
 „Zwei gegen zwei!“, sagt Wilma und rückt die Stühle zurecht. „Und in Zukunft rufen wir an.“
 
-Seitdem hört man manchmal wieder ein lautes Wummmm von der Insel. „Jetzt streiten sie wieder!“, sagen die Leute im Hafen. Mats grinst. Er weiß genau, was das Donnern bedeutet: Das Spiel hat begonnen."""
+Seitdem hört man manchmal wieder ein lautes Wummmm von der Insel. „Jetzt streiten sie wieder!“, sagen die Leute im Hafen. Mats grinst und formt mit der Hand ein Fernrohr. Er schaut zur Insel hinüber. Er weiß genau, was das Donnern bedeutet: Das Spiel hat begonnen."""
 
 def opt(symbol,label,visual=None,pattern=None,**extra):
  return {"symbol":symbol,"label":label,**({"visual":visual} if visual else {}),**({"pattern":pattern} if pattern else {}),**extra}
@@ -86,7 +86,7 @@ Zu Hause erzählen sie Wilma von ihrem geplanten Ausflug.
 
 Wilma blickt lange zur Insel hinüber. „Wenn ihr am kleinen Steg anlegt, grüßt mir die Insel“, sagt sie leise. Mats wundert sich. Warum klingt Uroma auf einmal so traurig?
 
-Jette steckt die Karte und die Flasche in ihre Tasche. Mit Schwimmwesten fahren sie zum kleinen Steg an der Ankerbucht. Dort macht Jette das Boot fest. Ein kleines blaues Boot schaukelt ein Stück weiter in der Bucht. Mats hält sein Hand-Fernrohr vors Auge. „Mal sehen, was die Piraten versteckt haben!“""",
+Jette steckt die Karte und die Flasche in ihre Tasche. Mit Schwimmwesten fahren sie zum kleinen Steg an der Ankerbucht. Dort macht Jette das Boot fest. Ein kleines blaues Boot schaukelt ein Stück weiter in der Bucht. Mats schaut durch sein Hand-Fernrohr. „Mal sehen, was die Piraten versteckt haben!“""",
 "Vergleicht den Umriss der Insel mit den drei Formen.","Wo ist das Zeichen für den sicheren Anlegeplatz?",visualClue="landing",childTask="Welcher Weg führt zum sicheren Anlegeplatz?"),
 st("Das Ungeheuer am Strand","🦀","Der Strand mit dem seltsamen Ungeheuer","🪵","Das Ungeheuer besteht aus Treibholz und Kochtöpfen.",
 """Hinter dem Steg laufen Mats und Jette über den Sand, bis sie vor einem großen Ungeheuer stehen. Es hat ein gewaltiges Maul, das weit offen steht, und doch bewegt es sich keinen Millimeter.
