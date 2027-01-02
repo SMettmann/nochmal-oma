@@ -28,29 +28,40 @@ function makeHarness(){
  return{images,timers,pick,run,view,flush,requested,pending,ready,finish};
 }
 (async()=>{
+ // Basic single-atlas question.
  let h=makeHarness();h.run("navigate('kind',3)");
  assert.equal(h.images.length,1);assert.doesNotMatch(h.view(),/data-choice=/);
  h.run("heard=true;render()");h.pending();
  h.run("choose(0,{})");assert.equal(h.run('picked.length'),0);
  let im=h.requested('piraten-symbole');im.onload();await h.flush();h.pending();
  im.decoded();await h.flush();h.ready();h.run("choose(0,{})");assert.equal(h.run('chapterDone()'),true);
- console.log('PASS: alle Optionen erst nach Dekodierung; keine Wahl davor.');
- h=makeHarness();h.run("navigate('kind',3);heard=true;render()");
- h.requested('piraten-symbole').onerror();await h.flush();
- assert.match(h.view(),/Bilder erneut laden/);assert.doesNotMatch(h.view(),/data-choice=/);
- h.pick('#retry-images').listeners.click();assert.equal(h.images.length,2);h.pending();
- await h.finish(h.requested('piraten-symbole'));h.ready();
- console.log('PASS: fehlerhaftes Bild erneut laden.');
+ // Landing map needs both atlases. No clue or options until both decode.
+ h=makeHarness();h.run("navigate('kind',1);heard=true;render()");assert.equal(h.images.length,2);
+ h.pending();assert.doesNotMatch(h.view(),/landing-map/);
+ await h.finish(h.requested('piraten-kartenzeichen'));h.pending();assert.doesNotMatch(h.view(),/landing-map/);
+ await h.finish(h.requested('piraten-symbole'));h.ready();assert.match(h.view(),/landing-map/);
+ console.log('PASS: alle Optionen und Karte erst nach Dekodierung; keine Wahl davor.');
+ // Retry only failed atlas, not successful one.
+ h=makeHarness();h.run("navigate('kind',1);heard=true;render()");
+ await h.finish(h.requested('piraten-symbole'));h.requested('piraten-kartenzeichen').onerror();await h.flush();
+ assert.match(h.view(),/Bilder erneut laden/);assert.doesNotMatch(h.view(),/data-choice=|landing-map/);
+ h.pick('#retry-images').listeners.click();assert.equal(h.images.length,3);h.pending();
+ await h.finish(h.requested('piraten-kartenzeichen'));h.ready();assert.match(h.view(),/landing-map/);
+ console.log('PASS: fehlerhaftes Bild erneut laden; vollständiges Bildmaterial.');
  h=makeHarness();h.run("navigate('kind',3);heard=true;render()");
  const failing=h.requested('piraten-symbole');failing.onload();failing.decodeFailed(new Error('decode'));await h.flush();
  assert.match(h.view(),/Bilder erneut laden/);
  h=makeHarness();h.run("navigate('kind',3);heard=true;render()");
- const [timer]=[...h.timers.values()].filter(x=>x.ms===20000);timer.fn();await h.flush();
- assert.match(h.view(),/Bilder erneut laden/);
- h=makeHarness();h.run("navigate('kind',3);heard=true;render();navigate('kind',2);heard=true;render()");
- h.ready();const snapshot=h.view();await h.finish(h.requested('piraten-symbole'));assert.equal(h.view(),snapshot);assert.equal(h.run('step'),2);
+ const [timer]=[...h.timers.values()].filter(x=>x.ms===20000);timer.fn();await h.flush();assert.match(h.view(),/Bilder erneut laden/);
+ // Late request must not alter another station.
+ h=makeHarness();h.run("navigate('kind',1);heard=true;render();navigate('kind',5);heard=true;render()");
+ h.ready();const snapshot=h.view();await h.finish(h.requested('piraten-symbole'));await h.finish(h.requested('piraten-kartenzeichen'));assert.equal(h.view(),snapshot);assert.equal(h.run('step'),5);
+ // Adult picture choices, no image file required in fleet-count diagram.
  h=makeHarness();h.run("navigate('oma',1)");h.pending();await h.finish(h.requested('piraten-symbole'));h.ready();
- h=makeHarness();h.run("navigate('oma',5)");h.ready();assert.equal(h.images.length,0);
- h=makeHarness();h.run("navigate('kind',0)");assert.equal(h.images.length,1);await h.finish(h.requested('piraten-symbole'));h.run("navigate('kind',3);heard=true;render()");h.ready();assert.equal(h.images.length,1);
+ h=makeHarness();h.run("navigate('oma',6)");h.ready();assert.equal(h.images.length,0);
+ // Prologue preloads all three atlases and subsequent chapters reuse them.
+ h=makeHarness();h.run("navigate('kind',0)");assert.equal(h.images.length,3);
+ for(const img of h.images)await h.finish(img);
+ for(const n of [1,2,3,4,5,6]){h.run(`navigate('kind',${n});heard=true;render()`);h.ready();assert.equal(h.images.length,3);}
  console.log('PASS: Dekodierungsfehler, Timeout, Kapitelwechsel, beide Rollen und Cache.');
 })().catch(err=>{console.error(err);process.exitCode=1;});

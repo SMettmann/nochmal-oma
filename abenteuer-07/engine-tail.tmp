@@ -10,8 +10,15 @@ let copyReset=0, revision=0;
 // Cache successes for the entire visit; a failed picture may be retried.
 const choiceImageCache=new Map();
 const choiceAtlas='assets/piraten-symbole.webp';
+const mapAtlas='assets/piraten-kartenzeichen.webp';
+const pendantAtlas='assets/piraten-anhaenger.webp';
 function choiceImagePaths(options){
- return [...new Set(options.filter(o=>o.visual).map(o=>choiceAtlas))];
+ return [...new Set(options.flatMap(o=>{
+  if(o.route)return [choiceAtlas,mapAtlas];
+  if(o.half||o.visual?.startsWith('map-'))return [mapAtlas];
+  if(o.pendant)return [pendantAtlas];
+  return o.visual?[choiceAtlas]:[];
+ }))];
 }
 function currentOptions(){
  if(page!=='game'||step<1||step>STATIONS.length)return [];
@@ -79,7 +86,7 @@ function url(r, s){
  return u.href;
 }
 function resetLogic(){revision++;picked=[];errors=0;hint=0;solved=false;busy=false;heard=false;confirmed=false;feedback='';}
-function returnToListening(){revision++;heard=false;busy=false;hint=0;errors=0;feedback='';}
+function returnToListening(){revision++;heard=false;busy=false;picked=[];hint=0;errors=0;feedback='';}
 function navigate(r,s=0,replace=false){
  const dest=url(r,s);
  (replace?history.replaceState:history.pushState).call(history,{},'',dest);
@@ -95,7 +102,7 @@ function homeView(){
  return `<section class="home">
    <div class="home-art"><img alt="Flaschenpost am Strand einer geheimnisvollen Pirateninsel" src="assets/piraten-cover.webp"><div class="art-caption">Eine Flaschenpost, eine Insel und ein großes Geheimnis.</div></div>
    <div class="home-content">
-    <div class="eyebrow">Kollektion 1 · Abenteuer 05 · Testversion 0.1</div>
+    <div class="eyebrow">Kollektion 1 · Abenteuer 05 · Testversion 0.3</div>
     <h1>Das Geheimnis der Pirateninsel</h1>
     <p class="lead">Eine Flaschenpost führt euch auf eine geheimnisvolle Insel. Entschlüsselt Zeichen und folgt der Karte – nur gemeinsam entdeckt ihr, was die Piraten dort verborgen haben.</p>
     <div class="chips"><span>2 Spieler</span><span>6–7 Jahre + Erwachsene</span><span>ca. 20–30 Min.</span></div>
@@ -131,16 +138,50 @@ function introView(){
    </div>
   </section>`;
 }
+function mapIcon(name,extra=''){
+ return `<span class="map-icon map-${e(name)} ${e(extra)}" aria-hidden="true"></span>`;
+}
+function halfIcon(name,side){
+ return `<span class="puzzle-half ${e(side)}" aria-hidden="true">${mapIcon(name)}</span>`;
+}
+function fleetVisual(kind){
+ const counts=kind==='blue-short'?[2,3]:kind==='red-short'?[3,2]:[3,3];
+ return `<span class="fleet-diagram" aria-hidden="true">${counts.map((n,i)=>`<span class="fleet-row ${i?'red':'blue'}">${Array.from({length:n},()=>'<span class="fleet-boat"><i></i></span>').join('')}</span>`).join('')}</span>`;
+}
+function childClue(s){
+ // Show the map/pieces only when every required picture has been decoded.
+ if(choiceImageState(s.childOptions)!=='ready')return '';
+ if(s.visualClue==='landing')return `<div class="visual-clue landing-map" role="img" aria-label="Karte der Insel mit drei möglichen Wegen: links zu Felsen, oben zur großen Welle, rechts zum Anker.">
+ <span class="piraten-picto boot-island landing-island" aria-hidden="true"></span>
+ <span class="landing-path path-reef" aria-hidden="true"></span><span class="landing-path path-wave" aria-hidden="true"></span><span class="landing-path path-anchor" aria-hidden="true"></span>
+ ${mapIcon('reef','mark-reef')}${mapIcon('wave','mark-wave')}${mapIcon('anchor','mark-anchor')}${mapIcon('boat','mark-boat')}
+ </div>`;
+ if(s.visualClue==='reverse')return `<div class="visual-clue reverse-map" role="img" aria-label="Drei Wege: links Palmen, in der Mitte Sand, rechts Schilf. Der eingezeichnete Pfeil zeigt nach links zu den Palmen. Darunter ist ein Krebs.">
+ <div class="path-landmarks">${mapIcon('palms')}${mapIcon('sand')}${mapIcon('reeds')}</div>
+ <div class="direction-track"><span class="drawn-arrow" aria-hidden="true">←</span><span class="trail-neutral" aria-hidden="true"></span></div>
+ ${mapIcon('crab','crab-mark')}
+ </div>`;
+ if(s.visualClue==='water')return '<div class="visual-clue water-code" role="img" aria-label="Ein Bogen über einer kleinen Wellenlinie"><span class="water-arch" aria-hidden="true"></span><span class="water-line" aria-hidden="true">∿∿</span></div>';
+ if(s.visualClue==='fold')return `<div class="visual-clue fold-clue" role="img" aria-label="Vordere Hälfte eines Tieres mit Kopf und dem Anfang eines runden Panzers. Die rechte Hälfte fehlt.">${halfIcon('turtle','left')}<span class="missing-half" aria-hidden="true">?</span></div>`;
+ return '';
+}
 function optionVisual(opt,small=false){
+ if(opt.route)return `<span class="route-option" aria-hidden="true">${mapIcon('boat')}<span class="route-arrow">→</span>${mapIcon(opt.route)}</span>`;
+ if(opt.half)return halfIcon(opt.half,'right');
+ if(opt.fleet)return fleetVisual(opt.fleet);
+ if(opt.pendant)return `<span class="pendant-picto pendant-${e(opt.pendant)}" aria-hidden="true"></span>`;
+ if(opt.visual?.startsWith('map-'))return mapIcon(opt.visual.slice(4),'option-map-icon');
  if(opt.pattern)return `<span class="piraten-code" aria-hidden="true">${opt.pattern.map(v=>`<span>${e(v)}</span>`).join('')}</span>`;
  if(opt.visual) return `<span class="piraten-picto ${e(opt.visual)}${small?' mini':''}" aria-hidden="true"><span class="p-shape"></span><span class="p-detail"></span><span class="p-extra"></span></span>`;
  return `<span class="symbol" aria-hidden="true">${e(opt.symbol)}</span>`;
 }
+function isCodePuzzle(){return page==='game'&&role==='kind'&&STATIONS[step-1].childCorrect.length>1;}
 function renderOption(opt,i){
  const isPicked=picked.includes(i);
  const target=role==='oma'?STATIONS[step-1].adultCorrect:STATIONS[step-1].childCorrect[picked.length];
- const highlight=!solved&&!isPicked&&hint>=2&&target===i;
- return `<button class="option${isPicked?' picked':''}${highlight?' hint':''}" data-choice="${i}" ${solved||isPicked?'disabled':''} aria-label="${e(opt.label)}">${optionVisual(opt)}<span class="opt-text">${e(opt.label)}</span></button>`;
+ const code=isCodePuzzle();
+ const highlight=!solved&&!isPicked&&hint>=2&&target===i&&(!code||picked.every((v,k)=>v===STATIONS[step-1].childCorrect[k]));
+ return `<button class="option${isPicked?(code&&!solved?' code-selected':' picked'):''}${highlight?' hint':''}" data-choice="${i}" ${solved||isPicked?'disabled':''} aria-label="${e(opt.label)}">${optionVisual(opt)}<span class="opt-text">${e(opt.label)}</span></button>`;
 }
 function taleCard(text, part, adult){
  return `<article class="reading-card" aria-label="Geschichte"><div class="reading-heading"><span aria-hidden="true">📖</span><strong>${adult?'Laut vorlesen':'Die Geschichte'} · ${part}</strong></div><p class="reading-text">${e(text)}</p></article>`;
@@ -155,21 +196,21 @@ function gameView(){
  const art=adult?`<div class="scene-adult"><div class="book-page"><div class="book-symbol" aria-hidden="true">📖 ${s.emblem}</div><strong>Euer Piratenbuch</strong><small>Kapitel ${step} · Nur für dich</small></div></div>`:
  `<div class="scene-art scene-${step-1}" role="img" aria-label="${e(s.place + ". " + s.hint)}"></div>`;
  const choices=choiceSetMarkup(options,options.length===4?'four':!adult&&s.childCorrect.length>1?'sequence-options':'');
- const seq=!adult&&s.childCorrect.length>1?`<div class="sequence" aria-label="${picked.length} von ${s.childCorrect.length} gewählt">Reihenfolge ${s.childCorrect.map((_,i)=>`<span class="seq-slot ${picked[i]!==undefined?'filled':''}">${picked[i]!==undefined?optionVisual(options[picked[i]],true):i+1}</span>`).join('')}</div>`:'';
+ const seq=isCodePuzzle()?`<div class="code-machine"><div class="code-dials" role="group" aria-label="Drehscheiben: ${picked.length} von 3 eingestellt">${s.childCorrect.map((_,i)=>`<div class="dial-position"><span class="code-dial ${picked[i]!==undefined?'filled':''}">${picked[i]!==undefined?optionVisual(options[picked[i]],true):'?'}</span><small>${i+1}</small></div>`).join('')}</div><div class="code-actions"><button class="secondary" id="undo-code" ${picked.length?'':'disabled'}>↶ Zurück</button><button class="primary" id="check-code" ${picked.length===s.childCorrect.length?'':'disabled'}>🔑 Code prüfen</button></div></div>`:'';
  let body='';
  if(done){
-   body=`${pastStory(s,true)}${taleCard(s.success,'3 · Weiter geht’s',adult)}<div class="reader-controls"><span class="reader-label">${adult?'Nur für dich · Nicht vorlesen':'Gemeinsam weiter'}</span><p>${adult?'Lies den Schluss dieses Kapitels vor. Wenn ihr beide fertig seid, sag: „Tipp auf den Pfeil.“ Dann geht ihr gemeinsam weiter.':'Sag Oma oder Opa, dass du es geschafft hast! Hör erst den Schluss an. Wechselt dann zusammen.'}</p><button class="primary${adult?'':' child-next'}" id="next">${adult?(step===6?'Gemeinsam zum Finale →':'Beide bereit? Weiter →'):'<span aria-hidden="true">➡</span><span class="sr-only">Weiter, wenn beide bereit sind</span>'}</button></div>`;
+   body=`${pastStory(s,true)}${!adult&&s.visualClue==='fold'?'<div class="visual-clue completed-fold" role="img" aria-label="Die beiden Hälften ergeben eine Schildkröte">'+mapIcon('turtle')+'</div>':''}${taleCard(s.success,'3 · Weiter geht’s',adult)}<div class="reader-controls"><span class="reader-label">${adult?'Nur für dich · Nicht vorlesen':'Gemeinsam weiter'}</span><p>${adult?'Lies den Schluss dieses Kapitels vor. Wenn ihr beide fertig seid, sag: „Tipp auf den Pfeil.“ Dann geht ihr gemeinsam weiter.':'Sag Oma oder Opa, dass du es geschafft hast! Hör erst den Schluss an. Wechselt dann zusammen.'}</p><button class="primary${adult?'':' child-next'}" id="next">${adult?(step===6?'Gemeinsam zum Finale →':'Beide bereit? Weiter →'):'<span aria-hidden="true">➡</span><span class="sr-only">Weiter, wenn beide bereit sind</span>'}</button></div>`;
  }else if(adult&&solved){
    const answer=s.childCorrect.map(i=>s.childOptions[i]);
    body=`${pastStory(s,false)}${taleCard(s.storyHint,'2 · Der Hinweis',true)}
-     <aside class="private-solution"><span class="reader-label">🔒 Nur für dich · Nicht vorlesen</span><span class="solution-caption">Richtige Lösung des Kindes</span><div class="answer-chips">${answer.map((a,i)=>`<span>${answer.length>1?(i+1)+'. ':''}${e(a.label)}</span>`).join('')}</div><p class="listen-cue"><img class="listen-mini" src="../assets/mumpf-lauscht.webp" alt=""> Sag nach dem Vorlesen: „Jetzt tipp auf den kleinen Drachen.“ Lass das Kind selbst lösen. Falls es Hilfe braucht: ${e(LISTEN_HELP[step-1])} Nach zwei Fehlversuchen leuchtet das passende Bild beim Kind golden.</p></aside>
+     <aside class="private-solution"><span class="reader-label">🔒 Nur für dich · Nicht vorlesen</span><span class="solution-caption">Richtige Lösung des Kindes</span><div class="answer-chips">${answer.map((a,i)=>`<span>${answer.length>1?(i+1)+'. ':''}${e(a.label)}</span>`).join('')}</div><p class="listen-cue"><img class="listen-mini" src="../assets/mumpf-lauscht.webp" alt=""> Sag nach dem Vorlesen: „Jetzt tipp auf den kleinen Drachen.“ Lass das Kind selbst lösen. Falls es Hilfe braucht: ${e(LISTEN_HELP[step-1])} ${s.childCorrect.length>1?'Nach zwei geprüften falschen Codes leuchtet das nächste passende Zeichen golden.':'Nach zwei Fehlversuchen leuchtet das passende Bild beim Kind golden.'}</p></aside>
      <button class="primary" id="confirm-child">Kind hat es geschafft →</button>`;
  }else if(adult){
    body=`${taleCard(s.intro,'1 · Entdecken',true)}<div class="reader-controls"><span class="reader-label">Nur für dich · Nicht vorlesen</span><p>Warte nach dem Vorlesen auf die Antwort deines Kindes. Wähle das passende Bild. Wenn es nur zeigt oder nicht weiterweiß: ${e(ADULT_HELP[step-1])}</p><div class="challenge-label">${e(s.adultPrompt)}</div>${choices}</div>`;
  }else if(!heard){
    body=`${taleCard(s.intro,'1 · Entdecken',false)}<div class="reader-controls"><b>👀 Schau und erzähl</b><p>Schau aufs Bild: ${e(s.childPrompt)} Sag es Oma oder Opa und hör dann gut zu!</p>${hint?`<div class="clue-card"><span class="clue-symbol" aria-hidden="true">${e(s.hintIcons)}</span><div><small>Bildhilfe</small><strong>${e(s.hint)}</strong></div></div>`:''}<button class="primary heard-button" id="heard" aria-label="Lauschender Drache – Hinweis gehört"><img src="../assets/mumpf-lauscht.webp" alt="" width="384" height="384"></button></div>`;
  }else{
-   body=`${pastStory(s,false)}<div class="reader-controls child-challenge"><b>Was hast du gehört?</b><p>${s.childCorrect.length>1?'Tippe auf die Bilder in der richtigen Reihenfolge.':'Tippe auf das passende Bild.'}</p>${seq}${choices}<button class="plain-button listen-again" id="listen-again">↶ Ich möchte noch zuhören</button></div>`;
+   body=`${pastStory(s,false)}<div class="reader-controls child-challenge"><b>Was hast du gehört?</b><p>${e(s.childTask|| (s.childCorrect.length>1?'Tippe auf die Bilder in der richtigen Reihenfolge.':'Tippe auf das passende Bild.'))}</p>${childClue(s)}${seq}${choices}<button class="plain-button listen-again" id="listen-again">↶ Ich möchte noch zuhören</button></div>`;
  }
  return `<div class="role-status"><span class="role-pill">${adult?'📖 Piratenbuch':'🧭 Insel-Entdecker'}</span><div class="progress-dots" aria-label="Station ${step} von 6">${progress}<span>${step}/6</span></div></div>
  <section class="stage ${adult?'adult-stage':'child-stage'}">
@@ -183,7 +224,7 @@ function gameView(){
  </div></section>`;
 }
 function endView(){
- return `<section class="end"><img src="assets/piraten-finale.webp" alt="Das Geheimnis der Pirateninsel ist gelüftet."><div class="end-body"><div class="eyebrow">Gemeinsam geschafft</div><h1>Das Geheimnis ist gelüftet!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Piratengruß</b><p>Wenn ihr Lust habt, formt mit eurer Hand ein Fernrohr, schaut euch an und winkt. Vielleicht wird das euer eigener Piratengruß für den nächsten Anruf.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
+ return `<section class="end"><img src="assets/piraten-finale-v02.webp" alt="Das Geheimnis der Pirateninsel ist gelüftet."><div class="end-body"><div class="eyebrow">Gemeinsam geschafft</div><h1>Das Geheimnis ist gelüftet!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Piratengruß</b><p>Wenn ihr Lust habt, formt mit eurer Hand ein Fernrohr, schaut euch an und winkt. Vielleicht wird das euer eigener Piratengruß für den nächsten Anruf.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
 }
 function render(scroll=false){
  // Start loading during the prologue or initial spoken section, before choices appear.
@@ -197,6 +238,8 @@ function render(scroll=false){
  const on=(id,fn)=>{const a=document.querySelector('#'+id);if(a)a.addEventListener('click',fn)};
  on('heard',()=>{heard=true;hint=0;feedback='';render();app.querySelector('.child-challenge')?.scrollIntoView({block:'nearest',behavior:'smooth'});app.querySelector('[data-choice]')?.focus();});
  on('retry-images',()=>{preloadChoiceImages(currentOptions(),true);render();});
+ on('undo-code',()=>{if(isCodePuzzle()&&!solved&&heard&&picked.length){picked.pop();feedback='';render();}});
+ on('check-code',checkCode);
  on('listen-again',()=>{returnToListening();render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});});
  app.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>navigate(role,Number(b.dataset.jump))));
  on('confirm-child',()=>{if(role==='oma'&&solved&&!confirmed){confirmed=true;feedback='';render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});}});
@@ -209,9 +252,26 @@ function render(scroll=false){
  });
  app.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.choice),b)));
 }
+function checkCode(){
+ if(!isCodePuzzle()||solved||!heard)return;
+ const s=STATIONS[step-1];
+ if(picked.length!==s.childCorrect.length)return;
+ if(picked.every((v,i)=>v===s.childCorrect[i])){
+   solved=true;errors=0;hint=0;feedback='Klick! Der Code stimmt. Die Tür geht auf!';render();
+   app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'smooth'});
+ }else{
+   errors++;hint=errors>=2?2:0;picked=[];
+   feedback=errors>=2?'Schaut gemeinsam auf die goldene Markierung.':s.wrong;
+   render();
+ }
+}
 function choose(index,button){
  if (page!=='game'||solved||busy||picked.includes(index)||(role==='kind'&&!heard)||choiceImageState(currentOptions())!=='ready')return;
  const s=STATIONS[step-1], adult=role==='oma', answer=adult?[s.adultCorrect]:s.childCorrect;
+ if(isCodePuzzle()){
+   if(picked.length>=answer.length)return;
+   picked.push(index);feedback='';render();return;
+ }
  if(index===answer[picked.length]){
    picked.push(index);errors=0;hint=0;
    solved=picked.length===answer.length;

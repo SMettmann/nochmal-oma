@@ -31,9 +31,23 @@ for(let i=0;i<6;i++){
     run(`choose(${answer[0]}, {})`);assert.equal(run('picked.length'),0);
     run('heard=true;render()');has('data-choice=');has('id="listen-again"');lacks(clue);lacks(ending);
   } else {has('Laut vorlesen');has('Nicht vorlesen');has('data-choice=');}
-  const wrong=(answer[0]+1)%3;for(let j=0;j<2;j++)run(`choose(${wrong},{classList:{add(){}},setAttribute(){}})`);
-  assert.equal(run('solved'),false);has('option hint');
-  for(const [j,a] of answer.entries()){run(`choose(${a},{})`);if(j<answer.length-1){assert.equal(run("solved"),false);lacks("id=\"next\"");has("sequence");assert.equal(run("picked.length"),j+1);}}
+  const wrong=(answer[0]+1)%3;
+  if(role==='kind'&&answer.length===3){
+   // A selected symbol is not evaluated before all three are set and checked.
+   for(let j=0;j<2;j++){
+    run('choose(0,{});choose(1,{});choose(2,{})');
+    assert.equal(run('picked.length'),3);assert.equal(run('solved'),false);
+    has('code-selected');lacks('id="next"');
+    run('checkCode()');assert.equal(run('solved'),false);assert.equal(run('picked.length'),0);
+   }
+   has('option hint');
+   for(const a of answer){run(`choose(${a},{})`);assert.equal(run('solved'),false);has('code-dials');lacks('id="next"');}
+   run('checkCode()');
+  }else{
+   for(let j=0;j<2;j++)run(`choose(${wrong},{classList:{add(){}},setAttribute(){}})`);
+   assert.equal(run('solved'),false);has('option hint');
+   for(const a of answer)run(`choose(${a},{})`);
+  }
   assert.equal(run('solved'),true);
   if(role==='oma'){
     assert.equal(run('chapterDone()'),false);has('id="confirm-child"');has('class="private-solution"');has(clue);lacks(ending);lacks('id="next"');
@@ -48,7 +62,7 @@ for(let i=0;i<6;i++){
 for(const role of ["kind","oma"]){run(`navigate('${role}',7)`);has('Das Geheimnis ist gelüftet!');has('Euer Piratengruß');has('Wenn ihr Lust habt');}
 run("navigate('kind',1)");assert.match(location.search,/rolle=kind&s=1/);for(const role of ["kind","oma"]){run(`navigate('${role}',0)`);has('id="begin"');has('Die Geschichte beginnt');}run('navigate(null)');has('Ich bin das Kind');
 
-const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v01.md"),"utf8");
+const md=fs.readFileSync(require("node:path").join(__dirname,"../geschichte-v03.md"),"utf8");
 const sections=md.split(/^#{2,3} .*\n\n/gm).slice(1).map(s=>s.trim()).filter(Boolean);
 assert.deepEqual(sections,Array.from(run("[PROLOG,...STATIONS.flatMap(s=>[s.intro,s.storyHint,s.success]),END_STORY]")));
 assert.equal(sections.length,20);
@@ -57,14 +71,37 @@ console.log("PASS: alle 6 Kapitel, 12 Rollen-Kapitel-Kombinationen und Finale; T
 
 
 
-assert.deepEqual(Array.from(adult),[1,0,2,1,2,0]);
-assert.deepEqual(Array.from(child,c=>Array.from(c)),[[2],[1],[0],[2],[1,2,0],[2]]);
+assert.deepEqual(Array.from(adult),[1,0,2,1,2,1]);
+assert.deepEqual(Array.from(child,c=>Array.from(c)),[[2],[2],[0],[2],[1,2,0],[2]]);
 const path=require("node:path");
-for(const asset of ["piraten-cover.webp","piraten-szenen.webp","piraten-symbole.webp","piraten-finale.webp","piraten-tuer.webp","piraten-spielzimmer.webp"]) assert.ok(fs.existsSync(path.join(__dirname,"../assets",asset)),asset);
+for(const asset of ["piraten-cover.webp","piraten-szenen.webp","piraten-symbole.webp","piraten-finale-v02.webp","piraten-tuer.webp","piraten-spielzimmer-v02.webp","piraten-kartenzeichen.webp","piraten-anhaenger.webp"]) assert.ok(fs.existsSync(path.join(__dirname,"../assets",asset)),asset);
 const css=fs.readFileSync(path.join(__dirname,"../style.css"),"utf8");
-for(const o of Array.from(run("STATIONS.flatMap(s=>[...s.adultOptions,...s.childOptions])"))) if(o.visual) assert.ok(css.includes(".piraten-picto."+o.visual+"{"),o.visual);
-assert.match(run("STATIONS[1].storyHint"),/genau in die entgegengesetzte Richtung/);
-assert.match(run("STATIONS[4].storyHint"),/Erstes der Blitz, danach die Welle und zum Schluss das kleine Schiff/);
-assert.match(run("STATIONS[5].success"),/Flasche.*Jetzt bist du dran/s);
+for(const o of Array.from(run("STATIONS.flatMap(s=>[...s.adultOptions,...s.childOptions])"))) if(o.visual) assert.ok(css.includes(o.visual.startsWith("map-")?".map-icon."+o.visual+"{":".piraten-picto."+o.visual+"{"),o.visual);
+assert.match(run("STATIONS[1].storyHint"),/genau das Gegenteil/);
+assert.match(run("STATIONS[4].storyHint"),/Blitz vor der Welle.*Schiff direkt hinter der Welle/);
+assert.match(run("STATIONS[5].success"),/Einladung: eine Karte in einer Flasche.*auf der anderen Seite der Bucht/s);
 assert.doesNotMatch(html,/Dino-Buch|Lumi|dino-cover|dino-symbole/);
 console.log("PASS: zwölf Aufgaben, Codefolge, Textanschlüsse, Bildklassen und Dateien.");
+
+// Visual clues are present in the child solution stage only, not before listening.
+for(const [chapter,cls] of [[1,'landing-map'],[2,'reverse-map'],[3,'water-code'],[4,'fold-clue']]){
+ run(`navigate('kind',${chapter})`);lacks(cls);run('heard=true;render()');has(cls);
+ run(`navigate('oma',${chapter})`);lacks(cls);
+}
+run("navigate('kind',4);heard=true;render()");has('puzzle-half left');has('puzzle-half right');lacks('completed-fold');run("choose(2,{})");has('completed-fold');
+run("navigate('oma',6)");has('fleet-diagram');
+assert.match(run("PROLOG"),/Seit sieben Sommern ist es still/);
+assert.match(run("STATIONS[5].success"),/Ich habe den Gong gehört/);
+assert.match(run("STATIONS[5].success"),/Bei jedem Zug geht es genau ein Feld weiter/);
+assert.match(run("END_STORY"),/sieben Jahren gewonnen/);
+console.log('PASS: neue Karten, Faltbild, Flaschenpost-Zusammenhang, Brettspielregel und Code-Reihenfolge.');
+
+// Exhaustive lock regression: all six permutations, no intermediate validation.
+for(const code of [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]){
+ run("navigate('kind',5);heard=true;render()");run('checkCode()');assert.equal(run('solved'),false);
+ for(const a of code){run(`choose(${a},{})`);assert.equal(run('solved'),false);}
+ run('checkCode()');assert.equal(run('solved'),String(code)==='1,2,0');
+}
+run("navigate('kind',5);heard=true;render();choose(1,{});returnToListening()");
+assert.equal(run('picked.length'),0);assert.equal(run('heard'),false);
+console.log('PASS: alle sechs Codefolgen, Prüfung erst nach vollständiger Auswahl, erneutes Zuhören.');

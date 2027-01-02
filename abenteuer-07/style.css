@@ -370,3 +370,82 @@ body{background:radial-gradient(ellipse at 87% 4%,#fff0c8 0%,transparent 55%),va
 
 .scene-art.scene-5{background-image:url('assets/piraten-spielzimmer.webp');background-size:100% 100%;background-position:center}
 .piraten-code{font-variant-emoji:emoji}
+
+/* V0.2: true visual deductive puzzles, all images share consistent symbols. */
+.map-icon{display:inline-block;width:clamp(56px,8vw,95px);aspect-ratio:1;border-radius:10px;flex-shrink:0;vertical-align:middle;background-image:url('assets/piraten-kartenzeichen.webp');background-repeat:no-repeat;background-size:400% 300%;background-color:#f8eed7}
+.map-icon.map-reef{background-position:0 0}
+.map-icon.map-wave{background-position:33.33333% 0}
+.map-icon.map-anchor{background-position:66.66667% 0}
+.map-icon.map-palms{background-position:100% 0}
+.map-icon.map-reeds{background-position:0 50%}
+.map-icon.map-sand{background-position:33.33333% 50%}
+.map-icon.map-crab{background-position:66.66667% 50%}
+.map-icon.map-bridge{background-position:100% 50%}
+.map-icon.map-turtle{background-position:0 100%}
+.map-icon.map-snail{background-position:33.33333% 100%}
+.map-icon.map-fish{background-position:66.66667% 100%}
+.map-icon.map-boat{background-position:100% 100%}
+.visual-clue{background:#f9edce;border:1px solid #d5c9a4;border-radius:15px;position:relative;overflow:hidden;width:100%;margin:2px 0 7px;isolation:isolate}
+.landing-map{aspect-ratio:2.05;max-width:440px;align-self:center;justify-self:center;background:radial-gradient(ellipse at 50% 40%,#eef1d9,#c8e5e1 80%);border-color:#b3cbc2}
+.landing-map .landing-island{position:absolute;width:37%;max-width:none;left:31.5%;top:6%;border-radius:16px;z-index:2;box-shadow:0 1px 5px #5f765326}
+.landing-map .map-icon{position:absolute;width:20%;max-width:none;border:1px solid #b3bfa5;border-radius:12px;z-index:3;box-shadow:0 1px 4px #375c5323}
+.mark-reef{top:12%;left:5%}.mark-wave{right:5%;top:4%}.mark-anchor{right:5%;bottom:7%}.mark-boat{left:10%;bottom:5%}
+.landing-path{position:absolute;border-top:3px dashed #477789;z-index:1;transform-origin:left center;left:20%;bottom:24%;width:30%}
+.path-reef{width:24%;transform:rotate(-82deg)}
+.path-wave{width:65%;transform:rotate(-24deg)}
+.path-anchor{width:62%;transform:rotate(0)}
+.route-option{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;max-width:152px;min-height:56px}
+.route-option .map-icon{width:42%;max-width:62px;border-radius:7px}.route-arrow{font-size:clamp(15px,3vw,26px);font-weight:900;color:#386c73;line-height:1}
+.reverse-map{display:grid;gap:2px;padding:12px;max-width:440px;align-self:center;justify-self:center}
+.path-landmarks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;justify-items:center}
+.path-landmarks .map-icon{width:min(100%,77px);border:1px solid #dfcfab}
+.direction-track{height:30px;position:relative;display:grid;grid-template-columns:repeat(3,1fr);align-items:center}
+.drawn-arrow{font-size:46px;color:#24596a;line-height:.7;grid-column:1/3;justify-self:center;font-weight:900;letter-spacing:-.05em;transform:scaleX(1.7)}
+.trail-neutral{display:none}
+.reverse-map .crab-mark{width:58px;justify-self:center;border-radius:10px}
+.water-code{max-width:150px;aspect-ratio:1.75;display:flex;flex-direction:column;justify-content:center;align-items:center;justify-self:center;color:#346f81;gap:0}
+.water-arch{display:block;width:70px;height:24px;border:5px solid #52634e;border-bottom:none;border-radius:50px 50px 0 0}
+.water-line{font:bold 39px/.75 Georgia,serif;letter-spacing:-7px;transform:translateX(-4px)}
+.fold-clue{display:flex;align-items:stretch;justify-content:center;gap:0;padding:13px;max-width:260px;justify-self:center}
+.puzzle-half{width:clamp(38px,6.6vw,75px);aspect-ratio:1/2;position:relative;display:inline-block;overflow:hidden;background:#f8eed7;border:1px solid #c5b88f;border-radius:8px 0 0 8px;flex-shrink:0}
+.puzzle-half .map-icon{position:absolute;top:0;width:200%;max-width:none;height:100%;border-radius:0}
+.puzzle-half.left .map-icon{left:0}
+.puzzle-half.right .map-icon{right:0}
+.puzzle-half.right{border-radius:0 8px 8px 0;border-left:2px dashed #897d59}
+.fold-clue .puzzle-half{width:39%;max-width:83px}
+.missing-half{width:39%;max-width:83px;border:2px dashed #b6a780;border-left:none;border-radius:0 8px 8px 0;display:grid;place-items:center;color:#aa956b;font-size:33px;font-weight:800}
+.completed-fold{display:grid;place-items:center;padding:8px;max-width:174px;justify-self:center}.completed-fold .map-icon{width:100%;max-width:120px}
+.fleet-diagram{display:flex;flex-direction:column;justify-content:center;gap:7px;min-height:76px;width:100%;max-width:150px;box-sizing:border-box;padding:8px 4px;border-radius:10px;background:#f8edda;border:1px solid #ded2b5}
+.fleet-row{display:flex;justify-content:center;align-items:center;gap:3px;min-height:23px}
+.fleet-row.blue{--hull:#286097}.fleet-row.red{--hull:#ba4235}
+.fleet-boat{display:inline-block;width:clamp(16px,2.4vw,25px);height:23px;position:relative;flex-shrink:0}
+.fleet-boat::before{content:'';position:absolute;left:2px;right:2px;bottom:2px;height:8px;background:var(--hull);border-radius:0 0 6px 6px;border:1px solid #4d554160}
+.fleet-boat::after{content:'';position:absolute;width:1px;height:14px;left:50%;bottom:10px;background:#765331}
+.fleet-boat i{display:block;position:absolute;left:2px;bottom:10px;width:0;height:0;border-bottom:12px solid #e4c995;border-left:11px solid transparent;filter:drop-shadow(0 0 .4px #866133)}
+.pendant-picto{display:inline-block;width:clamp(56px,8vw,95px);aspect-ratio:1;border-radius:10px;flex-shrink:0;background-image:url('assets/piraten-anhaenger.webp');background-repeat:no-repeat;background-size:300% 100%;background-color:#f8eed7}
+.pendant-blue-boat{background-position:0 0}.pendant-red-shell{background-position:50% 0}.pendant-red-boat{background-position:100% 0}
+.scene-art.scene-5{background-image:url('assets/piraten-spielzimmer-v02.webp');background-size:100% 100%;background-position:center}
+@media(max-width:740px){
+ .map-icon,.pendant-picto{width:min(100%,80px)}
+ .fold-clue .puzzle-half{width:39%}
+ .landing-map .map-icon{width:20%;max-width:none}
+}
+@media(max-width:390px){
+ .route-option{gap:1px}.route-option .map-icon{width:40%}.route-arrow{font-size:15px}
+ .fleet-diagram{padding:5px 2px}.fleet-row{gap:0}.fleet-boat{width:16px}
+ .puzzle-half{width:38px}
+ .fold-clue .puzzle-half{width:39%}
+}
+
+/* V0.3: set three independent positions before checking the entire lock. */
+.code-machine{display:grid;gap:12px;padding:12px;background:#f8ecd5;border:1px solid #d5bd85;border-radius:16px}
+.code-dials{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2.4vw,16px)}
+.dial-position{display:grid;justify-items:center;gap:3px;flex:0 1 74px;min-width:0}
+.code-dial{width:100%;aspect-ratio:1;display:grid;place-items:center;border:4px double #9f6b35;background:radial-gradient(circle,#fff6e2 65%,#dfb975 100%);border-radius:50%;font-size:clamp(21px,5vw,36px);color:#785021;box-shadow:0 2px 3px #896a3b33}
+.code-dial.filled{border-color:#a5682a;background:#ffe8b7}
+.code-dial .symbol{font-size:inherit;line-height:1}
+.code-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;align-items:stretch}
+.code-actions button{margin:0!important;min-height:44px;padding:8px!important;font-size:14px}
+.code-selected{border-color:#a9793e!important;background:#f5e1bc!important;opacity:1!important;box-shadow:none!important}
+.code-selected::after{content:none}
+@media(max-width:350px){.code-machine{padding:9px}.code-actions{grid-template-columns:1fr}.code-dial{max-width:60px}}
