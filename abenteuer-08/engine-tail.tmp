@@ -1,0 +1,304 @@
+const app=document.querySelector('#app');
+const home=document.querySelector('#home-button');
+const about=document.querySelector('#about-dialog');
+let role=null, step=0;
+let picked=[], errors=0, hint=0, solved=false, busy=false, heard=false, confirmed=false;
+let feedback='';
+let page='home';
+let copyReset=0, revision=0;
+// Do not display individual choices before every required picture is decoded.
+// Cache successes for the entire visit; a failed picture may be retried.
+const choiceImageCache=new Map();
+const choiceAtlas='assets/schloss-symbole.webp';
+function choiceImagePaths(options){
+ return options.some(o=>o.visual||o.room||o.chair||o.pose||o.pot)?[choiceAtlas]:[];
+}
+function currentOptions(){
+ if(page!=='game'||step<1||step>STATIONS.length)return [];
+ const s=STATIONS[step-1];
+ return role==='oma'?s.adultOptions:s.childOptions;
+}
+function choiceImageState(options){
+ const entries=choiceImagePaths(options).map(path=>choiceImageCache.get(path)?.state);
+ if(entries.includes('error'))return 'error';
+ return entries.every(state=>state==='ready')?'ready':'loading';
+}
+function refreshChoicesWhenVisible(path){
+ // A load from a previous scene must not reset or navigate the current screen.
+ if(page!=='game'||solved||(!heard&&role==='kind')||!choiceImagePaths(currentOptions()).includes(path))return;
+ render();
+}
+function loadChoiceImage(path,retry=false){
+ const previous=choiceImageCache.get(path);
+ if(previous&&!(retry&&previous.state==='error'))return;
+ const img=new Image();
+ const entry={state:'loading',img,timer:null};
+ choiceImageCache.set(path,entry);
+ function finish(state){
+  if(choiceImageCache.get(path)!==entry||entry.state!=='loading')return;
+  clearTimeout(entry.timer);
+  entry.state=state;
+  Promise.resolve().then(()=>refreshChoicesWhenVisible(path));
+ }
+ img.onload=()=>{
+  // decode() ensures the complete picture is available, not only downloaded.
+  if(typeof img.decode==='function'){
+   try{Promise.resolve(img.decode()).then(()=>finish('ready'),()=>finish('error'));}
+   catch{finish('error');}
+  }else finish('ready');
+ };
+ img.onerror=()=>finish('error');
+ entry.timer=setTimeout(()=>finish('error'),20000);
+ img.src=path;
+}
+function preloadChoiceImages(options,retry=false){
+ for(const path of choiceImagePaths(options))loadChoiceImage(path,retry);
+}
+function choiceSetMarkup(options,extraClass=''){
+ const state=choiceImageState(options);
+ if(state==='loading')return '<div class="choice-status" role="status" aria-live="polite"><span class="choice-spinner" aria-hidden="true"></span><span>Bilder werden geladen …</span></div>';
+ if(state==='error')return '<div class="choice-status" role="status"><span>Die Bilder konnten nicht vollständig geladen werden.</span><button class="secondary" id="retry-images"><span aria-hidden="true">↻</span> Bilder erneut laden</button></div>';
+ return `<div class="options ${extraClass}">${options.map(renderOption).join('')}</div>`;
+}
+const e=(v)=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function params(){
+ const q=new URLSearchParams(location.search);
+ const r=q.get('rolle');
+ const s=q.get('s');
+ role=r==='kind'||r==='oma'?r:null;
+ if(!role){step=0;page='home';return;}
+ if(s==='ende'){step=7;page='end';return;}
+ const n=Number(s);
+ step=Number.isInteger(n)&&n>=1&&n<=6?n:0;
+ page=step?'game':'intro';
+}
+function url(r, s){
+ const u=new URL(location.href);
+ u.search='';u.hash='';
+ if(r){u.searchParams.set('rolle',r); if(s)u.searchParams.set('s',s===7?'ende':s);}
+ u.searchParams.set('v','010');
+ return u.href;
+}
+function resetLogic(){revision++;picked=[];errors=0;hint=0;solved=false;busy=false;heard=false;confirmed=false;feedback='';}
+function returnToListening(){revision++;heard=false;busy=false;picked=[];hint=0;errors=0;feedback='';}
+function navigate(r,s=0,replace=false){
+ const dest=url(r,s);
+ (replace?history.replaceState:history.pushState).call(history,{},'',dest);
+ params();resetLogic();render(true);
+}
+function copyLink(button,r){
+ const v=url(r,0);
+ const done=()=>{button.textContent='✓ Link kopiert';clearTimeout(copyReset);copyReset=setTimeout(()=>{if(button.isConnected)button.textContent='Link kopieren';},2500)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done).catch(()=>window.prompt('Mitspieler-Link zum Kopieren:',v));}
+ else window.prompt('Mitspieler-Link zum Kopieren:',v);
+}
+function homeView(){
+ return `<section class="home">
+   <div class="home-art"><img alt="Ida, Onkel Hummel und Baron vor einem verwunschenen Schloss" src="assets/schloss-cover.webp"><div class="art-caption">Ein Schloss, sieben Türen und ein rätselhaftes Geheimnis.</div></div>
+   <div class="home-content">
+    <div class="eyebrow">Kollektion 1 · Abenteuer 06 · Testversion 0.1</div>
+    <h1>Das Schloss der sieben Türen</h1>
+    <p class="lead">Über Nacht ist in Idas neuem Zuhause eine geheimnisvolle siebte Tür gewachsen. Und überall im Schloss fehlen Dinge! Helft Ida und Onkel Hummel, die Rätsel der Türen zu lösen.</p>
+    <div class="chips"><span>2 Spieler</span><span>6–7 Jahre + Erwachsene</span><span>ca. 25–35 Min.</span></div>
+    <p><strong>Wer spielt auf diesem Gerät?</strong></p>
+    <div class="role-buttons">
+      <a class="role-option" href="${e(url('kind',0))}" data-role="kind"><span class="role-icon">🧭</span><span><strong>Ich bin das Kind</strong><small>Entdecke die Schlossräume und öffne gemeinsam mit deiner Begleitung die geheimnisvollen Türen.</small></span><span class="role-arrow" aria-hidden="true">›</span></a>
+      <a class="role-option adult" href="${e(url('oma',0))}" data-role="oma"><span class="role-icon">📖</span><span><strong>Ich bin Oma, Opa oder Begleitung</strong><small>Lies die Geschichte aus dem Schlossbuch vor.</small></span><span class="role-arrow" aria-hidden="true">›</span></a>
+    </div>
+   </div>
+  </section>
+  <section class="how"><h3>So spielt ihr zusammen</h3><div class="how-steps">
+    <article><span class="num">1</span><span><strong>Ruft euch an.</strong>Telefon oder Videoanruf genügt.</span></article>
+    <article><span class="num">2</span><span><strong>Wählt eure Rollen.</strong>Jeder öffnet seinen eigenen Link.</span></article>
+    <article><span class="num">3</span><span><strong>Löst die Rätsel zusammen.</strong>Ihr braucht die Hinweise des anderen.</span></article>
+  </div></section>`;
+}
+function introView(){
+ const adult=role==='oma';
+ return `<section class="intro">
+   <div><img src="assets/schloss-cover.webp" alt="Das geheimnisvolle Schloss auf dem Hügel"></div>
+   <div class="intro-body">
+    <span class="role-pill">${adult?'📖 Schlossbuch':'🧭 Schloss-Entdecker'}</span>
+    <h1>${adult?'Du hast das Schlossbuch!':'Du bist Schloss-Entdecker!'}</h1>
+    ${adult?`<div class="invite"><strong>Zuerst: Ruft euch an.</strong><p>Schick diesen Link an dein Enkelkind. Damit öffnet sich direkt die Kinderrolle. Ein Telefonanruf mit Lautsprecher reicht.</p><button class="secondary copy-link" data-copy="kind">Link fürs Kind kopieren</button></div>`:''}
+    <div class="role-guide"><strong>${adult?'So spielt ihr zusammen':'So entdeckt ihr das Schloss'}</strong>
+      ${adult?`<ol><li>📖 Lies die cremefarbenen Geschichtentexte laut. Das Kind beschreibt sein Bild; du wählst das passende Bild im Buch.</li><li><img class="listen-mini" src="../assets/mumpf-lauscht.webp" alt=""> Lies den neuen Abschnitt vor. Sag danach: „Jetzt tipp auf den kleinen Drachen.“ Das Kind löst selbst.</li><li>✨ Bestätige, wenn das Kind fertig ist. Lies weiter. Erst wenn beide bereit sind, wechseln beide ins nächste Kapitel.</li></ol><p>Grüne Hinweise sind nur für dich. Die Geräte wechseln nicht automatisch.</p>`:`<div class="kid-rules"><span>👀 <b>Schau aufs Bild.</b></span><span>🗣️ <b>Erzähl, was du siehst.</b></span><span><img class="listen-mini" src="../assets/mumpf-lauscht.webp" alt=""> <b>Hör zu und tippe auf den kleinen Drachen, wenn Oma oder Opa fertig ist.</b></span></div>`}
+    </div>
+    <div class="prolog reading-card"><span class="reading-heading">${adult?'📖 Laut vorlesen · Die Geschichte beginnt':'📖 Die Geschichte beginnt'}</span><p class="reading-text">${e(PROLOG)}</p></div>
+    ${adult?'':`<details class="invite"><summary>Link für Oma oder Opa</summary><p>Nur falls deine Begleitung den eigenen Link noch nicht hat.</p><button class="secondary copy-link" data-copy="oma">Link für Oma oder Opa kopieren</button></details>`}
+    <button class="primary" id="begin">Wir sind beide bereit →</button>
+    <button class="plain-button" id="back-home">Andere Rolle wählen</button>
+    <div class="feedback" role="status">${e(feedback)}</div>
+   </div>
+  </section>`;
+}
+function iconArt(name,small=false){
+ return `<span class="schloss-picto picto-${e(name)}${small?' mini':''}" aria-hidden="true"></span>`;
+}
+function potArt(color){
+ return `<span class="flowerpot pot-${e(color)}" aria-hidden="true"><i></i><b></b></span>`;
+}
+function poseArt(pose){
+ return `<span class="dance-pose pose-${e(pose)}" aria-hidden="true"><i class="d-head"></i><i class="d-torso"></i><i class="d-arm d-left"></i><i class="d-arm d-right"></i><i class="d-leg d-left-leg"></i><i class="d-leg d-right-leg"></i><i class="d-foot"></i></span>`;
+}
+function roomArt(room){
+ return `<span class="room-view" aria-hidden="true"><span class="rug ${room==='square'?'rug-square':'rug-round'}"></span>${iconArt('chair')}${iconArt('lamp')}${iconArt('music')}${room==='red'?'<span class="red-flower">'+iconArt('flower')+'</span>':iconArt('flower')}${iconArt('telescope')}</span>`;
+}
+function childClue(s){
+ if(s.visualClue!=='vines')return '';
+ // The same colored lines run continuously between their pots and their endpoints.
+ const vines=[
+  {color:'blue',points:[[17,84],[17,70],[36,54],[70,48],[83,22]]},
+  {color:'red',points:[[50,84],[50,68],[68,57],[50,38],[50,22]]},
+  {color:'green',points:[[83,84],[83,70],[62,50],[29,43],[17,22]]}
+ ];
+ const path=v=>v.points.slice(1).map((p,i)=>{
+   const q=v.points[i],dx=p[0]-q[0],dy=p[1]-q[1];
+   // Equal percent units on both axes because the board is square.
+   return `<i class="vine-line vine-${v.color}" style="left:${q[0]}%;top:${q[1]}%;width:${Math.hypot(dx,dy)}%;transform:rotate(${Math.atan2(dy,dx)*180/Math.PI}deg)"></i>`;
+ }).join('')+v.points.map(p=>`<i class="vine-joint vine-${v.color}" style="left:${p[0]}%;top:${p[1]}%"></i>`).join('');
+ return `<div class="visual-clue vine-board" role="img" aria-label="Drei verschiedenfarbige Ranken: links oben ein Türgriff, in der Mitte eine Lampe und rechts ein Fenster. Verfolge jeweils die Ranke bis zu ihrem Topf."><span class="vine-target target-left">${iconArt('cat')}</span><span class="vine-target target-center">${iconArt('lamp')}</span><span class="vine-target target-right">🪟</span>${vines.map(path).join('')}<span class="vine-pot pot-left">${potArt('blue')}</span><span class="vine-pot pot-center">${potArt('red')}</span><span class="vine-pot pot-right">${potArt('green')}</span></div>`;
+}
+function optionVisual(opt,small=false){
+ if(opt.room)return roomArt(opt.room);
+ if(opt.pose)return iconArt('pose-'+opt.pose);
+ if(opt.pot)return potArt(opt.pot);
+ if(opt.petal)return `<span class="petal-art petal-${e(opt.petal)}" aria-hidden="true"></span>`;
+ if(opt.chair)return `<span class="chair-size size-${e(opt.chair)}">${iconArt('chair',small)}</span>`;
+ if(opt.shape)return `<span class="shape-art shape-${e(opt.shape)}" aria-hidden="true">${opt.shape==='dots'?'<i></i><i></i><i></i>':opt.shape==='lines'?'<i></i><i></i>':opt.shape==='watering'?'🪴':''}</span>`;
+ if(opt.size)return `<span class="bell-size size-${e(opt.size)}">${iconArt('bell',small)}</span>`;
+ if(opt.visual)return iconArt(opt.visual,small);
+ return `<span class="symbol" aria-hidden="true">${e(opt.symbol)}</span>`;
+}
+function isCodePuzzle(){return page==='game'&&role==='kind'&&STATIONS[step-1].childCorrect.length>1;}
+function renderOption(opt,i){
+ const isPicked=picked.includes(i);
+ const target=role==='oma'?STATIONS[step-1].adultCorrect:STATIONS[step-1].childCorrect[picked.length];
+ const code=isCodePuzzle();
+ const highlight=!solved&&!isPicked&&hint>=2&&target===i&&(!code||picked.every((v,k)=>v===STATIONS[step-1].childCorrect[k]));
+ return `<button class="option${isPicked?(code&&!solved?' code-selected':' picked'):''}${highlight?' hint':''}" data-choice="${i}" ${solved||isPicked?'disabled':''} aria-label="${e(opt.label)}">${optionVisual(opt)}<span class="opt-text">${e(opt.room||opt.pose?opt.room?opt.label:"Figur "+(i+1):opt.label)}</span></button>`;
+}
+function taleCard(text, part, adult){
+ return `<article class="reading-card" aria-label="Geschichte"><div class="reading-heading"><span aria-hidden="true">📖</span><strong>${adult?'Laut vorlesen':'Die Geschichte'} · ${part}</strong></div><p class="reading-text">${e(text)}</p></article>`;
+}
+function pastStory(s, hasHint){
+ return `<details class="past-story"><summary>Den bisherigen Kapiteltext noch einmal lesen</summary><p>${e(s.intro)}</p>${hasHint?`<p>${e(s.storyHint)}</p>`:''}</details>`;
+}
+function chapterDone(){return role==='oma'?confirmed:solved;}
+function gameView(){
+ const s=STATIONS[step-1], adult=role==='oma', options=adult?s.adultOptions:s.childOptions, done=chapterDone();
+ const progress=STATIONS.map((_,i)=>`<span class="dot ${i+1<step?'done':i+1===step?'active':''}"></span>`).join('');
+ const art=adult?`<div class="scene-adult"><div class="book-page"><div class="book-symbol" aria-hidden="true">📖 ${s.emblem}</div><strong>Euer Schlossbuch</strong><small>Kapitel ${step} · Nur für dich</small></div></div>`:
+ `<div class="scene-art scene-${step-1}" role="img" aria-label="${e(s.place)}"></div>`;
+ const choices=choiceSetMarkup(options,!adult&&s.childOptions.some(o=>o.room)?'room-options':!adult&&s.childCorrect.length>1?'sequence-options':'');
+ const seq=isCodePuzzle()?`<div class="code-machine"><div class="code-dials" role="group" aria-label="Glockenfolge: ${picked.length} von 3 eingestellt">${s.childCorrect.map((_,i)=>`<div class="dial-position"><span class="code-dial ${picked[i]!==undefined?'filled':''}">${picked[i]!==undefined?optionVisual(options[picked[i]],true):'?'}</span><small>${i+1}</small></div>`).join('')}</div><div class="code-actions"><button class="secondary" id="undo-code" ${picked.length?'':'disabled'}>↶ Zurück</button><button class="primary" id="check-code" ${picked.length===s.childCorrect.length?'':'disabled'}>🔔 Läuten</button></div></div>`:'';
+ let body='';
+ if(done){
+   body=`${pastStory(s,true)}${taleCard(s.success,'3 · Weiter geht’s',adult)}<div class="reader-controls"><span class="reader-label">${adult?'Nur für dich · Nicht vorlesen':'Gemeinsam weiter'}</span><p>${adult?'Lies den Schluss dieses Kapitels vor. Wenn ihr beide fertig seid, sag: „Tipp auf den Pfeil.“ Dann geht ihr gemeinsam weiter.':'Sag Oma oder Opa, dass du es geschafft hast! Hör erst den Schluss an. Wechselt dann zusammen.'}</p><button class="primary${adult?'':' child-next'}" id="next">${adult?(step===6?'Gemeinsam zum Finale →':'Beide bereit? Weiter →'):'<span aria-hidden="true">➡</span><span class="sr-only">Weiter, wenn beide bereit sind</span>'}</button></div>`;
+ }else if(adult&&solved){
+   const answer=s.childCorrect.map(i=>s.childOptions[i]);
+   body=`${pastStory(s,false)}${taleCard(s.storyHint,'2 · Der Hinweis',true)}
+     <aside class="private-solution"><span class="reader-label">🔒 Nur für dich · Nicht vorlesen</span><span class="solution-caption">Richtige Lösung des Kindes</span><div class="answer-chips">${answer.map((a,i)=>`<span>${answer.length>1?(i+1)+'. ':''}${e(a.label)}</span>`).join('')}</div><p class="listen-cue"><img class="listen-mini" src="../assets/mumpf-lauscht.webp" alt=""> Sag nach dem Vorlesen: „Jetzt tipp auf den kleinen Drachen.“ Lass das Kind selbst lösen. Falls es Hilfe braucht: ${e(LISTEN_HELP[step-1])} ${s.childCorrect.length>1?'Nach zwei falschen Glockenfolgen leuchtet die nächste passende Glocke golden.':'Nach zwei Fehlversuchen leuchtet das passende Bild beim Kind golden.'}</p></aside>
+     <button class="primary" id="confirm-child">Kind hat es geschafft →</button>`;
+ }else if(adult){
+   body=`${taleCard(s.intro,'1 · Entdecken',true)}<div class="reader-controls"><span class="reader-label">Nur für dich · Nicht vorlesen</span><p>Warte nach dem Vorlesen auf die Antwort deines Kindes. Wähle das passende Bild. Wenn es nur zeigt oder nicht weiterweiß: ${e(ADULT_HELP[step-1])}</p><div class="challenge-label">${e(s.adultPrompt)}</div>${choices}</div>`;
+ }else if(!heard){
+   body=`${taleCard(s.intro,'1 · Entdecken',false)}<div class="reader-controls"><b>👀 Schau und erzähl</b><p>Schau aufs Bild: ${e(s.childPrompt)} Sag es Oma oder Opa und hör dann gut zu!</p>${hint?`<div class="clue-card"><span class="clue-symbol" aria-hidden="true">${e(s.hintIcons)}</span><div><small>Bildhilfe</small><strong>${e(s.hint)}</strong></div></div>`:''}<button class="primary heard-button" id="heard" aria-label="Lauschender Drache – Hinweis gehört"><img src="../assets/mumpf-lauscht.webp" alt="" width="384" height="384"></button></div>`;
+ }else{
+   body=`${pastStory(s,false)}<div class="reader-controls child-challenge"><b>Was hast du gehört?</b><p>${e(s.childTask|| (s.childCorrect.length>1?'Tippe auf die Bilder in der richtigen Reihenfolge.':'Tippe auf das passende Bild.'))}</p>${childClue(s)}${seq}${choices}<button class="plain-button listen-again" id="listen-again">↶ Ich möchte noch zuhören</button></div>`;
+ }
+ return `<div class="role-status"><span class="role-pill">${adult?'📖 Schlossbuch':'🧭 Schloss-Entdecker'}</span><div class="progress-dots" aria-label="Station ${step} von 6">${progress}<span>${step}/6</span></div></div>
+ <section class="stage ${adult?'adult-stage':'child-stage'}">
+ <aside class="story-panel">${art}<div class="story-caption"><span>${s.emblem}</span><span>${e(adult?'Schlossbuch · '+s.name:s.place)}</span></div></aside>
+ <div class="game-panel">
+ <div class="stage-head"><span class="station-emblem" aria-hidden="true">${s.emblem}</span><div><div class="eyebrow">Kapitel ${step} von 6</div><h1>${e(s.name)}</h1></div></div>
+ ${body}
+ <div class="feedback" role="status" aria-live="polite">${e(feedback)}</div>
+ <div class="tools"><button class="secondary" id="prev">${step===1?'← Zum Anfang':'← Voriges Kapitel'}</button>${!solved?`<button class="secondary" id="help">💡 Hilfe</button>` :''}</div>
+ <details class="chapter-recovery"><summary>Seid ihr in verschiedenen Kapiteln?</summary><p>Vergleicht die Kapitelnummern miteinander. Wählt nur dann hier das gleiche Kapitel. Es startet auf diesem Gerät von vorn.</p><div class="chapter-jump">${STATIONS.map((st,i)=>`<button class="secondary" data-jump="${i+1}" aria-label="Kapitel ${i+1}: ${e(st.name)}"${step===i+1?' aria-current="step"':''}>${i+1}</button>`).join('')}</div></details>
+ </div></section>`;
+}
+function endView(){
+ return `<section class="end"><img src="assets/schloss-finale.webp" alt="Ida hat ein eigenes Zimmer im Schloss gefunden."><div class="end-body"><div class="eyebrow">Gemeinsam geschafft</div><h1>Die siebte Tür ist offen!</h1><div class="end-story reading-card"><span class="reading-heading">${role==='oma'?'📖 Laut vorlesen · Ende':'📖 Die Geschichte endet'}</span><p class="reading-text">${e(END_STORY)}</p></div><div class="reader-controls end-greeting"><b>Euer Klopfzeichen</b><p>Ida hat ihr eigenes Klopfzeichen: Tock, tock-tock. Erfindet ihr auch eines? Vielleicht wird es euer Zeichen für den nächsten Anruf.</p></div><div class="end-btns"><button class="primary" id="again">Das Abenteuer noch mal!</button><button class="secondary" id="return">Zur Startseite</button><button class="secondary" id="last-chapter">← Zum letzten Kapitel</button></div><p class="lead" style="font-size:14px">Danke, dass ihr dieses Abenteuer testet!</p></div></section>`;
+}
+function render(scroll=false){
+ // Start loading during the prologue or initial spoken section, before choices appear.
+ if(page==='intro')preloadChoiceImages(STATIONS.flatMap(s=>role==='oma'?s.adultOptions:s.childOptions));
+ if(page==='game')preloadChoiceImages(currentOptions());
+ home.hidden=page==='home';
+ app.innerHTML=page==='home'?homeView():page==='intro'?introView():page==='end'?endView():gameView();
+ if(scroll)window.scrollTo(0,0);
+ app.querySelectorAll('a[data-role]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();navigate(a.dataset.role,0);}));
+ app.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyLink(b,b.dataset.copy)));
+ const on=(id,fn)=>{const a=document.querySelector('#'+id);if(a)a.addEventListener('click',fn)};
+ on('heard',()=>{heard=true;hint=0;feedback='';render();app.querySelector('.child-challenge')?.scrollIntoView({block:'nearest',behavior:'auto'});app.querySelector('[data-choice]')?.focus();});
+ on('retry-images',()=>{preloadChoiceImages(currentOptions(),true);render();});
+ on('undo-code',()=>{if(isCodePuzzle()&&!solved&&heard&&picked.length){picked.pop();feedback='';render();}});
+ on('check-code',checkCode);
+ on('listen-again',()=>{returnToListening();render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});});
+ app.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>navigate(role,Number(b.dataset.jump))));
+ on('confirm-child',()=>{if(role==='oma'&&solved&&!confirmed){confirmed=true;feedback='';render();app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});}});
+ on('begin',()=>navigate(role,1));on('back-home',()=>navigate(null));on('return',()=>navigate(null));on('again',()=>navigate(role,0));on('last-chapter',()=>navigate(role,6));
+ on('prev',()=>navigate(role,step-1));on('next',()=>{if(chapterDone())navigate(role,step+1)});
+ on('help',()=>{
+   if(solved)return;
+   if((role==='oma'||heard)&&choiceImageState(currentOptions())!=='ready'){
+     feedback='Sobald die Bilder da sind, könnt ihr euch einen Tipp holen.';render();return;
+   }
+   hint=Math.min(3,hint+1);
+   if(role==='kind'&&!heard){feedback='Schaut gemeinsam auf das Bild und hört der Geschichte zu.';}
+   else if(hint===1){feedback=role==='oma'?ADULT_HELP[step-1]:'Bitte Oma oder Opa, den Abschnitt noch einmal vorzulesen.';}
+   else if(isCodePuzzle()){
+     // Explicit help preserves the correct prefix; only the uncertain suffix is cleared.
+     // A fully correct selection still has to be checked by the child.
+     const answer=STATIONS[step-1].childCorrect;
+     let n=0;while(n<picked.length&&picked[n]===answer[n])n++;
+     if(n===answer.length)feedback='Alle drei Glocken sind gewählt. Tipp auf Läuten.';
+     else if(n<picked.length){
+       picked=picked.slice(0,n);
+       feedback='Ein Teil der Glockenfolge war vertauscht. Die goldene Glocke hilft dir beim nächsten Platz.';
+     }else feedback='Die goldene Glocke hilft dir beim nächsten Platz.';
+   }else{feedback='Schau auf die goldene Markierung. Gemeinsam schafft ihr das!';}
+   render();
+ });
+ app.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.choice),b)));
+}
+function checkCode(){
+ if(!isCodePuzzle()||solved||!heard)return;
+ const s=STATIONS[step-1];
+ if(picked.length!==s.childCorrect.length)return;
+ if(picked.every((v,i)=>v===s.childCorrect[i])){
+   solved=true;errors=0;hint=0;feedback='Kling, klang, kling! Die Glockenfolge stimmt. Die Tür geht auf!';render();
+   app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});
+ }else{
+   errors++;hint=errors>=2?2:0;picked=[];
+   feedback=errors>=2?'Schaut gemeinsam auf die goldene Markierung.':s.wrong;
+   render();
+ }
+}
+function choose(index,button){
+ if (page!=='game'||solved||busy||picked.includes(index)||(role==='kind'&&!heard)||choiceImageState(currentOptions())!=='ready')return;
+ const s=STATIONS[step-1], adult=role==='oma', answer=adult?[s.adultCorrect]:s.childCorrect;
+ if(isCodePuzzle()){
+   if(picked.length>=answer.length)return;
+   picked.push(index);feedback='';render();return;
+ }
+ if(index===answer[picked.length]){
+   picked.push(index);errors=0;hint=0;
+   solved=picked.length===answer.length;
+   feedback=solved?(adult?'Das Schlossbuch ist bereit.':'Wunderbar, das war richtig!'):'Genau! Jetzt kommt das nächste Bild.';
+   render();
+   if(solved) app.querySelector('.reading-card')?.scrollIntoView({block:'start',behavior:'auto'});
+ } else {
+   busy=true;errors+=1;hint=Math.max(hint,errors>=2?2:0);
+   feedback=adult?(errors>=2?'Das goldene Bild hilft dir.':'Frag dein Kind noch einmal nach dem Bild.'):(errors>=2?'Das goldene Bild hilft dir. Versuch es noch einmal.':s.wrong);button.classList.add('wrong');button.setAttribute('aria-invalid','true');
+   const f=app.querySelector('.feedback');if(f)f.textContent=feedback;
+   const oldStep=step,oldRole=role,oldRevision=revision;
+   setTimeout(()=>{if(oldStep===step&&oldRole===role&&oldRevision===revision){busy=false;render();}},300);
+ }
+}
+window.addEventListener('popstate',()=>{params();resetLogic();render(true);});
+home.addEventListener('click',()=>navigate(null));
+document.querySelector('#about-button').addEventListener('click',()=>about.showModal());
+document.querySelector('.brand').addEventListener('click',ev=>{ev.preventDefault();navigate(null);});
+params();render();
